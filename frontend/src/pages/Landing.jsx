@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { CollegeLogo, PrincipalPhoto, PRINCIPAL_INFO, COLLEGE_CONTACT } from '../components/CollegeBrand'
 import './Landing.css'
+import './LandingEnhancement.css'
 
 export default function Landing() {
   const [activeTab, setActiveTab] = useState('t1')
@@ -983,10 +984,10 @@ export default function Landing() {
               <a href={COLLEGE_CONTACT.whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="w-11 h-11 rounded-full bg-green-500 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
                 <i className="fa-brands fa-whatsapp"></i>
               </a>
-              <a href="https://youtube.com" target="_blank" rel="noreferrer" className="w-11 h-11 rounded-full bg-red-600 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
+              <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube" className="w-11 h-11 rounded-full bg-red-600 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
                 <i className="fa-brands fa-youtube"></i>
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-11 h-11 rounded-full bg-pink-600 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="w-11 h-11 rounded-full bg-pink-600 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
                 <i className="fa-brands fa-instagram"></i>
               </a>
             </div>
