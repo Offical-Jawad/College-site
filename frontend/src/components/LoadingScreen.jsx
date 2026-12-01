@@ -68,7 +68,8 @@ export default function LoadingScreen({ children }) {
           </div>
 
           <div className="loader-footer">
-            © {new Date().getFullYear()} GGCC Kamoke. All Rights Reserved.
+            © {new Date().getFullYear()} GGCC Kamoke. All Rights Reserved. • Founder:{" "}
+            <strong style={{ color: "#58e0b5" }}>Muhammad Jawad</strong>
           </div>
         </div>
       ) : (

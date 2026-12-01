@@ -1078,8 +1078,12 @@ export default function Landing() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
-          © 2026 Govt. Graduate College of Commerce, Kamoke (Gujranwala). All rights reserved.
+        <div className="border-t border-slate-800 py-4 px-6 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3">
+          <span>© 2026 Govt. Graduate College of Commerce, Kamoke (Gujranwala). All rights reserved.</span>
+          <span className="hidden sm:inline text-slate-700">•</span>
+          <span className="text-slate-400">
+            Founder: <strong className="text-emerald-400 font-semibold">Muhammad Jawad</strong>
+          </span>
         </div>
       </footer>
 

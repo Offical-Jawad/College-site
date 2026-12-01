@@ -721,7 +721,10 @@ export default function Support() {
       {/* Footer */}
       <footer className="bg-slate-900 text-slate-400 text-xs mt-12">
         <div className="max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-3">
-          <span>© 2026 Govt. Graduate College of Commerce, Kamoke (Gujranwala). All rights reserved.</span>
+          <span>
+            © 2026 Govt. Graduate College of Commerce, Kamoke (Gujranwala). All rights reserved. • Founder:{' '}
+            <strong className="text-emerald-400 font-semibold">Muhammad Jawad</strong>
+          </span>
           <span className="flex gap-4">
             <Link className="hover:text-white transition" to="/">College Home</Link>
             <Link className="hover:text-white transition" to="/privacy">Privacy</Link>
