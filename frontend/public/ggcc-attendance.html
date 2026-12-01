@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Attendance — Govt. Graduate College of Commerce Kamoke</title>
+<script>
+  /* apply saved appearance BEFORE first paint */
+  try {
+    const p = JSON.parse(localStorage.getItem('ggcc-prefs') || '{}'), r = document.documentElement;
+    if (p.theme && p.theme !== 'auto') r.dataset.theme = p.theme;
+    if (p.accent) r.dataset.accent = p.accent;
+    if (p.sidebar) r.dataset.sidebar = p.sidebar;
+    if (p.density) r.dataset.density = p.density;
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="ggcc-dashboard.css">
+<style>
+  .crumb { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: var(--fs-xs); color: var(--muted); }
+  .crumb b { color: var(--brand-strong); }
+  .page-title h2 { font-size: var(--fs-xl); }
+  .page-title p { font-size: var(--fs-sm); color: var(--muted); }
+  .form-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; grid-column: span 2; }
+  .stats.five { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+  .btn:disabled { opacity: .5; pointer-events: none; }
+
+  /* roster */
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-block-end: .9rem; }
+  .toolbar h3 { font-size: var(--fs-md); display: flex; align-items: center; gap: .5rem; }
+  .toolbar .grp { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .mark { display: inline-flex; gap: .3rem; }
+  .mark button { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .6rem; font-size: var(--fs-xs); font-weight: 600; border-radius: var(--r-sm); border: 1px solid var(--border); background: var(--surface); color: var(--muted); transition: all .2s var(--ease); }
+  .mark button:hover { translate: 0 -2px; border-color: var(--brand); }
+  .mark button[aria-pressed='true'] { color: #fff; box-shadow: 0 6px 12px -6px currentColor; }
+  .mark button[data-s='present'][aria-pressed='true'] { background: var(--ok); border-color: var(--ok); }
+  .mark button[data-s='absent'][aria-pressed='true']  { background: var(--bad); border-color: var(--bad); }
+  .mark button[data-s='late'][aria-pressed='true']    { background: var(--warn); border-color: var(--warn); }
+  .mark button[data-s='leave'][aria-pressed='true']   { background: var(--info); border-color: var(--info); }
+  .remark { inline-size: 100%; min-inline-size: 9rem; padding: .35rem .55rem; font-size: var(--fs-xs); border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); }
+  .remark:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent); }
+
+  /* print dialog */
+  .modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 1rem; background: rgb(0 0 0 / .5); backdrop-filter: blur(3px); }
+  .modal[hidden] { display: none; }
+  .mbox { inline-size: min(64rem, 100%); max-block-size: 92dvh; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--shadow-2); animation: pop-in .35s var(--spring) both; }
+  @keyframes pop-in { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+  .mhead, .mfoot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem 1.25rem; }
+  .mhead { border-block-end: 1px solid var(--border); font-family: var(--font-display); }
+  .mhead i { color: var(--brand); margin-inline-end: .4rem; }
+  .mfoot { border-block-start: 1px solid var(--border); justify-content: flex-end; }
+  .mbody { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem; overflow: auto; }
+  @media (max-width: 760px) { .mbody { grid-template-columns: 1fr; } }
+  .mform { display: grid; gap: .9rem; align-content: start; }
+  .chk { display: flex; align-items: center; gap: .55rem; font-size: var(--fs-sm); cursor: pointer; }
+  .chk input { inline-size: 1rem; block-size: 1rem; accent-color: var(--brand); }
+  .info { padding: .75rem; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border); font-size: var(--fs-xs); color: var(--muted); display: grid; gap: .25rem; }
+  .info b { color: var(--text); }
+  .pframe { position: relative; inline-size: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: var(--r-md); background: #d9dee0; box-shadow: var(--shadow-1); }
+  .pframe iframe { position: absolute; inset: 0 auto auto 0; border: 0; background: #fff; transform-origin: top left; }
+  .plabel { font-size: .65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-block-end: .4rem; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="logo">GGCC</div><div><b>GGCC Kamoke</b><small>Govt. Graduate College</small></div></div>
+    <nav class="nav">
+      <div class="nav-label">Main</div>
+      <a href="#" data-tip="Dashboard"><i class="fa-solid fa-gauge-high"></i><span class="txt">Dashboard</span></a>
+      <a href="#" data-tip="Students"><i class="fa-solid fa-user-graduate"></i><span class="txt">Students</span></a>
+      <a href="#" data-tip="Faculty & Staff"><i class="fa-solid fa-users"></i><span class="txt">Faculty &amp; Staff</span></a>
+      <a href="#" data-tip="Classes & Semesters"><i class="fa-solid fa-school"></i><span class="txt">Classes &amp; Semesters</span></a>
+      <div class="nav-label">Attendance</div>
+      <a href="#" aria-current="page" data-tip="Mark Attendance"><i class="fa-solid fa-clipboard-check"></i><span class="txt">Mark Attendance</span></a>
+      <a href="attendance-records.html" data-tip="Attendance Records"><i class="fa-solid fa-calendar-check"></i><span class="txt">Attendance Records</span></a>
+      <div class="nav-label">College</div>
+      <a href="#" data-tip="Timetable"><i class="fa-solid fa-calendar-days"></i><span class="txt">Timetable</span></a>
+      <a href="#" data-tip="Notices"><i class="fa-solid fa-bullhorn"></i><span class="txt">Notices</span><span class="count">3</span></a>
+      <a href="#" data-tip="Profile"><i class="fa-solid fa-id-card"></i><span class="txt">Profile</span></a>
+    </nav>
+    <div class="user"><div class="avatar">P</div><div class="who"><b>Principal / Admin GGCC Kamoke</b><small>admin</small></div><a href="ggcc-signin.html" class="icon-btn danger" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main-col">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <button class="icon-btn only-desktop" id="collapseBtn" aria-label="Collapse sidebar"><i class="fa-solid fa-angles-left"></i></button>
+      <div class="title"><h1>Govt. Graduate College of Commerce, Kamoke</h1><p>Welcome, Principal / Admin GGCC Kamoke (admin)</p></div>
+      <div class="date"><i class="fa-regular fa-calendar"></i><span id="todayLabel"></span></div>
+      <div class="actions"><button class="icon-btn" title="Notifications"><i class="fa-solid fa-bell"></i><span class="dot"></span></button></div>
+    </header>
+
+    <main class="content">
+      <div class="crumb reveal"><span>Home</span><i class="fa-solid fa-angle-right"></i><span>Attendance</span><i class="fa-solid fa-angle-right"></i><b>Daily Attendance</b></div>
+      <div class="page-title reveal"><h2>Daily Attendance Management</h2><p>Govt. Graduate College of Commerce, Kamoke</p></div>
+
+      <!-- select class -->
+      <section class="panel reveal">
+        <div class="panel-title"><i class="fa-solid fa-filter"></i>Select Program &amp; Lecture Date</div>
+        <div class="filters">
+          <div class="field"><label for="fClass">Program &amp; Semester *</label>
+            <select id="fClass" class="control"><option value="">- Select Program &amp; Semester -</option></select></div>
+          <div class="field"><label for="fDate">Attendance Date *</label><input id="fDate" type="date" class="control"></div>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-sm" id="saveBtn" disabled><i class="fa-solid fa-floppy-disk"></i>Save Attendance</button>
+            <button class="btn btn-outline btn-sm" id="printBtn"><i class="fa-solid fa-print"></i>Print Sheet</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- stats -->
+      <section class="stats five" id="statsBox" hidden>
+        <article class="stat" style="--tint:var(--brand)"><div class="stat-inner"><div class="tile"><i class="fa-solid fa-user-graduate"></i></div><div><div class="label">Students</div><div class="value" id="sTotal">0</div></div></div></article>
+        <article class="stat" style="--tint:var(--ok)"><div class="stat-inner"><div class="tile"><i class="fa-solid fa-circle-check"></i></div><div><div class="label">Present</div><div class="value" id="sPresent">0</div></div></div></article>
+        <article class="stat" style="--tint:var(--bad)"><div class="stat-inner"><div class="tile"><i class="fa-solid fa-circle-xmark"></i></div><div><div class="label">Absent</div><div class="value" id="sAbsent">0</div></div></div></article>
+        <article class="stat" style="--tint:var(--warn)"><div class="stat-inner"><div class="tile"><i class="fa-solid fa-clock"></i></div><div><div class="label">Late</div><div class="value" id="sLate">0</div></div></div></article>
+        <article class="stat" style="--tint:var(--info)"><div class="stat-inner"><div class="tile"><i class="fa-solid fa-circle-exclamation"></i></div><div><div class="label">On Leave</div><div class="value" id="sLeave">0</div></div></div></article>
+      </section>
+
+      <!-- roster -->
+      <section class="panel reveal">
+        <div id="placeholder" class="empty">
+          <i class="fa-solid fa-clipboard-check"></i>
+          <p><b>Select a Program &amp; Date above</b></p>
+          <p style="font-size:var(--fs-xs)">Choose a class to view enrolled students and record attendance.</p>
+        </div>
+
+        <div id="rosterBox" hidden>
+          <div class="toolbar">
+            <h3><i class="fa-solid fa-list-check" style="color:var(--brand)"></i><span id="rosterTitle"></span></h3>
+            <div class="grp">
+              <button class="btn btn-outline btn-sm" id="allPresent"><i class="fa-solid fa-check-double"></i>Mark all present</button>
+              <button class="btn btn-outline btn-sm" id="resetMarks"><i class="fa-solid fa-rotate-left"></i>Reset</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="max-block-size:none">
+            <table class="table">
+              <thead><tr><th>Sr.</th><th>Roll No.</th><th>Student Name</th><th>Status</th></tr></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ============ PRINT DIALOG ============ -->
+<div class="modal" id="pmodal" hidden>
+  <div class="mbox" role="dialog" aria-label="Print attendance sheet">
+    <div class="mhead"><b><i class="fa-solid fa-print"></i>Print Attendance Sheet</b><button class="icon-btn" id="pClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="mbody">
+      <div class="mform">
+        <div class="info" id="pInfo"></div>
+        <div class="field"><label>Sheet type</label>
+          <div class="seg" id="pType"><button data-v="marked" aria-pressed="true"><i class="fa-solid fa-clipboard-check"></i>With marks</button><button data-v="blank" aria-pressed="false"><i class="fa-regular fa-square-check"></i>Blank roll</button></div></div>
+        <div class="field"><label for="pTeacher">Teacher</label>
+          <select id="pTeacher" class="control"><option>Prof. Muhammad Tariq</option><option>Principal / Admin GGCC Kamoke</option><option value="__other">Other (type name)…</option></select></div>
+        <div class="field hidden" id="pOtherWrap"><label for="pOther">Teacher name</label><input id="pOther" class="control" placeholder="e.g. Prof. Ali Raza"></div>
+        <div class="field"><label for="pSubject">Subject (optional)</label><input id="pSubject" class="control" placeholder="e.g. Principles of Accounting"></div>
+        <div class="field" id="pPeriodWrap"><label for="pPeriod">Lecture / Period (blank roll)</label><input id="pPeriod" class="control" placeholder="e.g. 2nd Period, 9:30 AM"></div>
+        <div class="field"><label>Paper</label>
+          <div class="seg" id="pOrient"><button data-v="landscape" aria-pressed="true"><i class="fa-solid fa-image"></i>A4 Landscape</button><button data-v="portrait" aria-pressed="false"><i class="fa-solid fa-file"></i>A4 Portrait</button></div></div>
+        <label class="chk"><input type="checkbox" id="pSign" checked> Include signature lines</label>
+      </div>
+      <div>
+        <div class="plabel">Preview (only this will be printed)</div>
+        <div class="pframe" id="pframe"><iframe id="pprev" title="Print preview"></iframe></div>
+      </div>
+    </div>
+    <div class="mfoot"><button class="btn btn-outline btn-sm" id="pCancel">Cancel</button><button class="btn btn-primary btn-sm" id="pGo"><i class="fa-solid fa-print"></i>Print / Save as PDF</button></div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script src="ggcc-print-sheet.js"></script>
+<script>
+const $ = id => document.getElementById(id), root = document.documentElement;
+const fmtISO = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' }).format(d);
+$('todayLabel').textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+$('fDate').value = fmtISO(new Date());
+
+/* ---------- sidebar ---------- */
+let prefs = {}; try { prefs = JSON.parse(localStorage.getItem('ggcc-prefs') || '{}'); } catch (e) {}
+if ($('collapseBtn')) $('collapseBtn').onclick = () => { prefs.sidebar = root.dataset.sidebar === 'collapsed' ? 'expanded' : 'collapsed'; root.dataset.sidebar = prefs.sidebar; try { localStorage.setItem('ggcc-prefs', JSON.stringify(prefs)); } catch (e) {} };
+const side = () => { $('sidebar').classList.toggle('open'); $('scrim').classList.toggle('show'); };
+if ($('menuBtn')) $('menuBtn').onclick = side;
+if ($('scrim')) $('scrim').onclick = side;
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- classes + enrolled students ---------- */
+const CLASSES = {
+  1: 'I.Com (Commerce) (1st Year)', 2: 'I.Com (Commerce) (2nd Year)', 3: 'ICS (Computer & Commerce) (1st Year)', 4: 'ICS (Computer & Commerce) (2nd Year)',
+  5: 'BS Commerce (Semester 1)', 6: 'BS Commerce (Semester 3)', 7: 'BS Accounting & Finance (Semester 1)', 8: 'ADP Commerce (Semester 1)'
+};
+const A = 'Section A (Morning)';
+const STUDENTS = {
+  1: [['ICOM-1st-001', 'Muhammad Bilal Hassan', A], ['ICOM-1st-002', 'Saad Ali Cheema', A], ['ICOM-1st-003', 'Abdullah Tariq', 'Section B (Morning)'], ['DEMO-001', 'Alice Smith (Demo Student)', A]],
+  2: [['ICOM-2nd-001', 'Danish Malik', A], ['ICOM-2nd-002', 'Faisal Ur Rehman', A]],
+  3: [['ICS-1st-001', 'Ahmad Raza', A]], 4: [['ICS-2nd-001', 'Shahid Mehmood', A]],
+  5: [['COM-2025-001', 'Muhammad Ali Ahmad', A], ['COM-2025-002', 'Hamza Khan', A], ['STU0067', 'Muhammad Usman', '—']],
+  6: [], 7: [['BSAF-2025-001', 'Fatima Noor', A]], 8: [['ADP-2025-001', 'Zain Ul Abideen', A]]
+};
+Object.entries(CLASSES).forEach(([k, v]) => $('fClass').add(new Option(v, k)));
+
+const STATUS = { present: ['fa-circle-check', 'Present'], absent: ['fa-circle-xmark', 'Absent'], late: ['fa-clock', 'Late'], leave: ['fa-circle-exclamation', 'Leave'] };
+let roster = [];
+
+function parseClass() {
+  const label = CLASSES[$('fClass').value] || '', m = label.match(/^(.*) \(([^()]+)\)$/);
+  return m ? { program: m[1], semester: m[2], label } : { program: '', semester: '', label };
+}
+function loadRoster() {
+  const k = $('fClass').value, ok = k && $('fDate').value;
+  $('saveBtn').disabled = !ok;
+  $('placeholder').hidden = !!k; $('rosterBox').hidden = !k; $('statsBox').hidden = !k;
+  if (!k) return;
+  roster = (STUDENTS[k] || []).map(s => ({ roll: s[0], name: s[1], section: s[2], status: 'present', remarks: '' }));
+  $('rosterTitle').textContent = `${CLASSES[k]} — ${roster.length} student(s)`;
+  renderRoster();
+}
+function renderRoster() {
+  $('tbody').innerHTML = roster.length ? roster.map((s, i) => `<tr style="--i:${i}">
+      <td>${i + 1}</td><td class="mono">${s.roll}</td><td><b>${s.name}</b></td>
+      <td><div class="mark" data-i="${i}">${Object.entries(STATUS).map(([k, v]) => `<button data-s="${k}" aria-pressed="${s.status === k}"><i class="fa-solid ${v[0]}"></i>${v[1]}</button>`).join('')}</div></td></tr>`).join('')
+    : `<tr><td colspan="4"><div class="empty"><i class="fa-solid fa-user-slash"></i><p>No students enrolled in this class yet.</p></div></td></tr>`;
+  updateStats();
+}
+function updateStats() {
+  const c = s => roster.filter(r => r.status === s).length;
+  $('sTotal').textContent = roster.length; $('sPresent').textContent = c('present'); $('sAbsent').textContent = c('absent'); $('sLate').textContent = c('late'); $('sLeave').textContent = c('leave');
+}
+$('tbody').addEventListener('click', e => {
+  const b = e.target.closest('.mark button'); if (!b) return;
+  const i = +b.parentElement.dataset.i; roster[i].status = roster[i].status === b.dataset.s ? '' : b.dataset.s;
+  b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === roster[i].status)); updateStats();
+});
+$('allPresent').onclick = () => { roster.forEach(r => r.status = 'present'); renderRoster(); };
+$('resetMarks').onclick = () => { roster.forEach(r => { r.status = ''; r.remarks = ''; }); renderRoster(); };
+$('fClass').onchange = loadRoster; $('fDate').onchange = () => { $('saveBtn').disabled = !($('fClass').value && $('fDate').value); };
+$('saveBtn').onclick = () => {
+  const un = roster.filter(r => !r.status).length;
+  if (un) { toast(`${un} student(s) not marked yet.`, 'fa-circle-exclamation'); return; }
+  toast('Attendance saved successfully', 'fa-circle-check');
+};
+
+/* ---------- print dialog ---------- */
+const pm = $('pmodal'); let orient = 'landscape', type = 'marked';
+const teacher = () => $('pTeacher').value === '__other' ? $('pOther').value.trim() : $('pTeacher').value;
+function sheetOptions(preview) {
+  const c = parseClass(), blank = type === 'blank';
+  return {
+    title: blank ? 'Attendance Roll Sheet' : 'Attendance Sheet',
+    rows: roster.map(s => ({ roll: s.roll, name: s.name, program: c.program, semester: c.semester, section: s.section, status: blank ? '' : s.status, remarks: s.remarks })),
+    program: c.program, semester: c.semester, date: $('fDate').value,
+    teacher: teacher(), subject: $('pSubject').value.trim(), period: $('pPeriod').value.trim(),
+    orientation: orient, showRemarks: false, showSignatures: $('pSign').checked, blankStatus: blank, preview
+  };
+}
+function fitPreview() {
+  const land = orient === 'landscape', W = land ? 1123 : 794, H = land ? 794 : 1123, box = $('pframe'), f = $('pprev'), sc = box.clientWidth / W;
+  f.style.width = W + 'px'; f.style.height = H + 'px'; f.style.transform = `scale(${sc})`; box.style.height = (H * sc) + 'px';
+}
+function updatePreview() { $('pPeriodWrap').classList.toggle('hidden', type !== 'blank'); $('pprev').srcdoc = buildAttendanceSheetHTML(sheetOptions(true)); fitPreview(); }
+function openPrint() {
+  if (!$('fClass').value) { toast('Select a Program & Semester first.', 'fa-circle-exclamation'); return; }
+  if (!roster.length) { toast('This class has no students to print.', 'fa-circle-exclamation'); return; }
+  try { const t = localStorage.getItem('ggcc-teacher'); if (t && [...$('pTeacher').options].some(o => o.value === t)) $('pTeacher').value = t; } catch (e) {}
+  const c = parseClass();
+  $('pInfo').innerHTML = `<div><b>College:</b> Govt. Graduate College of Commerce, Kamoke</div><div><b>Class:</b> ${c.label}</div><div><b>Students:</b> ${roster.length}</div><div><b>Date:</b> ${$('fDate').value}</div>`;
+  pm.hidden = false; requestAnimationFrame(updatePreview);
+}
+const closePrint = () => pm.hidden = true;
+$('printBtn').onclick = openPrint; $('pClose').onclick = $('pCancel').onclick = closePrint;
+pm.onclick = e => { if (e.target === pm) closePrint(); };
+$('pTeacher').onchange = () => { $('pOtherWrap').classList.toggle('hidden', $('pTeacher').value !== '__other'); updatePreview(); };
+['pOther', 'pSubject', 'pPeriod'].forEach(id => $(id).oninput = updatePreview);
+['pSign'].forEach(id => $(id).onchange = updatePreview);
+document.querySelectorAll('#pOrient button').forEach(b => b.onclick = () => { orient = b.dataset.v; document.querySelectorAll('#pOrient button').forEach(x => x.setAttribute('aria-pressed', x === b)); updatePreview(); });
+document.querySelectorAll('#pType button').forEach(b => b.onclick = () => { type = b.dataset.v; document.querySelectorAll('#pType button').forEach(x => x.setAttribute('aria-pressed', x === b)); updatePreview(); });
+addEventListener('resize', () => { if (!pm.hidden) fitPreview(); });
+$('pGo').onclick = () => {
+  if (!teacher()) { toast('Please enter the teacher name.', 'fa-circle-exclamation'); $('pOther').focus(); return; }
+  try { localStorage.setItem('ggcc-teacher', $('pTeacher').value); } catch (e) {}
+  printAttendanceSheet(sheetOptions(false)); closePrint();
+};
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') { e.preventDefault(); openPrint(); } if (e.key === 'Escape') closePrint(); });
+
+function toast(msg, icon) {
+  const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
+  $('toasts').appendChild(t); setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 400); }, 2800);
+}
+</script>
+</body>
+</html>

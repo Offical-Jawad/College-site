@@ -1,0 +1,54 @@
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { AuthProvider, useAuth } from './context/AuthContext'
+import { ToastProvider } from './components/Toast'
+import Layout from './components/Layout'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import Landing from './pages/Landing'
+import Privacy from './pages/Privacy'
+import Support from './pages/Support'
+import Dashboard from './pages/Dashboard'
+import Students from './pages/Students'
+import UsersPage from './pages/UsersPage'
+import Classes from './pages/Classes'
+import Attendance from './pages/Attendance'
+import AttendanceRecords from './pages/AttendanceRecords'
+import Notices from './pages/Notices'
+import Timetable from './pages/Timetable'
+import Profile from './pages/Profile'
+
+function Protected({ children }) {
+  const { user } = useAuth()
+  if (!user) return <Navigate to="/login" replace />
+  return children
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <ToastProvider>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/signup" element={<Register />} />
+          <Route path="/student-register" element={<Register />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/support" element={<Support />} />
+          <Route path="/app" element={<Protected><Layout /></Protected>}>
+            <Route index element={<Dashboard />} />
+            <Route path="students" element={<Students />} />
+            <Route path="users" element={<UsersPage />} />
+            <Route path="classes" element={<Classes />} />
+            <Route path="attendance" element={<Attendance />} />
+            <Route path="attendance-records" element={<AttendanceRecords />} />
+            <Route path="notices" element={<Notices />} />
+            <Route path="timetable" element={<Timetable />} />
+            <Route path="profile" element={<Profile />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </ToastProvider>
+    </AuthProvider>
+  )
+}

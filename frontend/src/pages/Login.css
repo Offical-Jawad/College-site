@@ -1,0 +1,170 @@
+/* ---------- Sign In custom styling & animations ---------- */
+.login-page {
+  font-family: 'Inter', sans-serif;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-18px) rotate(6deg); }
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes ripple {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .4); }
+  100% { box-shadow: 0 0 0 22px rgba(255, 255, 255, 0); }
+}
+@keyframes blob {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: .7; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes textSwap {
+  0% { opacity: 0; transform: translateY(10px); }
+  15%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+.a-up { animation: fadeUp .7s both; }
+.a-left { animation: fadeLeft .7s both; }
+.a-zoom { animation: zoomIn .6s both; }
+.a-float { animation: float 6s ease-in-out infinite; }
+.a-blob { animation: blob 10s ease-in-out infinite; }
+.a-shake { animation: shakeX .5s ease-in-out; }
+
+.login-grad-anim {
+  background: linear-gradient(135deg, #065f46, #0f766e, #164e63, #065f46);
+  background-size: 300% 300%;
+  animation: gradientMove 12s ease infinite;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, .25);
+  animation: rise linear infinite;
+  pointer-events: none;
+}
+
+.logo-ring {
+  animation: ripple 2s infinite;
+}
+
+.swap-text {
+  animation: textSwap 4s infinite;
+}
+
+.login-input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: .75rem;
+  padding: .7rem .75rem .7rem 2.5rem;
+  background: #fff;
+  transition: .25s;
+  font-size: 0.875rem;
+}
+.login-input:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, .2);
+}
+
+.login-field:focus-within i.lead {
+  color: #059669;
+  transform: scale(1.15);
+}
+i.lead {
+  transition: .25s;
+}
+
+.login-btn-primary {
+  background: linear-gradient(90deg, #047857, #0d9488);
+  color: #fff !important;
+  border-radius: .75rem;
+  font-weight: 600;
+  padding: .75rem 1rem;
+  transition: .3s;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px -8px rgba(4, 120, 87, .6);
+  color: #fff !important;
+}
+.login-btn-primary:active {
+  transform: scale(.98);
+}
+.login-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+.login-btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+  transform: skewX(-20deg);
+  transition: .6s;
+}
+.login-btn-primary:hover::after {
+  left: 140%;
+}
+
+.role-btn {
+  transition: .25s;
+}
+.role-btn.active {
+  background: #047857 !important;
+  color: #fff !important;
+  box-shadow: 0 6px 14px -6px rgba(4, 120, 87, .6);
+}
+
+.cred {
+  transition: .25s;
+  cursor: pointer;
+}
+.cred:hover {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  transform: translateX(4px);
+}
+
+.toast-slide {
+  animation: slideIn .4s both;
+}

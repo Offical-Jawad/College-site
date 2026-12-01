@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Student Account — Govt. Graduate College of Commerce Kamoke</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Inter',sans-serif}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes fadeLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+  @keyframes stepIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+  @keyframes stepBack{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+  @keyframes zoomIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(5deg)}}
+  @keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes ripple{0%{box-shadow:0 0 0 0 rgba(255,255,255,.4)}100%{box-shadow:0 0 0 22px rgba(255,255,255,0)}}
+  @keyframes blob{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}}
+  @keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.7}100%{transform:translateY(-110vh);opacity:0}}
+  @keyframes shakeX{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+  @keyframes slideIn{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+  @keyframes confetti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(80vh) rotate(720deg);opacity:0}}
+  @keyframes drawCheck{to{stroke-dashoffset:0}}
+  .a-up{animation:fadeUp .7s both}
+  .a-left{animation:fadeLeft .8s both}
+  .a-zoom{animation:zoomIn .6s both}
+  .a-float{animation:float 6s ease-in-out infinite}
+  .a-blob{animation:blob 10s ease-in-out infinite}
+  .a-shake{animation:shakeX .5s}
+  .step-in{animation:stepIn .45s both}
+  .step-back{animation:stepBack .45s both}
+  .grad-anim{background:linear-gradient(135deg,#065f46,#0f766e,#164e63,#065f46);background-size:300% 300%;animation:gradientMove 12s ease infinite}
+  .particle{position:absolute;bottom:-20px;border-radius:9999px;background:rgba(255,255,255,.25);animation:rise linear infinite}
+  .logo-ring{animation:ripple 2s infinite}
+  .input{width:100%;border:1px solid #cbd5e1;border-radius:.75rem;padding:.65rem .75rem .65rem 2.5rem;background:#fff;transition:.25s;font-size:.9rem}
+  select.input{padding-left:2.5rem}
+  .input:focus{outline:none;border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.2)}
+  .input.err{border-color:#e11d48;box-shadow:0 0 0 3px rgba(225,29,72,.12)}
+  .input.ok{border-color:#10b981}
+  .field:focus-within i.lead{color:#059669;transform:scale(1.15)}
+  i.lead{transition:.25s;position:absolute;top:.95rem;left:.9rem;color:#94a3b8;font-size:.85rem}
+  .label{font-size:.8rem;font-weight:500;color:#334155;margin-bottom:.25rem;display:block}
+  .errmsg{display:none;font-size:.7rem;color:#e11d48;margin-top:.2rem}
+  .err + .errmsg,.field.has-err .errmsg{display:block}
+  .btn-primary{background:linear-gradient(90deg,#047857,#0d9488);color:#fff;border-radius:.75rem;font-weight:600;padding:.75rem 1.25rem;transition:.3s;position:relative;overflow:hidden}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 22px -8px rgba(4,120,87,.6)}
+  .btn-primary:active{transform:scale(.98)}
+  .btn-primary::after{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:.6s}
+  .btn-primary:hover::after{left:140%}
+  .btn-outline{border:1.5px solid #047857;color:#047857;border-radius:.75rem;font-weight:600;padding:.7rem 1.25rem;transition:.3s}
+  .btn-outline:hover{background:#047857;color:#fff;transform:translateY(-2px)}
+  .dot{transition:.4s}
+  .dot.active{background:#047857;color:#fff;box-shadow:0 0 0 5px rgba(16,185,129,.2);transform:scale(1.1)}
+  .dot.done{background:#10b981;color:#fff}
+  .bar{transition:width .5s cubic-bezier(.2,.7,.2,1)}
+  .strength span{height:.3rem;flex:1;border-radius:9999px;background:#e2e8f0;transition:.3s}
+  .toast{animation:slideIn .4s both}
+  .conf{position:fixed;top:-20px;width:10px;height:14px;animation:confetti linear forwards;z-index:90}
+  .chk{stroke-dasharray:50;stroke-dashoffset:50;animation:drawCheck .6s .3s forwards}
+  .opt{transition:.25s;cursor:pointer}
+  .opt:hover{border-color:#6ee7b7;background:#ecfdf5;transform:translateY(-2px)}
+  .opt.sel{border-color:#047857;background:#ecfdf5;box-shadow:0 6px 14px -8px rgba(4,120,87,.6)}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+<div class="min-h-screen grid lg:grid-cols-5">
+
+  <!-- ============ LEFT PANEL ============ -->
+  <div class="hidden lg:flex lg:col-span-2 flex-col justify-between grad-anim text-white p-10 relative overflow-hidden">
+    <div class="absolute -top-32 -right-32 w-96 h-96 bg-emerald-400/20 blur-3xl a-blob"></div>
+    <div class="absolute -bottom-32 -left-24 w-96 h-96 bg-cyan-400/20 blur-3xl a-blob"></div>
+    <div id="particles" class="absolute inset-0 pointer-events-none"></div>
+    <i class="fa-solid fa-user-graduate absolute top-28 right-10 text-6xl text-white/10 a-float"></i>
+    <i class="fa-solid fa-book-open absolute top-1/2 right-6 text-5xl text-white/10 a-float" style="animation-delay:1.5s"></i>
+    <i class="fa-solid fa-pen-nib absolute bottom-40 right-16 text-5xl text-white/10 a-float" style="animation-delay:3s"></i>
+
+    <div class="flex items-center gap-3 relative a-left">
+      <div class="w-12 h-12 rounded-xl bg-white/10 grid place-items-center font-bold text-sm tracking-widest border border-white/20 logo-ring">GGCC</div>
+      <div><div class="font-bold leading-tight">Govt. Graduate College of Commerce</div><div class="text-xs text-emerald-200"><i class="fa-solid fa-location-dot mr-1"></i>Kamoke, Gujranwala</div></div>
+    </div>
+
+    <div class="relative a-up" style="animation-delay:.2s">
+      <span class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-xs font-semibold mb-4 border border-white/15"><i class="fa-solid fa-building-columns"></i>Higher Education Department Punjab</span>
+      <h2 class="text-3xl font-extrabold leading-tight">Join the College Academic Portal.</h2>
+      <p class="mt-3 text-emerald-100 text-sm leading-relaxed">Create your student account in 3 quick steps and get access to attendance, timetable, assignments and notices.</p>
+
+      <ul class="mt-6 space-y-3 text-sm">
+        <li class="flex items-center gap-3 a-up" style="animation-delay:.4s"><span class="w-9 h-9 rounded-lg bg-white/10 grid place-items-center"><i class="fa-solid fa-clipboard-check fa-beat"></i></span>Track your lecture attendance live</li>
+        <li class="flex items-center gap-3 a-up" style="animation-delay:.5s"><span class="w-9 h-9 rounded-lg bg-white/10 grid place-items-center"><i class="fa-solid fa-calendar-days fa-bounce"></i></span>View your timetable &amp; datesheets</li>
+        <li class="flex items-center gap-3 a-up" style="animation-delay:.6s"><span class="w-9 h-9 rounded-lg bg-white/10 grid place-items-center"><i class="fa-solid fa-file-arrow-up fa-fade"></i></span>Submit assignments online</li>
+        <li class="flex items-center gap-3 a-up" style="animation-delay:.7s"><span class="w-9 h-9 rounded-lg bg-white/10 grid place-items-center"><i class="fa-solid fa-bell fa-shake"></i></span>Get official college notices</li>
+      </ul>
+
+      <div class="mt-8 p-4 rounded-xl bg-white/10 border border-white/15 text-xs space-y-1.5 a-zoom" style="animation-delay:.8s">
+        <div class="font-bold text-sm"><i class="fa-solid fa-graduation-cap mr-1"></i>Programs offered</div>
+        <div>• BS Commerce &nbsp;• BS Accounting &amp; Finance</div>
+        <div>• ADP Commerce &nbsp;• I.Com / ICS</div>
+      </div>
+    </div>
+
+    <div class="relative text-xs text-emerald-200/80"><i class="fa-solid fa-shield-halved mr-1"></i>Your data is used only for college administration.</div>
+  </div>
+
+  <!-- ============ RIGHT: FORM ============ -->
+  <div class="lg:col-span-3 flex items-center justify-center p-5 lg:p-10 relative overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-72 h-72 bg-emerald-100 a-blob blur-2xl"></div>
+
+    <form id="regForm" class="w-full max-w-2xl bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-lg relative a-zoom" novalidate>
+      <div class="flex items-center gap-2.5 pb-2 border-b border-slate-100/80">
+        <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white grid place-items-center font-bold text-xs shadow-sm">GGCC</div>
+        <div><div class="font-bold text-sm">Govt. Graduate College of Commerce Kamoke</div><div class="text-[11px] text-slate-500">Student Portal Registration</div></div>
+      </div>
+
+      <!-- Title & Subtitle with generous up-to-down (vertical) spacing -->
+      <div class="my-8 pt-2 pb-2">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center"><i class="fa-solid fa-user-plus text-emerald-700 mr-3"></i>Create Student Account</h1>
+        <p class="text-sm sm:text-base text-slate-500 mt-3 leading-relaxed">Sign up to access your attendance, lecture schedule and course notices.</p>
+      </div>
+
+      <!-- Stepper -->
+      <div class="mt-8 mb-8">
+        <div class="flex items-center justify-between text-xs font-medium">
+          <div class="flex items-center gap-2"><span class="dot active w-8 h-8 rounded-full bg-slate-200 text-slate-600 grid place-items-center" id="d1"><i class="fa-solid fa-user"></i></span><span class="hidden sm:inline">Personal</span></div>
+          <div class="flex items-center gap-2"><span class="dot w-8 h-8 rounded-full bg-slate-200 text-slate-600 grid place-items-center" id="d2"><i class="fa-solid fa-people-roof"></i></span><span class="hidden sm:inline">Contact &amp; Guardian</span></div>
+          <div class="flex items-center gap-2"><span class="dot w-8 h-8 rounded-full bg-slate-200 text-slate-600 grid place-items-center" id="d3"><i class="fa-solid fa-graduation-cap"></i></span><span class="hidden sm:inline">Account &amp; Program</span></div>
+          <div class="flex items-center gap-2"><span class="dot w-8 h-8 rounded-full bg-slate-200 text-slate-600 grid place-items-center" id="d4"><i class="fa-solid fa-clipboard-check"></i></span><span class="hidden sm:inline">Review</span></div>
+        </div>
+        <div class="mt-3 h-1.5 bg-slate-200 rounded-full overflow-hidden"><div id="bar" class="bar h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full" style="width:25%"></div></div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="step mt-6" data-step="1">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="field relative"><label class="label">Full Name *</label><i class="lead fa-solid fa-user" style="top:2.2rem"></i><input id="name" class="input" placeholder="e.g. Muhammad Ali"><p class="errmsg">Please enter your full name.</p></div>
+          <div class="field relative"><label class="label">Father / Guardian Name</label><i class="lead fa-solid fa-user-tie" style="top:2.2rem"></i><input id="father" class="input" placeholder="e.g. Muhammad Ahmad"></div>
+          <div class="field relative"><label class="label">Date of Birth</label><i class="lead fa-solid fa-cake-candles" style="top:2.2rem"></i><input id="dob" type="date" class="input"><p class="errmsg">Please enter a valid date of birth.</p></div>
+          <div class="field relative"><label class="label">Gender</label><i class="lead fa-solid fa-venus-mars" style="top:2.2rem"></i><select id="gender" class="input"><option value="male">Male</option><option value="female">Female</option></select></div>
+          <div class="field relative"><label class="label">CNIC / B-Form No.</label><i class="lead fa-solid fa-id-card" style="top:2.2rem"></i><input id="cnic" class="input" placeholder="12345-1234567-1" maxlength="15"><p class="errmsg">Format: 12345-1234567-1</p></div>
+          <div class="field relative"><label class="label">Mobile Number</label><i class="lead fa-solid fa-mobile-screen" style="top:2.2rem"></i><input id="mobile" class="input" placeholder="e.g. 0300-1234567" maxlength="12"><p class="errmsg">Format: 0300-1234567</p></div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step hidden mt-6" data-step="2">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="field relative sm:col-span-2"><label class="label">Residential Address</label><i class="lead fa-solid fa-house" style="top:2.2rem"></i><input id="address" class="input" placeholder="e.g. Mohallah Islamabad, Kamoke"></div>
+          <div class="field relative"><label class="label">City</label><i class="lead fa-solid fa-city" style="top:2.2rem"></i><input id="city" class="input" value="Kamoke"></div>
+          <div class="field relative"><label class="label">District</label><i class="lead fa-solid fa-map-location-dot" style="top:2.2rem"></i><input id="district" class="input" value="Gujranwala"></div>
+          <div class="field relative"><label class="label">Guardian Name</label><i class="lead fa-solid fa-user-shield" style="top:2.2rem"></i><input id="gname" class="input" placeholder="e.g. Muhammad Ahmad"></div>
+          <div class="field relative"><label class="label">Guardian Contact</label><i class="lead fa-solid fa-phone" style="top:2.2rem"></i><input id="gphone" class="input" placeholder="e.g. 0300-7654321" maxlength="12"><p class="errmsg">Format: 0300-1234567</p></div>
+          <div class="field relative sm:col-span-2"><label class="label">Relation with Guardian</label><i class="lead fa-solid fa-people-arrows" style="top:2.2rem"></i><select id="relation" class="input"><option>Father</option><option>Mother</option><option>Brother</option><option>Uncle</option><option>Other</option></select></div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step hidden mt-6" data-step="3">
+        <div class="label">Select Program *</div>
+        <div class="grid grid-cols-2 gap-3" id="progOpts">
+          <div class="opt border-2 border-slate-200 rounded-xl p-3" data-v="BS Commerce"><i class="fa-solid fa-briefcase text-emerald-700 mr-1"></i><b class="text-sm">BS Commerce</b><div class="text-[11px] text-slate-500">8 Semesters</div></div>
+          <div class="opt border-2 border-slate-200 rounded-xl p-3" data-v="BS Accounting & Finance"><i class="fa-solid fa-chart-line text-emerald-700 mr-1"></i><b class="text-sm">BS Acc. &amp; Finance</b><div class="text-[11px] text-slate-500">8 Semesters</div></div>
+          <div class="opt border-2 border-slate-200 rounded-xl p-3" data-v="ADP Commerce"><i class="fa-solid fa-scroll text-emerald-700 mr-1"></i><b class="text-sm">ADP Commerce</b><div class="text-[11px] text-slate-500">4 Semesters</div></div>
+          <div class="opt border-2 border-slate-200 rounded-xl p-3" data-v="I.Com (Commerce)"><i class="fa-solid fa-book-open-reader text-emerald-700 mr-1"></i><b class="text-sm">I.Com / ICS</b><div class="text-[11px] text-slate-500">Part 1 &amp; 2</div></div>
+        </div>
+        <p id="progErr" class="errmsg">Please select a program.</p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mt-4">
+          <div class="field relative"><label class="label">Semester / Year</label><i class="lead fa-solid fa-layer-group" style="top:2.2rem"></i><select id="sem" class="input"><option>Select program first</option></select></div>
+          <div class="field relative"><label class="label">Shift</label><i class="lead fa-solid fa-sun" style="top:2.2rem"></i><select id="shift" class="input"><option>Morning</option><option>Evening</option></select></div>
+          <div class="field relative sm:col-span-2"><label class="label">College Email *</label><i class="lead fa-solid fa-envelope" style="top:2.2rem"></i><input id="email" type="email" class="input" placeholder="e.g. ali@ggcck.edu.pk"><p class="errmsg">Enter a valid email address.</p></div>
+          <div class="field relative"><label class="label">Password *</label><i class="lead fa-solid fa-lock" style="top:2.2rem"></i><input id="pass" type="password" class="input pr-10" placeholder="••••••••"><button type="button" class="eye absolute right-3 top-9 text-slate-400 hover:text-emerald-700" data-t="pass"><i class="fa-solid fa-eye"></i></button><p class="errmsg">At least 6 characters.</p>
+            <div class="strength flex gap-1 mt-2"><span></span><span></span><span></span><span></span></div><div id="strTxt" class="text-[11px] text-slate-400 mt-1">Password strength</div></div>
+          <div class="field relative"><label class="label">Confirm Password *</label><i class="lead fa-solid fa-lock-open" style="top:2.2rem"></i><input id="pass2" type="password" class="input pr-10" placeholder="••••••••"><button type="button" class="eye absolute right-3 top-9 text-slate-400 hover:text-emerald-700" data-t="pass2"><i class="fa-solid fa-eye"></i></button><p class="errmsg">Passwords do not match.</p></div>
+        </div>
+        <p id="caps" class="hidden text-xs text-amber-600 mt-2"><i class="fa-solid fa-triangle-exclamation fa-beat-fade mr-1"></i>Caps Lock is ON.</p>
+      </div>
+
+      <!-- STEP 4: REVIEW -->
+      <div class="step hidden mt-6" data-step="4">
+        <div class="text-sm font-semibold mb-3"><i class="fa-solid fa-clipboard-list text-emerald-700 mr-1"></i>Please review your information</div>
+        <div id="review" class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm bg-slate-50 border border-slate-200 rounded-xl p-4"></div>
+        <label class="flex items-start gap-2 mt-4 text-sm text-slate-600 cursor-pointer"><input id="terms" type="checkbox" class="accent-emerald-700 w-4 h-4 mt-0.5"> I confirm that the information is correct and I agree to the college portal rules and privacy policy.</label>
+        <p id="termsErr" class="errmsg">Please accept the terms to continue.</p>
+      </div>
+
+      <!-- Nav buttons -->
+      <div class="flex gap-3 mt-7">
+        <button type="button" id="prev" class="btn-outline hidden"><i class="fa-solid fa-arrow-left mr-2"></i>Back</button>
+        <button type="button" id="next" class="btn-primary flex-1">Next <i class="fa-solid fa-arrow-right ml-2 fa-fade"></i></button>
+        <button type="submit" id="submit" class="btn-primary flex-1 hidden"><span id="btnText"><i class="fa-solid fa-circle-check mr-2"></i>Complete Registration</span></button>
+      </div>
+
+      <div class="text-sm text-slate-500 mt-6 text-center">Already registered? <a class="text-emerald-700 font-semibold hover:underline" href="/login"><i class="fa-solid fa-right-to-bracket mr-1"></i>Sign In</a></div>
+      <div class="mt-4 pt-4 border-t border-slate-100 text-[11px] text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
+        <span><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>Secure registration</span>
+        <span><i class="fa-solid fa-circle-question text-emerald-600 mr-1"></i>Help: college office, Mon–Sat 8:00 AM – 2:00 PM</span>
+      </div>
+
+      <!-- Success overlay -->
+      <div id="success" class="hidden absolute inset-0 bg-white rounded-2xl grid place-items-center text-center p-8 a-zoom">
+        <div>
+          <div class="w-24 h-24 mx-auto rounded-full bg-emerald-100 grid place-items-center" style="animation:pop .6s both">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="chk" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h2 class="text-2xl font-bold mt-5">Registration Complete!</h2>
+          <p class="text-sm text-slate-500 mt-2">Welcome, <b id="sName"></b>. Your account has been created (demo).</p>
+          <a href="/login" class="btn-primary mt-6 inline-block"><i class="fa-solid fa-right-to-bracket mr-2"></i>Go to Sign In</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="toasts" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const TOTAL=4; let cur=1, program='';
+const SEMS={'BS Commerce':8,'BS Accounting & Finance':8,'ADP Commerce':4};
+
+// particles
+for(let i=0;i<18;i++){const p=document.createElement('span');p.className='particle';const s=4+Math.random()*10;
+  p.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s`;$('particles').appendChild(p)}
+
+// input masks
+function mask(el,fn){el.addEventListener('input',()=>{el.value=fn(el.value)})}
+const digits=v=>v.replace(/\D/g,'');
+mask($('mobile'),v=>{v=digits(v).slice(0,11);return v.length>4?v.slice(0,4)+'-'+v.slice(4):v});
+mask($('gphone'),v=>{v=digits(v).slice(0,11);return v.length>4?v.slice(0,4)+'-'+v.slice(4):v});
+mask($('cnic'),v=>{v=digits(v).slice(0,13);let o=v.slice(0,5);if(v.length>5)o+='-'+v.slice(5,12);if(v.length>12)o+='-'+v.slice(12);return o});
+
+// program options
+document.querySelectorAll('#progOpts .opt').forEach(o=>o.onclick=()=>{
+  document.querySelectorAll('#progOpts .opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');
+  program=o.dataset.v;$('progErr').style.display='none';
+  const s=$('sem');s.innerHTML='';
+  if(program==='I.Com (Commerce)'){['1st Year','2nd Year'].forEach(v=>s.add(new Option(v,v)))}
+  else for(let i=1;i<=SEMS[program];i++)s.add(new Option('Semester '+i,'Semester '+i));
+});
+
+// password: eye, strength, caps
+document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=$(b.dataset.t),sh=i.type==='password';i.type=sh?'text':'password';b.innerHTML=`<i class="fa-solid ${sh?'fa-eye-slash':'fa-eye'}"></i>`});
+$('pass').addEventListener('input',()=>{
+  const v=$('pass').value;let sc=0;if(v.length>=6)sc++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))sc++;if(/\d/.test(v))sc++;if(/[^A-Za-z0-9]/.test(v)||v.length>=12)sc++;
+  const cols=['#e11d48','#f59e0b','#84cc16','#10b981'],txt=['Weak','Fair','Good','Strong'];
+  document.querySelectorAll('.strength span').forEach((s,i)=>s.style.background=i<sc?cols[sc-1]:'#e2e8f0');
+  $('strTxt').textContent=v?txt[Math.max(sc-1,0)]:'Password strength';
+});
+['pass','pass2'].forEach(id=>$(id).addEventListener('keyup',e=>$('caps').classList.toggle('hidden',!e.getModifierState('CapsLock'))));
+
+// validation
+function mark(el,ok){el.classList.toggle('err',!ok);el.classList.toggle('ok',ok&&el.value!=='');el.parentElement.classList.toggle('has-err',!ok);return ok}
+function validate(step){
+  let ok=true;
+  if(step===1){
+    ok&=mark($('name'),$('name').value.trim().length>=3);
+    if($('dob').value){const age=(Date.now()-new Date($('dob').value))/31557600000;ok&=mark($('dob'),age>=10&&age<=60)}
+    if($('cnic').value)ok&=mark($('cnic'),/^\d{5}-\d{7}-\d$/.test($('cnic').value));
+    if($('mobile').value)ok&=mark($('mobile'),/^03\d{2}-\d{7}$/.test($('mobile').value));
+  }
+  if(step===2&&$('gphone').value)ok&=mark($('gphone'),/^03\d{2}-\d{7}$/.test($('gphone').value));
+  if(step===3){
+    if(!program){$('progErr').style.display='block';ok=false}
+    ok&=mark($('email'),/^\S+@\S+\.\S+$/.test($('email').value));
+    ok&=mark($('pass'),$('pass').value.length>=6);
+    ok&=mark($('pass2'),$('pass2').value===$('pass').value&&$('pass2').value!=='');
+  }
+  if(step===4){ok=$('terms').checked;$('termsErr').style.display=ok?'none':'block'}
+  return !!ok;
+}
+
+// stepper
+function show(n,back){
+  document.querySelectorAll('.step').forEach(s=>s.classList.add('hidden'));
+  const s=document.querySelector(`.step[data-step="${n}"]`);s.classList.remove('hidden','step-in','step-back');void s.offsetWidth;s.classList.add(back?'step-back':'step-in');
+  for(let i=1;i<=TOTAL;i++){const d=$('d'+i);d.classList.toggle('active',i===n);d.classList.toggle('done',i<n);
+    d.innerHTML=i<n?'<i class="fa-solid fa-check"></i>':['<i class="fa-solid fa-user"></i>','<i class="fa-solid fa-people-roof"></i>','<i class="fa-solid fa-graduation-cap"></i>','<i class="fa-solid fa-clipboard-check"></i>'][i-1]}
+  $('bar').style.width=(n/TOTAL*100)+'%';
+  $('prev').classList.toggle('hidden',n===1);$('next').classList.toggle('hidden',n===TOTAL);$('submit').classList.toggle('hidden',n!==TOTAL);
+  if(n===TOTAL)buildReview();
+  cur=n;
+}
+$('next').onclick=()=>{if(validate(cur))show(cur+1,false);else shake()};
+$('prev').onclick=()=>show(cur-1,true);
+function shake(){const f=$('regForm');f.classList.remove('a-shake');void f.offsetWidth;f.classList.add('a-shake');toast('Please fix the highlighted fields','fa-circle-exclamation',true)}
+
+function buildReview(){
+  const rows=[['Full Name',$('name').value,'fa-user'],['Father / Guardian',$('father').value||'—','fa-user-tie'],['Date of Birth',$('dob').value||'—','fa-cake-candles'],['Gender',$('gender').value,'fa-venus-mars'],
+   ['CNIC / B-Form',$('cnic').value||'—','fa-id-card'],['Mobile',$('mobile').value||'—','fa-mobile-screen'],['Address',[$('address').value,$('city').value,$('district').value].filter(Boolean).join(', ')||'—','fa-house'],
+   ['Guardian',($('gname').value||'—')+' ('+$('relation').value+')','fa-user-shield'],['Guardian Contact',$('gphone').value||'—','fa-phone'],
+   ['Program',program+' • '+$('sem').value,'fa-graduation-cap'],['Shift',$('shift').value,'fa-sun'],['Email',$('email').value,'fa-envelope']];
+  $('review').innerHTML=rows.map(r=>`<div class="py-1 border-b border-slate-200/70"><i class="fa-solid ${r[2]} text-emerald-700 w-5"></i><span class="text-slate-500">${r[0]}:</span> <b class="break-words">${r[1].replace(/</g,'&lt;')}</b></div>`).join('');
+}
+
+// submit (demo: no backend)
+$('regForm').addEventListener('submit',e=>{
+  e.preventDefault();if(!validate(4)){shake();return}
+  $('submit').disabled=true;$('btnText').innerHTML='<i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Creating account…';
+  setTimeout(()=>{ $('sName').textContent=$('name').value;$('success').classList.remove('hidden');confetti();toast('Account created (demo)','fa-circle-check') },1400);
+});
+// live validation clear
+document.querySelectorAll('.input').forEach(i=>i.addEventListener('input',()=>{i.classList.remove('err');i.parentElement.classList.remove('has-err')}));
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();cur<TOTAL?$('next').click():null}});
+
+function confetti(){const c=['#10b981','#0d9488','#f59e0b','#3b82f6','#ec4899'];for(let i=0;i<60;i++){const d=document.createElement('i');d.className='conf';d.style.cssText=`left:${Math.random()*100}vw;background:${c[i%5]};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
+function toast(msg,icon,bad){const t=document.createElement('div');t.className=`toast flex items-center gap-2 text-white text-sm px-4 py-3 rounded-xl shadow-lg ${bad?'bg-rose-600':'bg-emerald-700'}`;t.innerHTML=`<i class="fa-solid ${icon}"></i><span>${msg}</span>`;$('toasts').appendChild(t);setTimeout(()=>{t.style.transition='.4s';t.style.opacity=0;t.style.transform='translateX(100%)';setTimeout(()=>t.remove(),400)},3000)}
+show(1);
+</script>
+</body>
+</html>

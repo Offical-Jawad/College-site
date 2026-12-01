@@ -1,0 +1,314 @@
+/* ==============================
+   SALE INVOICES / STUDENTS DIRECTORY PAGE LAYOUT CSS
+   ============================== */
+
+:root {
+    --primary: #1685c5;
+    --success: #319b08;
+    --border: #e2e5e9;
+    --background: #f1f4f6;
+    --text: #263238;
+    --white: #ffffff;
+}
+
+/* Main Page */
+.sale-invoices-page {
+    width: 100%;
+    min-height: 100%;
+    padding: 20px 15px;
+    background: var(--background);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    box-sizing: border-box;
+}
+
+/* Page Heading */
+.sale-invoices-page .page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.sale-invoices-page .page-heading h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 0;
+}
+
+/* Filter Card */
+.sale-invoices-page .filter-card {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 22px 15px;
+    margin-bottom: 14px;
+    border-radius: 3px;
+}
+
+.sale-invoices-page .filter-card h5 {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 28px;
+    margin-top: 0;
+    color: #222;
+}
+
+/* Filter Grid */
+.sale-invoices-page .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+    align-items: end;
+}
+
+/* Form Fields */
+.sale-invoices-page .form-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sale-invoices-page label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #202020;
+}
+
+.sale-invoices-page input,
+.sale-invoices-page select {
+    width: 100%;
+    height: 43px;
+    padding: 8px 12px;
+    border: 1px solid #ced2d6;
+    border-radius: 3px;
+    background: #fff;
+    font-size: 14px;
+    color: #444;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.sale-invoices-page input:focus,
+.sale-invoices-page select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 4px rgba(22, 133, 197, 0.2);
+}
+
+/* Buttons */
+.sale-invoices-page .filter-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.sale-invoices-page button {
+    min-height: 42px;
+    padding: 9px 24px;
+    border: none;
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sale-invoices-page .btn-show {
+    background: #1685c5;
+    color: white;
+}
+
+.sale-invoices-page .btn-create {
+    background: #319b08;
+    color: white;
+}
+
+.sale-invoices-page .btn-clear,
+.sale-invoices-page .btn-print {
+    background: #e1e1e1;
+    color: #222;
+}
+
+.sale-invoices-page button:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+/* Invoice Table Card */
+.sale-invoices-page .table-card {
+    width: 100%;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 24px 15px 15px;
+    border-radius: 3px;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+/* Table */
+.sale-invoices-page table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 850px;
+}
+
+.sale-invoices-page table thead th {
+    padding: 14px 15px;
+    background: #fff;
+    color: #111;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    border: 1px solid #dedede;
+    white-space: nowrap;
+}
+
+.sale-invoices-page table tbody td {
+    padding: 13px 15px;
+    font-size: 13px;
+    color: #777;
+    border: 1px solid #e3e3e3;
+    vertical-align: middle;
+}
+
+.sale-invoices-page table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.sale-invoices-page table tbody tr:hover {
+    background: #f7faff;
+}
+
+/* Table Action Buttons */
+.sale-invoices-page .action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.sale-invoices-page .action-buttons a,
+.sale-invoices-page .action-buttons button {
+    padding: 0;
+    min-height: auto;
+    background: transparent;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.sale-invoices-page .action-buttons button:hover {
+    transform: scale(1.15);
+    opacity: 1;
+}
+
+/* Breadcrumb */
+.sale-invoices-page .breadcrumb {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 25px;
+}
+
+/* Modal for Add / Edit */
+.sale-invoices-page .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 15px;
+}
+
+.sale-invoices-page .modal-container {
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.sale-invoices-page .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+    background: #fafbfc;
+}
+
+.sale-invoices-page .modal-header h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 0;
+}
+
+.sale-invoices-page .modal-body {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.sale-invoices-page .modal-body .full-width {
+    grid-column: 1 / -1;
+}
+
+.sale-invoices-page .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    background: #fafbfc;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .sale-invoices-page .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .sale-invoices-page {
+        padding: 15px 10px;
+    }
+
+    .sale-invoices-page .filter-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .sale-invoices-page .filter-card {
+        padding: 18px 12px;
+    }
+
+    .sale-invoices-page .filter-actions {
+        gap: 8px;
+    }
+
+    .sale-invoices-page button {
+        padding: 9px 15px;
+    }
+
+    .sale-invoices-page .table-card {
+        padding: 15px 10px;
+    }
+    
+    .sale-invoices-page .modal-body {
+        grid-template-columns: 1fr;
+    }
+}

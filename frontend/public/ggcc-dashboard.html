@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Govt. Graduate College of Commerce Kamoke</title>
+  <script>
+    /* apply saved appearance BEFORE first paint (no flash) */
+    try {
+      const p = JSON.parse(localStorage.getItem('ggcc-prefs') || '{}'), r = document.documentElement;
+      if (p.theme && p.theme !== 'auto') r.dataset.theme = p.theme;
+      if (p.accent) r.dataset.accent = p.accent;
+      if (p.sidebar) r.dataset.sidebar = p.sidebar;
+      if (p.density) r.dataset.density = p.density;
+    } catch (e) { }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="ggcc-dashboard.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo">GGCC</div>
+        <div><b>GGCC Kamoke</b><small>Govt. Graduate College</small></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-label">Main</div>
+        <a href="/app" aria-current="page" data-tip="Dashboard"><i class="fa-solid fa-gauge-high"></i><span
+            class="txt">Dashboard</span></a>
+        <a href="/app/students" data-tip="Students"><i class="fa-solid fa-user-graduate"></i><span
+            class="txt">Students</span></a>
+        <a href="/app/users" data-tip="Faculty & Staff"><i class="fa-solid fa-users"></i><span class="txt">Faculty &amp;
+            Staff</span></a>
+        <a href="/app/classes" data-tip="Classes & Semesters"><i class="fa-solid fa-school"></i><span
+            class="txt">Classes &amp; Semesters</span></a>
+        <div class="nav-label">Attendance</div>
+        <a href="/app/attendance" data-tip="Mark Attendance"><i class="fa-solid fa-clipboard-check"></i><span
+            class="txt">Mark Attendance</span></a>
+        <a href="/app/attendance-records" data-tip="Attendance Records"><i class="fa-solid fa-calendar-check"></i><span
+            class="txt">Attendance Records</span></a>
+        <div class="nav-label">College</div>
+        <a href="/app/timetable" data-tip="Timetable"><i class="fa-solid fa-calendar-days"></i><span
+            class="txt">Timetable</span></a>
+        <a href="/app/notices" data-tip="Notices"><i class="fa-solid fa-bullhorn"></i><span
+            class="txt">Notices</span><span class="count">3</span></a>
+        <a href="/app/profile" data-tip="Profile"><i class="fa-solid fa-id-card"></i><span
+            class="txt">Profile</span></a>
+      </nav>
+      <div class="user">
+        <div class="avatar">P</div>
+        <div class="who"><b>Principal / Admin GGCC Kamoke</b><small>admin</small></div>
+        <a href="/login" class="icon-btn danger" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ============ MAIN ============ -->
+    <div class="main-col">
+      <header class="topbar">
+        <button class="icon-btn only-desktop" id="collapseBtn" aria-label="Collapse sidebar"
+          title="Collapse / expand sidebar"><i class="fa-solid fa-angles-left"></i></button>
+        <div class="title">
+          <h1>Govt. Graduate College of Commerce, Kamoke</h1>
+          <p>Welcome, Principal / Admin GGCC Kamoke (admin)</p>
+        </div>
+        <div class="date"><i class="fa-regular fa-calendar"></i><span id="todayLabel"></span></div>
+        <div class="actions">
+          <button class="icon-btn" id="paletteBtn" aria-expanded="false" aria-controls="appearance"
+            title="Appearance"><i class="fa-solid fa-palette"></i></button>
+          <button class="icon-btn" title="Notifications"><i class="fa-solid fa-bell"></i><span
+              class="dot"></span></button>
+
+          <!-- Appearance popover -->
+          <div class="popover" id="appearance" role="dialog" aria-label="Appearance settings">
+            <div class="pop-head"><b><i class="fa-solid fa-palette"></i>Appearance</b><button class="icon-btn"
+                id="closePop" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+
+            <div class="pop-group"><label>Theme</label>
+              <div class="seg" data-key="theme">
+                <button data-v="light"><i class="fa-solid fa-sun"></i>Light</button>
+                <button data-v="dark"><i class="fa-solid fa-moon"></i>Dark</button>
+                <button data-v="auto"><i class="fa-solid fa-circle-half-stroke"></i>Auto</button>
+              </div>
+            </div>
+
+            <div class="pop-group"><label>Accent color</label>
+              <div class="swatches" data-key="accent">
+                <button class="swatch" data-v="emerald" style="--sw:#059669" title="Emerald"></button>
+                <button class="swatch" data-v="blue" style="--sw:#2563eb" title="Blue"></button>
+                <button class="swatch" data-v="violet" style="--sw:#7c3aed" title="Violet"></button>
+                <button class="swatch" data-v="rose" style="--sw:#e11d48" title="Rose"></button>
+                <button class="swatch" data-v="amber" style="--sw:#d97706" title="Amber"></button>
+              </div>
+            </div>
+
+            <div class="pop-group"><label>Sidebar</label>
+              <div class="seg" data-key="sidebar">
+                <button data-v="expanded"><i class="fa-solid fa-table-columns"></i>Expanded</button>
+                <button data-v="collapsed"><i class="fa-solid fa-grip-lines-vertical"></i>Collapsed</button>
+              </div>
+            </div>
+
+            <div class="pop-group"><label>Layout density</label>
+              <div class="seg" data-key="density">
+                <button data-v="comfortable"><i class="fa-solid fa-expand"></i>Comfortable</button>
+                <button data-v="compact"><i class="fa-solid fa-compress"></i>Compact</button>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" id="resetPrefs" style="inline-size:100%"><i
+                class="fa-solid fa-rotate-left"></i>Reset to default</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- Hero -->
+        <section class="hero reveal">
+          <i class="fa-solid fa-graduation-cap float-ico" style="font-size:5rem;inset:12% 22% auto auto"></i>
+          <i class="fa-solid fa-chart-pie float-ico"
+            style="font-size:4rem;inset:auto 8% 8% auto;animation-delay:1.5s"></i>
+          <i class="fa-solid fa-book-open float-ico"
+            style="font-size:3.5rem;inset:auto auto 10% 45%;animation-delay:3s"></i>
+          <div>
+            <span class="tag"><i class="fa-solid fa-building-columns"></i>Higher Education Department, Punjab</span>
+            <h2>Govt. Graduate College of Commerce, Kamoke</h2>
+            <p>Official portal for 1st Year, 2nd Year, BS Commerce, BS Accounting &amp; Finance, and ADP Commerce
+              programs.</p>
+          </div>
+          <div class="loc"><small>Campus Location</small><b><i class="fa-solid fa-location-dot"></i> Kamoke,
+              Gujranwala</b></div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats">
+          <article class="stat reveal" style="--tint:var(--brand);--i:0">
+            <div class="stat-inner">
+              <div class="tile"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div>
+                <div class="label">Students Enrolled</div>
+                <div class="value" data-count="14">0</div>
+              </div>
+            </div>
+          </article>
+          <article class="stat reveal" style="--tint:var(--teal);--i:1">
+            <div class="stat-inner">
+              <div class="tile"><i class="fa-solid fa-users"></i></div>
+              <div>
+                <div class="label">Faculty &amp; Teachers</div>
+                <div class="value" data-count="3">0</div>
+              </div>
+            </div>
+          </article>
+          <article class="stat reveal" style="--tint:var(--warn);--i:2">
+            <div class="stat-inner">
+              <div class="tile"><i class="fa-solid fa-school"></i></div>
+              <div>
+                <div class="label">Programs &amp; Years</div>
+                <div class="value" data-count="8">0</div>
+              </div>
+            </div>
+          </article>
+          <article class="stat reveal" style="--tint:var(--info);--i:3">
+            <div class="stat-inner">
+              <div class="tile"><i class="fa-solid fa-layer-group"></i></div>
+              <div>
+                <div class="label">Active Sections</div>
+                <div class="value" data-count="12">0</div>
+              </div>
+            </div>
+          </article>
+          <article class="stat reveal" style="--tint:var(--violet);--i:4">
+            <div class="stat-inner">
+              <div class="tile"><i class="fa-solid fa-clipboard-check"></i></div>
+              <div>
+                <div class="label">Today's Attendance</div>
+                <div class="value" id="todayCount" data-count="0">0</div>
+              </div>
+            </div>
+          </article>
+          <article class="stat reveal" style="--tint:var(--sky);--i:5">
+            <div class="stat-inner">
+              <div class="tile"><i class="fa-solid fa-bullhorn"></i></div>
+              <div>
+                <div class="label">College Notices</div>
+                <div class="value" data-count="3">0</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bento: viewer + side column -->
+        <section class="bento">
+
+          <div class="panel viewer reveal">
+            <div class="panel-head">
+              <div>
+                <h3><span class="live-dot"></span>Live Attendance Viewer &amp; Saved Records</h3>
+                <p>Filter by date to view all students attendance across 1st Year, 2nd Year &amp; Degree classes.</p>
+              </div>
+              <div class="btns">
+                <a class="btn btn-outline btn-sm" href="/app/attendance-records">Open Full Attendance Sheet <i
+                    class="fa-solid fa-arrow-right"></i></a>
+                <a class="btn btn-primary btn-sm" href="/app/attendance"><i class="fa-solid fa-clipboard-check"></i>Mark
+                  Today</a>
+              </div>
+            </div>
+
+            <div class="filters">
+              <div class="field"><label for="fDate">Filter by Date</label>
+                <div class="row"><input id="fDate" class="control" type="date"><button class="link-btn" id="clearDate"
+                    title="Show all dates">Clear</button></div>
+              </div>
+              <div class="field"><label>Quick Date</label>
+                <div class="seg" id="quick"><button data-q="today" aria-pressed="true">Today</button><button
+                    data-q="yesterday" aria-pressed="false">Yesterday</button></div>
+              </div>
+              <div class="field"><label for="fProg">Program / Class</label>
+                <select id="fProg" class="control">
+                  <option value="">All Programs &amp; Years</option>
+                  <option>I.Com (Commerce) (1st Year)</option>
+                  <option>I.Com (Commerce) (2nd Year)</option>
+                  <option>ICS (Computer &amp; Commerce) (1st Year)</option>
+                  <option>ICS (Computer &amp; Commerce) (2nd Year)</option>
+                  <option>BS Commerce (Semester 1)</option>
+                  <option>BS Commerce (Semester 3)</option>
+                  <option>BS Accounting &amp; Finance (Semester 1)</option>
+                  <option>ADP Commerce (Semester 1)</option>
+                </select>
+              </div>
+              <div class="field"><label for="fStatus">Status</label>
+                <select id="fStatus" class="control">
+                  <option value="">All Statuses</option>
+                  <option value="present">Present Only</option>
+                  <option value="absent">Absent Only</option>
+                  <option value="late">Late Only</option>
+                  <option value="leave">Leave Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="summary">
+              <b>Selected Summary:</b>
+              <span class="badge" id="bTotal">Total: 0</span>
+              <span class="badge" data-s="present" id="bPresent"></span>
+              <span class="badge" data-s="absent" id="bAbsent"></span>
+              <span class="badge" data-s="late" id="bLate"></span>
+              <span class="badge" data-s="leave" id="bLeave"></span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table" id="tbl">
+                <thead>
+                  <tr>
+                    <th>Roll No.</th>
+                    <th>Student</th>
+                    <th>Program</th>
+                    <th>Status</th>
+                    <th>Marked By</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+              </table>
+              <div class="empty hidden" id="empty">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <p><b id="emptyMsg">No attendance marked for this date.</b></p>
+                <div style="margin-block-start:.5rem"><a href="/app/attendance">Click here to mark attendance now</a>
+                  &nbsp;•&nbsp; <button id="jumpLatest">Preview latest sample records</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="aside">
+            <div class="panel reveal" style="--i:1">
+              <div class="panel-title"><i class="fa-solid fa-chart-line"></i>Attendance trend (recent days)</div>
+              <div class="chart-wrap" id="chartWrap"><svg id="chart" viewBox="0 0 640 270" role="img"
+                  aria-label="Attendance trend chart"></svg>
+                <div class="tip" id="tip"></div>
+              </div>
+              <div class="chart-legend" id="legend"></div>
+            </div>
+
+            <div class="panel reveal" style="--i:2">
+              <div class="panel-title"><i class="fa-solid fa-bullhorn"></i>Recent Notices</div>
+              <div class="notice-list">
+                <article class="notice" data-p="normal">
+                  <div class="n-ico"><i class="fa-solid fa-champagne-glasses"></i></div>
+                  <div><b>Orientation Ceremony for 1st Year Freshmen</b>
+                    <div class="meta"><i class="fa-regular fa-calendar"></i>Nov 18, 2026<span class="badge"
+                        data-s="normal">Normal</span></div>
+                  </div>
+                </article>
+                <article class="notice" data-p="high">
+                  <div class="n-ico"><i class="fa-solid fa-user-check"></i></div>
+                  <div><b>2nd Year Class Commencement &amp; Roll Call Schedule</b>
+                    <div class="meta"><i class="fa-regular fa-calendar"></i>Nov 18, 2026<span class="badge"
+                        data-s="high"><i class="fa-solid fa-triangle-exclamation"></i>High</span></div>
+                  </div>
+                </article>
+                <article class="notice" data-p="urgent">
+                  <div class="n-ico"><i class="fa-solid fa-door-open"></i></div>
+                  <div><b>Admissions Open: 1st Year (I.Com / ICS) &amp; BS 1st Semester</b>
+                    <div class="meta"><i class="fa-regular fa-calendar"></i>Nov 18, 2026<span class="badge"
+                        data-s="urgent"><i class="fa-solid fa-circle-exclamation"></i>Urgent</span></div>
+                  </div>
+                </article>
+              </div>
+              <div class="panel-foot"><a class="btn btn-outline btn-sm" href="/app/notices">View all notices <i
+                    class="fa-solid fa-arrow-right"></i></a></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="toasts" id="toasts"></div>
+
+  <script>
+    const $ = id => document.getElementById(id), root = document.documentElement;
+    const fmtISO = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' }).format(d);
+    const now = new Date(), TODAY = fmtISO(now), YESTERDAY = fmtISO(new Date(now - 864e5));
+    $('todayLabel').textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(now);
+
+    /* =============== APPEARANCE: theme / accent / sidebar / density =============== */
+    const DEFAULTS = { theme: 'auto', accent: 'emerald', sidebar: 'expanded', density: 'comfortable' };
+    let prefs = { ...DEFAULTS };
+    try { Object.assign(prefs, JSON.parse(localStorage.getItem('ggcc-prefs') || '{}')); } catch (e) { }
+
+    function applyPrefs(animate) {
+      if (animate) { root.classList.add('theming'); setTimeout(() => root.classList.remove('theming'), 450); }
+      prefs.theme === 'auto' ? root.removeAttribute('data-theme') : root.dataset.theme = prefs.theme;
+      root.dataset.accent = prefs.accent; root.dataset.sidebar = prefs.sidebar; root.dataset.density = prefs.density;
+      document.querySelectorAll('[data-key]').forEach(g => g.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === prefs[g.dataset.key])));
+      $('collapseBtn').title = prefs.sidebar === 'collapsed' ? 'Expand sidebar' : 'Collapse sidebar';
+      try { localStorage.setItem('ggcc-prefs', JSON.stringify(prefs)); } catch (e) { }
+    }
+    document.querySelectorAll('[data-key]').forEach(g => g.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { prefs[g.dataset.key] = b.dataset.v; applyPrefs(true); }));
+    $('resetPrefs').onclick = () => { prefs = { ...DEFAULTS }; applyPrefs(true); toast('Appearance reset to default', 'fa-rotate-left'); };
+    $('collapseBtn').onclick = () => { prefs.sidebar = prefs.sidebar === 'collapsed' ? 'expanded' : 'collapsed'; applyPrefs(); };
+    applyPrefs();
+
+    /* popover open / close */
+    const pop = $('appearance'), pBtn = $('paletteBtn');
+    function togglePop(open) { pop.classList.toggle('open', open); pBtn.setAttribute('aria-expanded', open); }
+    pBtn.onclick = e => { e.stopPropagation(); togglePop(!pop.classList.contains('open')); };
+    $('closePop').onclick = () => togglePop(false);
+    document.addEventListener('click', e => { if (!pop.contains(e.target) && e.target !== pBtn) togglePop(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') togglePop(false); });
+
+    /* mobile sidebar */
+    const side = () => { $('sidebar').classList.toggle('open'); $('scrim').classList.toggle('show'); };
+    if ($('menuBtn')) $('menuBtn').onclick = side;
+    $('scrim').onclick = side;
+
+    /* =============== Reveal + counters =============== */
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+    }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    function countUp(el) {
+      const to = +el.dataset.count; if (!to) { el.textContent = 0; return; }
+      const t0 = performance.now(), dur = 1100;
+      (function step(t) { const p = Math.min((t - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
+    }
+
+    /* =============== Attendance viewer (sample data) =============== */
+    const D = '2026-11-18', T = 'Prof. Muhammad Tariq', P = 'Principal / Admin';
+    const records = [
+      [D, 'ADP-2025-001', 'Zain Ul Abideen', 'ADP Commerce (Semester 1)', 'late', T],
+      [D, 'BSAF-2025-001', 'Fatima Noor', 'BS Accounting & Finance (Semester 1)', 'present', T],
+      [D, 'COM-2025-001', 'Muhammad Ali Ahmad', 'BS Commerce (Semester 1)', 'present', T],
+      [D, 'COM-2025-002', 'Hamza Khan', 'BS Commerce (Semester 1)', 'leave', T],
+      [D, 'DEMO-001', 'Alice Smith (Demo Student)', 'I.Com (Commerce) (1st Year)', 'leave', P],
+      [D, 'ICOM-1st-001', 'Muhammad Bilal Hassan', 'I.Com (Commerce) (1st Year)', 'present', P],
+      [D, 'ICOM-1st-002', 'Saad Ali Cheema', 'I.Com (Commerce) (1st Year)', 'late', P],
+      [D, 'ICOM-1st-003', 'Abdullah Tariq', 'I.Com (Commerce) (1st Year)', 'present', P],
+      [D, 'ICOM-2nd-001', 'Danish Malik', 'I.Com (Commerce) (2nd Year)', 'leave', T],
+      [D, 'ICOM-2nd-002', 'Faisal Ur Rehman', 'I.Com (Commerce) (2nd Year)', 'present', T],
+      [D, 'ICS-1st-001', 'Ahmad Raza', 'ICS (Computer & Commerce) (1st Year)', 'late', T],
+      [D, 'ICS-2nd-001', 'Shahid Mehmood', 'ICS (Computer & Commerce) (2nd Year)', 'present', T]
+    ];
+    const STATUS = { present: ['fa-circle-check', 'Present'], absent: ['fa-circle-xmark', 'Absent'], late: ['fa-clock', 'Late'], leave: ['fa-circle-exclamation', 'Leave'] };
+    $('fDate').value = TODAY;
+    $('todayCount').dataset.count = records.filter(r => r[0] === TODAY).length;
+
+    function renderViewer() {
+      const d = $('fDate').value, pr = $('fProg').value, st = $('fStatus').value;
+      const list = records.filter(r => (!d || r[0] === d) && (!pr || r[3] === pr) && (!st || r[4] === st));
+      const c = s => list.filter(r => r[4] === s).length, n = list.length;
+      $('bTotal').textContent = 'Total: ' + n;
+      $('bPresent').innerHTML = `<i class="fa-solid fa-circle-check"></i>Present: ${c('present')} (${n ? Math.round(c('present') / n * 100) : 0}%)`;
+      $('bAbsent').innerHTML = `<i class="fa-solid fa-circle-xmark"></i>Absent: ${c('absent')}`;
+      $('bLate').innerHTML = `<i class="fa-solid fa-clock"></i>Late: ${c('late')}`;
+      $('bLeave').innerHTML = `<i class="fa-solid fa-circle-exclamation"></i>Leave: ${c('leave')}`;
+      $('tbody').innerHTML = list.map((r, i) => `<tr style="--i:${i}"><td class="mono">${r[1]}</td><td><b>${r[2]}</b></td><td class="muted">${r[3]}</td><td><span class="badge" data-s="${r[4]}"><i class="fa-solid ${STATUS[r[4]][0]}"></i>${STATUS[r[4]][1]}</span></td><td class="muted">${r[5]}</td></tr>`).join('');
+      $('tbl').classList.toggle('hidden', !n); $('empty').classList.toggle('hidden', n > 0);
+      $('emptyMsg').textContent = d ? `No attendance marked for date ${d}.` : 'No attendance records match these filters.';
+    }
+    function setQuick(q) { document.querySelectorAll('#quick button').forEach(b => b.setAttribute('aria-pressed', b.dataset.q === q)); }
+    document.querySelectorAll('#quick button').forEach(b => b.onclick = () => { $('fDate').value = b.dataset.q === 'today' ? TODAY : YESTERDAY; setQuick(b.dataset.q); renderViewer(); });
+    $('fDate').onchange = () => { setQuick($('fDate').value === TODAY ? 'today' : $('fDate').value === YESTERDAY ? 'yesterday' : ''); renderViewer(); };
+    $('clearDate').onclick = () => { $('fDate').value = ''; setQuick(''); renderViewer(); };
+    $('jumpLatest').onclick = () => { $('fDate').value = D; setQuick(''); renderViewer(); toast('Showing sample records of ' + D, 'fa-circle-info'); };
+    $('fProg').onchange = $('fStatus').onchange = renderViewer;
+    renderViewer();
+
+    /* =============== Chart (animated SVG, colors from CSS variables) =============== */
+    const chartData = [{ d: 'Nov 16', p: 7, a: 2, l: 1 }, { d: 'Nov 17', p: 7, a: 2, l: 2 }, { d: 'Nov 18', p: 6, a: 0, l: 3 }];
+    const series = [{ k: 'p', name: 'Present', c: 'var(--ok)' }, { k: 'a', name: 'Absent', c: 'var(--bad)' }, { k: 'l', name: 'Late', c: 'var(--warn)' }];
+    const hidden = new Set();
+    function drawChart() {
+      const W = 640, H = 270, L = 40, R = 24, T = 14, B = 40, max = 8, n = chartData.length;
+      const x = i => L + (W - L - R) * i / (n - 1), y = v => T + (H - T - B) * (1 - v / max);
+      const smooth = k => chartData.map((p, i) => {
+        if (!i) return `M${x(0)},${y(p[k])}`;
+        const mx = (x(i - 1) + x(i)) / 2; return `C${mx},${y(chartData[i - 1][k])} ${mx},${y(p[k])} ${x(i)},${y(p[k])}`;
+      }).join(' ');
+      let s = `<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ok);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--ok);stop-opacity:0"/></linearGradient></defs>`;
+      for (let v = 0; v <= max; v += 2) s += `<line class="grid-line" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis-text" x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+      chartData.forEach((p, i) => s += `<text class="axis-text" x="${x(i)}" y="${H - 14}" text-anchor="middle">${p.d}</text>`);
+      s += `<path class="area ${hidden.has('p') ? 'hide' : ''}" d="${smooth('p')} L${x(n - 1)},${y(0)} L${x(0)},${y(0)} Z" fill="url(#area)" style="transition:opacity .3s"/>`;
+      series.forEach((se, si) => {
+        s += `<path class="series ${hidden.has(se.k) ? 'hide' : ''}" pathLength="1" d="${smooth(se.k)}" stroke="${se.c}" style="animation-delay:${si * .15}s"/>`;
+        s += `<g class="dots ${hidden.has(se.k) ? 'hide' : ''}" style="transition:opacity .3s">` + chartData.map((p, i) => `<circle class="dot-pt" cx="${x(i)}" cy="${y(p[se.k])}" r="4" stroke="${se.c}"/>`).join('') + `</g>`;
+      });
+      chartData.forEach((p, i) => {
+        const w = (W - L - R) / (n - 1);
+        s += `<line class="hover-line" data-i="${i}" x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - B}"/><rect class="hover-col" data-i="${i}" x="${x(i) - w / 2}" y="${T}" width="${w}" height="${H - T - B}"/>`;
+      });
+      $('chart').innerHTML = s;
+      const tip = $('tip'), wrap = $('chartWrap');
+      $('chart').querySelectorAll('.hover-col').forEach(r => {
+        const i = +r.dataset.i, line = $('chart').querySelector(`.hover-line[data-i="${i}"]`);
+        r.onmousemove = e => {
+          const box = wrap.getBoundingClientRect(), p = chartData[i];
+          tip.innerHTML = `<b>${p.d}</b>` + series.filter(se => !hidden.has(se.k)).map(se => `<div><span style="color:${se.c}">● ${se.name}</span><b style="margin:0">${p[se.k]}</b></div>`).join('');
+          tip.style.left = Math.max(0, Math.min(e.clientX - box.left + 14, box.width - 150)) + 'px'; tip.style.top = (e.clientY - box.top - 20) + 'px';
+          tip.classList.add('show'); line.style.opacity = 1;
+        };
+        r.onmouseleave = () => { tip.classList.remove('show'); line.style.opacity = 0; };
+      });
+    }
+    $('legend').innerHTML = series.map(se => `<button style="--c:${se.c}" aria-pressed="true" data-k="${se.k}">${se.name}</button>`).join('');
+    $('legend').querySelectorAll('button').forEach(b => b.onclick = () => {
+      const k = b.dataset.k; hidden.has(k) ? hidden.delete(k) : hidden.add(k);
+      b.setAttribute('aria-pressed', !hidden.has(k)); drawChart();
+    });
+    drawChart();
+
+    /* =============== Toast =============== */
+    function toast(msg, icon) {
+      const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
+      $('toasts').appendChild(t);
+      setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 400); }, 2800);
+    }
+  </script>
+</body>
+
+</html>

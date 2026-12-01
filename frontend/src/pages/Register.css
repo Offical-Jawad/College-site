@@ -1,0 +1,268 @@
+/* ---------- Register / Create Student Account custom styling & animations ---------- */
+.register-page {
+  font-family: 'Inter', sans-serif;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes stepIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes stepBack {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-16px) rotate(5deg); }
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes ripple {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .4); }
+  100% { box-shadow: 0 0 0 22px rgba(255, 255, 255, 0); }
+}
+@keyframes blob {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: .7; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+@keyframes confetti {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(80vh) rotate(720deg); opacity: 0; }
+}
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+
+.a-up { animation: fadeUp .7s both; }
+.a-left { animation: fadeLeft .7s both; }
+.a-zoom { animation: zoomIn .6s both; }
+.a-float { animation: float 6s ease-in-out infinite; }
+.a-blob { animation: blob 10s ease-in-out infinite; }
+.a-shake { animation: shakeX .5s ease-in-out; }
+.step-in { animation: stepIn .45s both; }
+.step-back { animation: stepBack .45s both; }
+
+.reg-grad-anim {
+  background: linear-gradient(135deg, #065f46, #0f766e, #164e63, #065f46);
+  background-size: 300% 300%;
+  animation: gradientMove 12s ease infinite;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, .25);
+  animation: rise linear infinite;
+  pointer-events: none;
+}
+
+.logo-ring {
+  animation: ripple 2s infinite;
+}
+
+.reg-input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: .75rem;
+  padding: .65rem .75rem .65rem 2.5rem;
+  background: #fff;
+  transition: .25s;
+  font-size: .9rem;
+}
+select.reg-input {
+  padding-left: 2.5rem;
+}
+.reg-input:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, .2);
+}
+.reg-input.err {
+  border-color: #e11d48 !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, .12) !important;
+}
+.reg-input.ok {
+  border-color: #10b981;
+}
+
+.reg-field:focus-within i.lead {
+  color: #059669;
+  transform: scale(1.15);
+}
+.reg-field i.lead {
+  transition: .25s;
+  position: absolute;
+  top: 2.2rem;
+  left: .9rem;
+  color: #94a3b8;
+  font-size: .85rem;
+}
+
+.reg-label {
+  font-size: .8rem;
+  font-weight: 500;
+  color: #334155;
+  margin-bottom: .25rem;
+  display: block;
+}
+
+.errmsg {
+  font-size: .75rem;
+  color: #e11d48;
+  margin-top: .25rem;
+}
+
+.reg-btn-primary {
+  background: linear-gradient(90deg, #047857, #0d9488);
+  color: #fff !important;
+  border-radius: .75rem;
+  font-weight: 600;
+  padding: .75rem 1.25rem;
+  transition: .3s;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.reg-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px -8px rgba(4, 120, 87, .6);
+  color: #fff !important;
+}
+.reg-btn-primary:active {
+  transform: scale(.98);
+}
+.reg-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+.reg-btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+  transform: skewX(-20deg);
+  transition: .6s;
+}
+.reg-btn-primary:hover::after {
+  left: 140%;
+}
+
+.reg-btn-outline {
+  border: 1.5px solid #047857;
+  color: #047857;
+  border-radius: .75rem;
+  font-weight: 600;
+  padding: .7rem 1.25rem;
+  transition: .3s;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.reg-btn-outline:hover {
+  background: #047857;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.dot {
+  transition: .4s;
+}
+.dot.active {
+  background: #047857 !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, .2);
+  transform: scale(1.1);
+}
+.dot.done {
+  background: #10b981 !important;
+  color: #fff !important;
+}
+
+.bar {
+  transition: width .5s cubic-bezier(.2, .7, .2, 1);
+}
+
+.strength span {
+  height: .3rem;
+  flex: 1;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  transition: .3s;
+}
+
+.toast {
+  animation: slideIn .4s both;
+}
+
+.conf {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 14px;
+  animation: confetti linear forwards;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.chk {
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: drawCheck .6s .3s forwards;
+}
+
+.opt {
+  transition: .25s;
+  cursor: pointer;
+}
+.opt:hover {
+  border-color: #6ee7b7;
+  background: #ecfdf5;
+  transform: translateY(-2px);
+}
+.opt.sel {
+  border-color: #047857 !important;
+  background: #ecfdf5 !important;
+  box-shadow: 0 6px 14px -8px rgba(4, 120, 87, .6);
+}
