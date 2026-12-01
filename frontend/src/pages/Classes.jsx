@@ -18,7 +18,7 @@ export default function Classes() {
   const [rows, setRows] = useState(null)
   const [adding, setAdding] = useState(false)
   const [form, setForm] = useState({
-    name: 'BS Commerce',
+    name: 'BSIT',
     semester: 'Semester 1',
     academic_year: new Date().getFullYear() + '-' + (new Date().getFullYear() + 4)
   })
@@ -46,7 +46,7 @@ export default function Classes() {
 
   useEffect(() => { load() }, [])
   useEffect(() => {
-    if (selected) api.get(`/classes/${selected.id}/subjects`).then(r => setSubjects(r.data)).catch(() => {})
+    if (selected) api.get(`/classes/${selected.id}/subjects`).then(r => setSubjects(r.data)).catch(() => { })
   }, [selected])
 
   async function add(e) {
@@ -163,10 +163,18 @@ export default function Classes() {
                 <label>Program / Degree Title *</label>
                 <input
                   required
-                  placeholder="e.g. BS Commerce"
+                  list="ggcc-programs"
+                  placeholder="e.g. BSIT, ADP Commerce, I.Com, D.Com, DIT"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                 />
+                <datalist id="ggcc-programs">
+                  <option value="BSIT" />
+                  <option value="ADP Commerce" />
+                  <option value="I.Com" />
+                  <option value="D.Com" />
+                  <option value="DIT" />
+                </datalist>
               </div>
 
               <div className="form-group">

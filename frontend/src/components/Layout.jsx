@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { LogOut } from 'lucide-react'
+import { COLLEGE_LOGO_URL, PRINCIPAL_INFO } from './CollegeBrand'
 import '../pages/Dashboard.css'
 import '../pages/PageLayout.css'
 
@@ -163,7 +164,13 @@ export default function Layout() {
         <div className={`brand h-[4.25rem] px-4 flex items-center border-b border-[var(--border)] shrink-0 gap-3 ${
           isCollapsed ? 'lg:justify-center lg:px-0' : ''
         }`}>
-          <div className="logo shrink-0">GGCC</div>
+          <div className="logo shrink-0 bg-white overflow-hidden p-0.5">
+            <img
+              src={COLLEGE_LOGO_URL}
+              alt="GGCC Kamoke Logo"
+              className="w-full h-full object-contain rounded-[0.35rem]"
+            />
+          </div>
           {!isCollapsed && (
             <div className="min-w-0">
               <b className="font-bold text-[var(--text)] text-sm leading-tight truncate">GGCC Kamoke</b>
@@ -220,8 +227,16 @@ export default function Layout() {
         <div className={`user p-3 border-t border-[var(--border)] shrink-0 bg-[var(--surface)] flex items-center gap-3 ${
           isCollapsed ? 'lg:flex-col lg:px-0' : ''
         }`}>
-          <div className="avatar shrink-0">
-            {user.name?.charAt(0).toUpperCase() || 'U'}
+          <div className="avatar shrink-0 overflow-hidden">
+            {user.role === 'admin' ? (
+              <img
+                src={PRINCIPAL_INFO.photoUrl}
+                alt={PRINCIPAL_INFO.name}
+                className="w-full h-full object-cover object-top"
+              />
+            ) : (
+              user.name?.charAt(0).toUpperCase() || 'U'
+            )}
           </div>
           {!isCollapsed && (
             <div className="who min-w-0 flex-1">

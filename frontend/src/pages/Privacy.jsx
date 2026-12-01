@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { CollegeLogo, COLLEGE_CONTACT } from '../components/CollegeBrand'
 import './Landing.css'
 
 const TOC_ITEMS = [
@@ -67,9 +68,7 @@ export default function Privacy() {
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-6 py-3 flex items-center gap-3">
           <Link to="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white grid place-items-center font-bold text-xs tracking-wider shadow">
-              GGCC
-            </div>
+            <CollegeLogo className="w-10 h-10 rounded-xl border border-emerald-100 shadow" />
             <div className="hidden sm:block">
               <div className="font-bold text-sm leading-tight text-slate-900">
                 Govt. Graduate College of Commerce
@@ -420,11 +419,15 @@ export default function Privacy() {
               </li>
               <li className="flex items-start gap-2.5">
                 <i className="fa-solid fa-phone text-emerald-700 mt-1"></i>
-                <span>+92-XXX-XXXXXXX <em className="text-slate-500">(add official number)</em></span>
+                <a href={COLLEGE_CONTACT.phoneHref} className="hover:text-emerald-700 font-medium transition">
+                  {COLLEGE_CONTACT.phone}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <i className="fa-solid fa-envelope text-emerald-700 mt-1"></i>
-                <span>info@college-domain.edu.pk <em className="text-slate-500">(add official email)</em></span>
+                <a href={`mailto:${COLLEGE_CONTACT.email}`} className="hover:text-emerald-700 font-medium transition">
+                  {COLLEGE_CONTACT.email}
+                </a>
               </li>
             </ul>
 

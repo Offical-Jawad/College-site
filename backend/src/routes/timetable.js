@@ -29,8 +29,10 @@ router.get('/', authRequired, asyncH(async (req, res) => {
 
 router.post('/', authRequired, requireRoles('admin', 'teacher'), asyncH(async (req, res) => {
   const { class_id, section_id, day_of_week, period, subject_id, teacher_id, start_time, end_time, room } = req.body;
-  const r = await query(`INSERT INTO timetable (class_id, section_id, day_of_week, period, subject_id, teacher_id, start_time, end_time, room) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,
+  const ins = await query(`INSERT INTO timetable (class_id, section_id, day_of_week, period, subject_id, teacher_id, start_time, end_time, room) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
     [class_id, section_id || null, day_of_week, period, subject_id || null, teacher_id || null, start_time || null, end_time || null, room || null]);
+  const id = ins.insertId || ins.rows[0].id;
+  const r = await query('SELECT * FROM timetable WHERE id=$1', [id]);
   res.status(201).json(r.rows[0]);
 }));
 

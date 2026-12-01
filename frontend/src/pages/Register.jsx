@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../components/Toast'
+import { CollegeLogo } from '../components/CollegeBrand'
 import './Register.css'
 
 const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
@@ -13,9 +14,9 @@ const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
 }))
 
 const SEMS = {
-  'BS Commerce': 8,
-  'BS Accounting & Finance': 8,
+  'BSIT': 8,
   'ADP Commerce': 4,
+  'DIT': 2,
 }
 
 export default function Register() {
@@ -101,8 +102,10 @@ export default function Register() {
   const handleProgramSelect = (prog) => {
     setProgram(prog)
     clearError('program')
-    if (prog === 'I.Com (Commerce)') {
+    if (prog === 'I.Com') {
       setSem('1st Year')
+    } else if (prog === 'D.Com') {
+      setSem('Part 1 (Annual)')
     } else {
       setSem('Semester 1')
     }
@@ -264,8 +267,8 @@ export default function Register() {
           <i className="fa-solid fa-pen-nib absolute bottom-40 right-16 text-5xl text-white/10 a-float pointer-events-none" style={{ animationDelay: '3s' }}></i>
 
           <div className="flex items-center gap-3 relative a-left">
-            <Link to="/" className="w-12 h-12 rounded-xl bg-white/10 grid place-items-center font-bold text-sm tracking-widest border border-white/20 logo-ring text-white">
-              GGCC
+            <Link to="/" className="rounded-xl border border-white/25 logo-ring shadow-md block">
+              <CollegeLogo className="w-12 h-12 rounded-xl" />
             </Link>
             <div>
               <div className="font-bold leading-tight">Govt. Graduate College of Commerce</div>
@@ -317,8 +320,9 @@ export default function Register() {
               <div className="font-bold text-sm">
                 <i className="fa-solid fa-graduation-cap mr-1.5"></i>Programs offered
               </div>
-              <div>• BS Commerce &nbsp;• BS Accounting & Finance</div>
-              <div>• ADP Commerce &nbsp;• I.Com / ICS (1st & 2nd Year)</div>
+              <div>• BSIT &nbsp;• ADP Commerce <span className="text-emerald-200">(UOG)</span></div>
+              <div>• I.Com <span className="text-emerald-200">(BISE Gujranwala)</span></div>
+              <div>• D.Com &nbsp;• DIT <span className="text-emerald-200">(PBTE Lahore)</span></div>
             </div>
           </div>
 
@@ -333,14 +337,13 @@ export default function Register() {
 
           <form
             onSubmit={handleSubmit}
-            className={`w-full max-w-2xl bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-lg relative a-zoom ${
-              shake ? 'a-shake' : ''
-            }`}
+            className={`w-full max-w-2xl bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-lg relative a-zoom ${shake ? 'a-shake' : ''
+              }`}
             noValidate
           >
             <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100/80">
-              <Link to="/" className="w-10 h-10 rounded-xl bg-emerald-700 text-white grid place-items-center font-bold text-xs shadow-sm hover:bg-emerald-800 transition">
-                GGCC
+              <Link to="/" className="block shadow-sm hover:opacity-90 transition">
+                <CollegeLogo className="w-10 h-10 rounded-xl border border-emerald-100" />
               </Link>
               <div>
                 <div className="font-bold text-sm text-slate-800">Govt. Graduate College of Commerce Kamoke</div>
@@ -362,33 +365,29 @@ export default function Register() {
             <div className="mt-8 mb-8">
               <div className="flex items-center justify-between text-xs font-medium">
                 <div className="flex items-center gap-2">
-                  <span className={`dot w-8 h-8 rounded-full grid place-items-center ${
-                    step === 1 ? 'active' : step > 1 ? 'done' : 'bg-slate-200 text-slate-600'
-                  }`}>
+                  <span className={`dot w-8 h-8 rounded-full grid place-items-center ${step === 1 ? 'active' : step > 1 ? 'done' : 'bg-slate-200 text-slate-600'
+                    }`}>
                     {step > 1 ? <i className="fa-solid fa-check"></i> : <i className="fa-solid fa-user"></i>}
                   </span>
                   <span className="hidden sm:inline">Personal</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`dot w-8 h-8 rounded-full grid place-items-center ${
-                    step === 2 ? 'active' : step > 2 ? 'done' : 'bg-slate-200 text-slate-600'
-                  }`}>
+                  <span className={`dot w-8 h-8 rounded-full grid place-items-center ${step === 2 ? 'active' : step > 2 ? 'done' : 'bg-slate-200 text-slate-600'
+                    }`}>
                     {step > 2 ? <i className="fa-solid fa-check"></i> : <i className="fa-solid fa-people-roof"></i>}
                   </span>
                   <span className="hidden sm:inline">Contact & Guardian</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`dot w-8 h-8 rounded-full grid place-items-center ${
-                    step === 3 ? 'active' : step > 3 ? 'done' : 'bg-slate-200 text-slate-600'
-                  }`}>
+                  <span className={`dot w-8 h-8 rounded-full grid place-items-center ${step === 3 ? 'active' : step > 3 ? 'done' : 'bg-slate-200 text-slate-600'
+                    }`}>
                     {step > 3 ? <i className="fa-solid fa-check"></i> : <i className="fa-solid fa-graduation-cap"></i>}
                   </span>
                   <span className="hidden sm:inline">Account & Program</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`dot w-8 h-8 rounded-full grid place-items-center ${
-                    step === 4 ? 'active' : 'bg-slate-200 text-slate-600'
-                  }`}>
+                  <span className={`dot w-8 h-8 rounded-full grid place-items-center ${step === 4 ? 'active' : 'bg-slate-200 text-slate-600'
+                    }`}>
                     <i className="fa-solid fa-clipboard-check"></i>
                   </span>
                   <span className="hidden sm:inline">Review</span>
@@ -581,47 +580,53 @@ export default function Register() {
                 <div className="reg-label">Select Program *</div>
                 <div className="grid grid-cols-2 gap-3" id="progOpts">
                   <div
-                    onClick={() => handleProgramSelect('BS Commerce')}
-                    className={`opt border-2 rounded-xl p-3 ${
-                      program === 'BS Commerce' ? 'sel' : 'border-slate-200'
-                    }`}
+                    onClick={() => handleProgramSelect('BSIT')}
+                    className={`opt border-2 rounded-xl p-3 ${program === 'BSIT' ? 'sel' : 'border-slate-200'
+                      }`}
                   >
-                    <i className="fa-solid fa-briefcase text-emerald-700 mr-1.5"></i>
-                    <b className="text-sm">BS Commerce</b>
-                    <div className="text-[11px] text-slate-500">8 Semesters</div>
-                  </div>
-
-                  <div
-                    onClick={() => handleProgramSelect('BS Accounting & Finance')}
-                    className={`opt border-2 rounded-xl p-3 ${
-                      program === 'BS Accounting & Finance' ? 'sel' : 'border-slate-200'
-                    }`}
-                  >
-                    <i className="fa-solid fa-chart-line text-emerald-700 mr-1.5"></i>
-                    <b className="text-sm">BS Acc. & Finance</b>
-                    <div className="text-[11px] text-slate-500">8 Semesters</div>
+                    <i className="fa-solid fa-laptop-code text-emerald-700 mr-1.5"></i>
+                    <b className="text-sm">BSIT</b>
+                    <div className="text-[11px] text-slate-500">8 Semesters • UOG</div>
                   </div>
 
                   <div
                     onClick={() => handleProgramSelect('ADP Commerce')}
-                    className={`opt border-2 rounded-xl p-3 ${
-                      program === 'ADP Commerce' ? 'sel' : 'border-slate-200'
-                    }`}
+                    className={`opt border-2 rounded-xl p-3 ${program === 'ADP Commerce' ? 'sel' : 'border-slate-200'
+                      }`}
                   >
                     <i className="fa-solid fa-scroll text-emerald-700 mr-1.5"></i>
                     <b className="text-sm">ADP Commerce</b>
-                    <div className="text-[11px] text-slate-500">4 Semesters</div>
+                    <div className="text-[11px] text-slate-500">4 Semesters • UOG</div>
                   </div>
 
                   <div
-                    onClick={() => handleProgramSelect('I.Com (Commerce)')}
-                    className={`opt border-2 rounded-xl p-3 ${
-                      program === 'I.Com (Commerce)' ? 'sel' : 'border-slate-200'
-                    }`}
+                    onClick={() => handleProgramSelect('I.Com')}
+                    className={`opt border-2 rounded-xl p-3 ${program === 'I.Com' ? 'sel' : 'border-slate-200'
+                      }`}
                   >
                     <i className="fa-solid fa-book-open-reader text-emerald-700 mr-1.5"></i>
-                    <b className="text-sm">I.Com / ICS</b>
-                    <div className="text-[11px] text-slate-500">1st & 2nd Year</div>
+                    <b className="text-sm">I.Com</b>
+                    <div className="text-[11px] text-slate-500">1st &amp; 2nd Year • BISE Gujranwala</div>
+                  </div>
+
+                  <div
+                    onClick={() => handleProgramSelect('D.Com')}
+                    className={`opt border-2 rounded-xl p-3 ${program === 'D.Com' ? 'sel' : 'border-slate-200'
+                      }`}
+                  >
+                    <i className="fa-solid fa-briefcase text-emerald-700 mr-1.5"></i>
+                    <b className="text-sm">D.Com</b>
+                    <div className="text-[11px] text-slate-500">Part 1 &amp; 2 • PBTE Lahore</div>
+                  </div>
+
+                  <div
+                    onClick={() => handleProgramSelect('DIT')}
+                    className={`opt border-2 rounded-xl p-3 col-span-2 ${program === 'DIT' ? 'sel' : 'border-slate-200'
+                      }`}
+                  >
+                    <i className="fa-solid fa-microchip text-emerald-700 mr-1.5"></i>
+                    <b className="text-sm">DIT (Diploma in Information Technology)</b>
+                    <div className="text-[11px] text-slate-500">1 Year (2 Semesters) • Punjab Board of Technical Education, Lahore</div>
                   </div>
                 </div>
                 {errors.program && <p className="errmsg">Please select an academic program.</p>}
@@ -637,13 +642,19 @@ export default function Register() {
                       onChange={(e) => setSem(e.target.value)}
                     >
                       {!program && <option>Select program first</option>}
-                      {program === 'I.Com (Commerce)' && (
+                      {program === 'I.Com' && (
                         <>
                           <option value="1st Year">1st Year</option>
                           <option value="2nd Year">2nd Year</option>
                         </>
                       )}
-                      {program && program !== 'I.Com (Commerce)' && (
+                      {program === 'D.Com' && (
+                        <>
+                          <option value="Part 1 (Annual)">Part 1 (Annual)</option>
+                          <option value="Part 2 (Annual)">Part 2 (Annual)</option>
+                        </>
+                      )}
+                      {program && program !== 'I.Com' && program !== 'D.Com' && (
                         Array.from({ length: SEMS[program] || 8 }, (_, i) => (
                           <option key={i + 1} value={`Semester ${i + 1}`}>
                             Semester {i + 1}
@@ -908,9 +919,8 @@ export default function Register() {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`toast flex items-center gap-2 text-white text-sm px-4 py-3 rounded-xl shadow-lg pointer-events-auto ${
-              t.isError ? 'bg-rose-600' : 'bg-emerald-700'
-            }`}
+            className={`toast flex items-center gap-2 text-white text-sm px-4 py-3 rounded-xl shadow-lg pointer-events-auto ${t.isError ? 'bg-rose-600' : 'bg-emerald-700'
+              }`}
           >
             <i className={`fa-solid ${t.icon}`}></i>
             <span>{t.msg}</span>

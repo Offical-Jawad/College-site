@@ -48,16 +48,25 @@ router.post('/register',
 
     let matchedClassId = null;
     if (program) {
-      const cls = await query('SELECT id FROM classes WHERE name ILIKE $1 LIMIT 1', [`%${program}%`]);
-      if (cls.rows.length) matchedClassId = cls.rows[0].id;
+      if (semester) {
+        const exact = await query(
+          'SELECT id FROM classes WHERE LOWER(name) LIKE LOWER($1) AND LOWER(semester)=LOWER($2) LIMIT 1',
+          [`%${program}%`, semester]
+        );
+        if (exact.rows.length) matchedClassId = exact.rows[0].id;
+      }
+      if (!matchedClassId) {
+        const cls = await query('SELECT id FROM classes WHERE LOWER(name) LIKE LOWER($1) LIMIT 1', [`%${program}%`]);
+        if (cls.rows.length) matchedClassId = cls.rows[0].id;
+      }
     }
 
     const hash = await bcrypt.hash(password, 10);
     const ur = await query(
-      'INSERT INTO users (email,password_hash,role,full_name,phone) VALUES ($1,$2,$3,$4,$5) RETURNING id',
+      'INSERT INTO users (email,password_hash,role,full_name,phone) VALUES ($1,$2,$3,$4,$5)',
       [email.toLowerCase(), hash, 'student', full_name, phone || null]
     );
-    const uid = ur.rows[0].id;
+    const uid = ur.insertId || ur.rows[0].id;
 
     const roll = roll_number || ('STU' + String(uid).padStart(4, '0'));
     await query(

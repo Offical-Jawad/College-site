@@ -1,0 +1,44 @@
+export const COLLEGE_LOGO_URL = '/images/ggcc-logo.jpg'
+
+export const PRINCIPAL_INFO = {
+  name: 'Rana Sarfraz Nawaz',
+  designation: 'Principal',
+  college: 'Govt. Graduate College of Commerce, Kamoke',
+  photoUrl: '/images/principal-rana-sarfraz-nawaz.jpg',
+}
+
+export const COLLEGE_CONTACT = {
+  email: 'ranasarfraznawaz@gmail.com',
+  phone: '0301-6625414',
+  phoneHref: 'tel:+923016625414',
+  facebookUrl: 'https://www.facebook.com/share/1A8FPFh3dp/',
+  whatsappUrl: 'https://wa.me/923016625414',
+}
+
+/**
+ * Renders the official Govt. Graduate College of Commerce, Kamoke crest logo.
+ */
+export function CollegeLogo({ className = 'w-11 h-11 rounded-xl', imgClassName = 'w-full h-full object-contain p-0.5' }) {
+  return (
+    <div className={`bg-white overflow-hidden shrink-0 flex items-center justify-center ${className}`}>
+      <img
+        src={COLLEGE_LOGO_URL}
+        alt="Govt. Graduate College of Commerce, Kamoke Logo"
+        className={imgClassName}
+      />
+    </div>
+  )
+}
+
+/**
+ * Renders Principal Rana Sarfraz Nawaz's portrait photo with top-aligned framing.
+ */
+export function PrincipalPhoto({ className = 'w-16 h-16 rounded-full' }) {
+  return (
+    <img
+      src={PRINCIPAL_INFO.photoUrl}
+      alt={`${PRINCIPAL_INFO.name} — ${PRINCIPAL_INFO.designation}`}
+      className={`object-cover object-top shrink-0 ${className}`}
+    />
+  )
+}

@@ -88,17 +88,22 @@ CREATE TABLE IF NOT EXISTS notices (
 ) ENGINE=InnoDB;
 
 -- =====================================================================
--- Starter data: programs and the 8 classes shown in the portal
+-- Starter data: programs and classes shown in the portal
 -- =====================================================================
 INSERT IGNORE INTO programs (name) VALUES
-  ('I.Com (Commerce)'), ('ICS (Computer & Commerce)'),
-  ('BS Commerce'), ('BS Accounting & Finance'), ('ADP Commerce');
+  ('I.Com'), ('D.Com'), ('DIT'), ('BSIT'), ('ADP Commerce');
 
 INSERT IGNORE INTO classes (program_id, term)
-  SELECT id, '1st Year'   FROM programs WHERE name IN ('I.Com (Commerce)', 'ICS (Computer & Commerce)');
+  SELECT id, '1st Year'        FROM programs WHERE name = 'I.Com';
 INSERT IGNORE INTO classes (program_id, term)
-  SELECT id, '2nd Year'   FROM programs WHERE name IN ('I.Com (Commerce)', 'ICS (Computer & Commerce)');
+  SELECT id, '2nd Year'        FROM programs WHERE name = 'I.Com';
 INSERT IGNORE INTO classes (program_id, term)
-  SELECT id, 'Semester 1' FROM programs WHERE name IN ('BS Commerce', 'BS Accounting & Finance', 'ADP Commerce');
+  SELECT id, 'Part 1 (Annual)' FROM programs WHERE name = 'D.Com';
 INSERT IGNORE INTO classes (program_id, term)
-  SELECT id, 'Semester 3' FROM programs WHERE name = 'BS Commerce';
+  SELECT id, 'Part 2 (Annual)' FROM programs WHERE name = 'D.Com';
+INSERT IGNORE INTO classes (program_id, term)
+  SELECT id, 'Semester 1'      FROM programs WHERE name IN ('BSIT', 'ADP Commerce', 'DIT');
+INSERT IGNORE INTO classes (program_id, term)
+  SELECT id, 'Semester 2'      FROM programs WHERE name = 'DIT';
+INSERT IGNORE INTO classes (program_id, term)
+  SELECT id, 'Semester 3'      FROM programs WHERE name = 'BSIT';

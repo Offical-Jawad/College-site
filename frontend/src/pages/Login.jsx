@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../components/Toast'
+import { CollegeLogo, PrincipalPhoto, PRINCIPAL_INFO } from '../components/CollegeBrand'
 import './Login.css'
 
 const SLOGANS = [
@@ -71,12 +72,12 @@ export default function Login() {
     const timer = setInterval(() => {
       step += 1
       setCounts({
-        programs: Math.min(4, step),
+        programs: Math.min(5, step),
         semesters: Math.min(8, step * 2),
         shifts: Math.min(2, Math.ceil(step / 2)),
         roles: Math.min(3, step),
       })
-      if (step >= 4) clearInterval(timer)
+      if (step >= 5) clearInterval(timer)
     }, 180)
     return () => clearInterval(timer)
   }, [])
@@ -177,8 +178,8 @@ export default function Login() {
           <i className="fa-solid fa-book-open absolute top-1/3 left-1/2 text-5xl text-white/10 a-float pointer-events-none" style={{ animationDelay: '3s' }}></i>
 
           <div className="flex items-center gap-3 relative a-left">
-            <Link to="/" className="w-12 h-12 rounded-xl bg-white/10 grid place-items-center font-bold text-sm tracking-widest border border-white/20 logo-ring text-white">
-              GGCC
+            <Link to="/" className="rounded-xl border border-white/25 logo-ring shadow-md block">
+              <CollegeLogo className="w-12 h-12 rounded-xl" />
             </Link>
             <div>
               <div className="font-bold text-lg leading-tight">Govt. Graduate College of Commerce</div>
@@ -199,7 +200,7 @@ export default function Login() {
               <span className="swap-text inline-block">{SLOGANS[sloganIdx]}</span>
             </p>
             <p className="mt-3 text-emerald-100 text-sm max-w-md leading-relaxed">
-              Manage BS Commerce, BS Accounting & Finance, ADP Commerce and Intermediate (1st Year, 2nd Year) students, lecture attendance, timetable, and campus notices.
+              Manage BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), and D.Com &amp; DIT (Punjab Board of Technical Education, Lahore) students, lecture attendance, timetable, and campus notices.
             </p>
 
             <div className="mt-8 grid grid-cols-2 gap-3 max-w-md">
@@ -243,6 +244,22 @@ export default function Login() {
                 <div className="text-[11px] text-emerald-200">User Roles</div>
               </div>
             </div>
+
+            <div className="mt-7 max-w-md bg-white/10 border border-white/20 rounded-2xl p-3.5 flex items-center gap-3.5 backdrop-blur-sm">
+              <PrincipalPhoto className="w-14 h-14 rounded-xl border-2 border-white/40 shadow" />
+              <div className="min-w-0 flex-1">
+                <div className="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">
+                  {PRINCIPAL_INFO.designation}
+                </div>
+                <div className="text-base font-bold text-white truncate">
+                  {PRINCIPAL_INFO.name}
+                </div>
+                <div className="text-xs text-emerald-100/90 truncate">
+                  {PRINCIPAL_INFO.college}
+                </div>
+              </div>
+              <CollegeLogo className="w-10 h-10 rounded-lg border border-white/30" />
+            </div>
           </div>
 
           <div className="relative text-xs text-emerald-200/80 flex items-center justify-between">
@@ -261,15 +278,18 @@ export default function Login() {
               }`}
             noValidate
           >
-            <div className="flex items-center gap-2 mb-3 lg:hidden">
-              <Link to="/" className="w-9 h-9 rounded-lg bg-emerald-700 text-white grid place-items-center font-bold text-xs">
-                GGCC
+            <div className="flex items-center gap-2.5 mb-3 lg:hidden">
+              <Link to="/" className="block">
+                <CollegeLogo className="w-10 h-10 rounded-lg border border-emerald-100 shadow-sm" />
               </Link>
-              <div className="font-bold text-sm text-slate-800">GGCC Kamoke</div>
+              <div>
+                <div className="font-bold text-sm text-slate-800">GGCC Kamoke</div>
+                <div className="text-[11px] text-slate-500">Principal: {PRINCIPAL_INFO.name}</div>
+              </div>
             </div>
 
-            <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 grid place-items-center text-2xl mb-4 a-float shadow-sm">
-              <i className="fa-solid fa-lock-open"></i>
+            <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 grid place-items-center text-2xl mb-4 a-float shadow-sm overflow-hidden border border-emerald-100">
+              <CollegeLogo className="w-14 h-14 rounded-2xl" />
             </div>
             <h1 className="text-2xl font-bold text-slate-900">Sign in</h1>
             <p className="text-sm text-slate-500 mt-1">Please enter your college email and password.</p>

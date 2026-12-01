@@ -50,7 +50,7 @@ router.get('/', authRequired, asyncH(async (req, res) => {
   }
   if (search) {
     params.push(`%${search}%`);
-    conds.push(`(u.full_name ILIKE $${params.length} OR s.roll_number ILIKE $${params.length})`);
+    conds.push(`(LOWER(u.full_name) LIKE LOWER($${params.length}) OR LOWER(s.roll_number) LIKE LOWER($${params.length}))`);
   }
 
   const where = conds.length ? 'WHERE ' + conds.join(' AND ') : '';
@@ -81,13 +81,18 @@ router.post('/mark', authRequired, requireRoles('admin', 'teacher', 'staff'), as
   const results = [];
   for (const rec of records) {
     if (!rec.student_id || !rec.status) continue;
-    const up = await query(`
+    await query(`
       INSERT INTO attendance (student_id, class_id, section_id, date, status, remarks, marked_by)
       VALUES ($1,$2,$3,$4,$5,$6,$7)
-      ON CONFLICT (student_id, date)
-      DO UPDATE SET status=EXCLUDED.status, remarks=EXCLUDED.remarks, marked_by=EXCLUDED.marked_by, class_id=COALESCE($2, attendance.class_id), section_id=COALESCE($3, attendance.section_id)
-      RETURNING *`, [rec.student_id, class_id || null, section_id || null, date, rec.status, rec.remarks || null, req.user.id]);
-    results.push(up.rows[0]);
+      ON DUPLICATE KEY UPDATE
+        status=VALUES(status),
+        remarks=VALUES(remarks),
+        marked_by=VALUES(marked_by),
+        class_id=COALESCE(VALUES(class_id), class_id),
+        section_id=COALESCE(VALUES(section_id), section_id)`,
+      [rec.student_id, class_id || null, section_id || null, date, rec.status, rec.remarks || null, req.user.id]);
+    const row = await query('SELECT * FROM attendance WHERE student_id=$1 AND date=$2', [rec.student_id, date]);
+    if (row.rows[0]) results.push(row.rows[0]);
   }
   res.json({ count: results.length, records: results });
 }));
@@ -96,7 +101,7 @@ router.post('/mark', authRequired, requireRoles('admin', 'teacher', 'staff'), as
 router.put('/:id', authRequired, requireRoles('admin', 'teacher', 'staff'), asyncH(async (req, res) => {
   const { status, remarks, date } = req.body;
   const updates = [];
-  const params = [req.params.id];
+  const params = [];
   if (status) {
     params.push(status);
     updates.push(`status=$${params.length}`);
@@ -110,16 +115,18 @@ router.put('/:id', authRequired, requireRoles('admin', 'teacher', 'staff'), asyn
     updates.push(`date=$${params.length}`);
   }
   if (!updates.length) return res.status(400).json({ error: 'No fields to update' });
-  const r = await query(`UPDATE attendance SET ${updates.join(', ')} WHERE id=$1 RETURNING *`, params);
-  if (!r.rows.length) return res.status(404).json({ error: 'Attendance record not found' });
+  params.push(req.params.id);
+  const up = await query(`UPDATE attendance SET ${updates.join(', ')} WHERE id=$${params.length}`, params);
+  if (!up.rowCount) return res.status(404).json({ error: 'Attendance record not found' });
+  const r = await query('SELECT * FROM attendance WHERE id=$1', [req.params.id]);
   res.json(r.rows[0]);
 }));
 
 // Delete an attendance record
 router.delete('/:id', authRequired, requireRoles('admin', 'staff'), asyncH(async (req, res) => {
-  const r = await query('DELETE FROM attendance WHERE id=$1 RETURNING id', [req.params.id]);
-  if (!r.rows.length) return res.status(404).json({ error: 'Attendance record not found' });
-  res.json({ success: true, id: r.rows[0].id });
+  const del = await query('DELETE FROM attendance WHERE id=$1', [req.params.id]);
+  if (!del.rowCount) return res.status(404).json({ error: 'Attendance record not found' });
+  res.json({ success: true, id: req.params.id });
 }));
 
 // Attendance stats for a student
@@ -131,13 +138,20 @@ router.get('/stats/:student_id', authRequired, asyncH(async (req, res) => {
   }
   const r = await query(`
     SELECT
-      COUNT(*)::int AS total,
-      COUNT(*) FILTER (WHERE status='present')::int AS present,
-      COUNT(*) FILTER (WHERE status='absent')::int AS absent,
-      COUNT(*) FILTER (WHERE status='late')::int AS late,
-      COUNT(*) FILTER (WHERE status='leave')::int AS leave
+      COUNT(*) AS total,
+      COALESCE(SUM(CASE WHEN status='present' THEN 1 ELSE 0 END), 0) AS present,
+      COALESCE(SUM(CASE WHEN status='absent' THEN 1 ELSE 0 END), 0) AS absent,
+      COALESCE(SUM(CASE WHEN status='late' THEN 1 ELSE 0 END), 0) AS late,
+      COALESCE(SUM(CASE WHEN status='leave' THEN 1 ELSE 0 END), 0) AS \`leave\`
     FROM attendance WHERE student_id=$1`, [sid]);
-  const stat = r.rows[0];
+  const raw = r.rows[0] || {};
+  const stat = {
+    total: Number(raw.total) || 0,
+    present: Number(raw.present) || 0,
+    absent: Number(raw.absent) || 0,
+    late: Number(raw.late) || 0,
+    leave: Number(raw.leave) || 0,
+  };
   stat.percentage = stat.total ? Math.round(((stat.present + stat.late * 0.5) / stat.total) * 100) : 0;
   res.json(stat);
 }));

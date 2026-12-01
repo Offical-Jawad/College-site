@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { CollegeLogo, COLLEGE_CONTACT } from '../components/CollegeBrand'
 import './Landing.css'
 
 const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
@@ -213,9 +214,7 @@ export default function Support() {
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-6 py-3 flex items-center gap-3">
           <Link to="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white grid place-items-center font-bold text-xs tracking-wider shadow">
-              GGCC
-            </div>
+            <CollegeLogo className="w-10 h-10 rounded-xl border border-emerald-100 shadow" />
             <div className="hidden sm:block">
               <div className="font-bold text-sm leading-tight text-slate-900">
                 Govt. Graduate College of Commerce
@@ -322,8 +321,11 @@ export default function Support() {
             </div>
             <div className="font-semibold text-slate-900 mt-3">Call us</div>
             <p className="text-sm text-slate-500 mt-1">
-              +92-XXX-XXXXXXX<br />
-              <em className="text-xs text-slate-400">(add official number)</em>
+              <a href={COLLEGE_CONTACT.phoneHref} className="text-emerald-700 font-medium hover:underline">
+                {COLLEGE_CONTACT.phone}
+              </a>
+              <br />
+              <span className="text-xs text-slate-400">Official Admission &amp; Principal Desk</span>
             </p>
           </div>
 
@@ -332,9 +334,12 @@ export default function Support() {
               <i className="fa-solid fa-envelope"></i>
             </div>
             <div className="font-semibold text-slate-900 mt-3">Email</div>
-            <p className="text-sm text-slate-500 mt-1">
-              info@college-domain.edu.pk<br />
-              <em className="text-xs text-slate-400">(add official email)</em>
+            <p className="text-sm text-slate-500 mt-1 break-all">
+              <a href={`mailto:${COLLEGE_CONTACT.email}`} className="text-emerald-700 font-medium hover:underline">
+                {COLLEGE_CONTACT.email}
+              </a>
+              <br />
+              <span className="text-xs text-slate-400">Official College Email</span>
             </p>
           </div>
 

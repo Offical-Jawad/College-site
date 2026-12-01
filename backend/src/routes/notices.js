@@ -29,8 +29,10 @@ router.get('/', authRequired, asyncH(async (req, res) => {
 
 router.post('/', authRequired, requireRoles('admin', 'teacher', 'staff'), asyncH(async (req, res) => {
   const { title, description, priority, target_role, target_class_id } = req.body;
-  const r = await query(`INSERT INTO notices (title, description, priority, target_role, target_class_id, created_by) VALUES ($1,$2,$3,$4,$5,$6) RETURNING *`,
+  const ins = await query(`INSERT INTO notices (title, description, priority, target_role, target_class_id, created_by) VALUES ($1,$2,$3,$4,$5,$6)`,
     [title, description, priority || 'normal', target_role || 'all', target_class_id || null, req.user.id]);
+  const id = ins.insertId || ins.rows[0].id;
+  const r = await query('SELECT * FROM notices WHERE id=$1', [id]);
   res.status(201).json(r.rows[0]);
 }));
 

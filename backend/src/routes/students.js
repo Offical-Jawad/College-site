@@ -12,7 +12,7 @@ router.get('/', authRequired, requireRoles('admin', 'teacher', 'staff'), asyncH(
   if (class_id) { params.push(class_id); conds.push(`s.class_id=$${params.length}`); }
   if (section_id) { params.push(section_id); conds.push(`s.section_id=$${params.length}`); }
   if (semester) { params.push(semester); conds.push(`(s.semester=$${params.length} OR c.semester=$${params.length})`); }
-  if (search) { params.push(`%${search}%`); conds.push(`(u.full_name ILIKE $${params.length} OR s.roll_number ILIKE $${params.length} OR u.email ILIKE $${params.length})`); }
+  if (search) { params.push(`%${search}%`); conds.push(`(LOWER(u.full_name) LIKE LOWER($${params.length}) OR LOWER(s.roll_number) LIKE LOWER($${params.length}) OR LOWER(u.email) LIKE LOWER($${params.length}))`); }
   const where = conds.length ? 'WHERE ' + conds.join(' AND ') : '';
   const r = await query(`
     SELECT s.id, s.user_id, s.roll_number, s.class_id, s.section_id,
@@ -53,13 +53,14 @@ router.post('/', authRequired, requireRoles('admin', 'staff'), asyncH(async (req
   const exists = await query('SELECT id FROM users WHERE email=$1', [e]);
   if (exists.rows.length) return res.status(409).json({ error: 'Email exists' });
   const hash = await bcrypt.hash(password, 10);
-  const ur = await query('INSERT INTO users (email,password_hash,role,full_name,phone) VALUES ($1,$2,$3,$4,$5) RETURNING id', [e, hash, 'student', full_name, phone || null]);
-  const uid = ur.rows[0].id;
+  const ur = await query('INSERT INTO users (email,password_hash,role,full_name,phone) VALUES ($1,$2,$3,$4,$5)', [e, hash, 'student', full_name, phone || null]);
+  const uid = ur.insertId || ur.rows[0].id;
   const roll = roll_number || ('STU' + String(uid).padStart(4, '0'));
   const sr = await query(`INSERT INTO students (user_id, roll_number, class_id, section_id, semester, dob, gender, address, guardian_name, guardian_phone, guardian_email, blood_group)
-    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id`,
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
     [uid, roll, class_id || null, section_id || null, semester || null, dob || null, gender || null, address || null, guardian_name || null, guardian_phone || null, guardian_email || null, blood_group || null]);
-  res.status(201).json({ id: sr.rows[0].id, user_id: uid });
+  const sid = sr.insertId || sr.rows[0].id;
+  res.status(201).json({ id: sid, user_id: uid });
 }));
 
 router.put('/:id', authRequired, requireRoles('admin', 'staff', 'teacher', 'student'), asyncH(async (req, res) => {

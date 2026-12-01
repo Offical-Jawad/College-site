@@ -8,7 +8,7 @@ function buildSearch(req, fields) {
   const params = [];
   const ors = fields.map((f) => {
     params.push(`%${q}%`);
-    return `${f} ILIKE $${params.length}`;
+    return `LOWER(${f}) LIKE LOWER($${params.length})`;
   });
   return { clause: `(${ors.join(' OR ')})`, params };
 }

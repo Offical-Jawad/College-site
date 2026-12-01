@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { CollegeLogo, PrincipalPhoto, PRINCIPAL_INFO, COLLEGE_CONTACT } from '../components/CollegeBrand'
 import './Landing.css'
 
 export default function Landing() {
@@ -45,12 +46,12 @@ export default function Landing() {
     const timer = setInterval(() => {
       step += 1
       setCounts({
-        programs: Math.min(4, step),
+        programs: Math.min(5, step),
         semesters: Math.min(8, step * 2),
         shifts: Math.min(2, Math.ceil(step / 2)),
         roles: Math.min(4, step),
       })
-      if (step >= 4) clearInterval(timer)
+      if (step >= 5) clearInterval(timer)
     }, 150)
 
     return () => {
@@ -106,9 +107,7 @@ export default function Landing() {
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
           <a href="#home" className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-emerald-700 text-white grid place-items-center font-bold text-xs tracking-wider shadow-md a-ripple">
-              GGCC
-            </div>
+            <CollegeLogo className="w-12 h-12 rounded-xl shadow-md border border-emerald-100 a-ripple" />
             <div>
               <div className="font-bold leading-tight text-slate-900">Govt. Graduate College of Commerce</div>
               <div className="text-xs text-slate-500">Kamoke, Gujranwala • Student Portal</div>
@@ -169,7 +168,7 @@ export default function Landing() {
           <div className="overflow-hidden flex-1">
             <div className="marquee-track text-sm text-amber-900 py-2">
               <span className="mx-8">
-                <i className="fa-solid fa-circle-info mr-1.5"></i> Admissions open for BS Commerce, BS Accounting & Finance, ADP Commerce and I.Com
+                <i className="fa-solid fa-circle-info mr-1.5"></i> Admissions open for BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), D.Com &amp; DIT (PBTE Lahore)
               </span>
               <span className="mx-8">
                 <i className="fa-solid fa-calendar-check mr-1.5"></i> Attendance minimum requirement: 75%
@@ -181,7 +180,7 @@ export default function Landing() {
                 <i className="fa-solid fa-id-card mr-1.5"></i> Students must carry their college ID card on campus
               </span>
               <span className="mx-8">
-                <i className="fa-solid fa-circle-info mr-1.5"></i> Admissions open for BS Commerce, BS Accounting & Finance, ADP Commerce and I.Com
+                <i className="fa-solid fa-circle-info mr-1.5"></i> Admissions open for BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), D.Com &amp; DIT (PBTE Lahore)
               </span>
               <span className="mx-8">
                 <i className="fa-solid fa-calendar-check mr-1.5"></i> Attendance minimum requirement: 75%
@@ -217,7 +216,7 @@ export default function Landing() {
               <span className="typewriter">Learn • Account • Lead — Commerce Education</span>
             </p>
             <p className="mt-4 text-slate-600 text-lg max-w-xl leading-relaxed">
-              Official student and academic management portal for BS Commerce, BS Accounting & Finance, ADP Commerce and Intermediate programs. Admissions, attendance, timetable, and campus notices.
+              Official student and academic management portal for BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), and D.Com &amp; DIT (Punjab Board of Technical Education, Lahore). Admissions, attendance, timetable, and campus notices.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/login" className="landing-btn-primary">
@@ -236,35 +235,44 @@ export default function Landing() {
 
           <div className="a-faderight">
             <div className="card p-6 lg:p-8 shadow-lg bg-white">
-              <div className="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+              <div className="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
                 <div>
                   <div className="text-xs text-slate-400 uppercase font-semibold">Campus Overview</div>
                   <div className="font-bold text-slate-900 text-lg">Academic Programs</div>
                 </div>
-                <span className="text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full font-medium">
-                  <i className="fa-solid fa-link mr-1"></i>Affiliated with UOP
+                <span className="text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full font-medium shrink-0">
+                  <i className="fa-solid fa-link mr-1"></i>UOG • BISE • PBTE
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/70 transition">
-                  <i className="fa-solid fa-briefcase text-emerald-700 fa-bounce mb-1"></i>
-                  <div className="font-bold text-emerald-800 text-sm">BS Commerce</div>
-                  <div className="text-xs text-slate-500 mt-0.5">4-Year Degree • 8 Semesters</div>
+                  <i className="fa-solid fa-laptop-code text-emerald-700 fa-bounce mb-1"></i>
+                  <div className="font-bold text-emerald-800 text-sm">BSIT</div>
+                  <div className="text-xs text-slate-500 mt-0.5">4-Year Degree • 8 Semesters • UOG</div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/70 transition">
-                  <i className="fa-solid fa-chart-line text-emerald-700 fa-beat mb-1"></i>
-                  <div className="font-bold text-emerald-800 text-sm">BS Accounting & Finance</div>
-                  <div className="text-xs text-slate-500 mt-0.5">4-Year Degree • 8 Semesters</div>
-                </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/70 transition">
-                  <i className="fa-solid fa-scroll text-emerald-700 fa-flip mb-1"></i>
+                  <i className="fa-solid fa-scroll text-emerald-700 fa-beat mb-1"></i>
                   <div className="font-bold text-emerald-800 text-sm">ADP Commerce</div>
-                  <div className="text-xs text-slate-500 mt-0.5">2-Year Associate • 4 Semesters</div>
+                  <div className="text-xs text-slate-500 mt-0.5">2-Year Associate • 4 Semesters • UOG</div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/70 transition">
-                  <i className="fa-solid fa-book-open-reader text-emerald-700 fa-shake mb-1"></i>
-                  <div className="font-bold text-emerald-800 text-sm">I.Com / Intermediate</div>
-                  <div className="text-xs text-slate-500 mt-0.5">1st Year & 2nd Year • BISE</div>
+                  <i className="fa-solid fa-book-open-reader text-emerald-700 fa-flip mb-1"></i>
+                  <div className="font-bold text-emerald-800 text-sm">I.Com</div>
+                  <div className="text-xs text-slate-500 mt-0.5">1st &amp; 2nd Year • BISE Gujranwala</div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/70 transition">
+                  <i className="fa-solid fa-briefcase text-emerald-700 fa-shake mb-1"></i>
+                  <div className="font-bold text-emerald-800 text-sm">D.Com</div>
+                  <div className="text-xs text-slate-500 mt-0.5">Part 1 &amp; 2 • PBTE Lahore</div>
+                </div>
+                <div className="col-span-2 p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/70 transition flex items-center justify-between gap-3">
+                  <div>
+                    <div className="font-bold text-emerald-800 text-sm">
+                      <i className="fa-solid fa-microchip text-emerald-700 mr-1.5"></i>DIT (Diploma in Information Technology)
+                    </div>
+                    <div className="text-xs text-slate-500 mt-0.5">1-Year Technical Diploma • Punjab Board of Technical Education, Lahore</div>
+                  </div>
+                  <span className="text-[11px] font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full shrink-0">PBTE Lahore</span>
                 </div>
               </div>
             </div>
@@ -309,7 +317,7 @@ export default function Landing() {
               A premier public-sector college for commerce & business education
             </h2>
             <p className="mt-4 text-slate-600 leading-relaxed">
-              Govt. Graduate College of Commerce, Kamoke is a public-sector institution in Kamoke, Gujranwala District, operating under the Higher Education Department, Government of the Punjab. The college offers degree programs in commerce, accounting and finance, along with associate and intermediate level education, affiliated with the University of the Punjab (UOP) and the Board of Intermediate & Secondary Education (BISE).
+              Govt. Graduate College of Commerce, Kamoke is a public-sector institution in Kamoke, Gujranwala District, operating under the Higher Education Department, Government of the Punjab. The college offers BSIT and ADP Commerce affiliated with the University of Gujrat (UOG), Intermediate in Commerce (I.Com) affiliated with BISE Gujranwala, and technical/commerce diplomas (DIT &amp; D.Com) affiliated with the Punjab Board of Technical Education (PBTE), Lahore.
             </p>
             <p className="mt-3 text-slate-600 leading-relaxed">
               This portal digitises daily academic operations: student records, lecture attendance, timetables, coursework and official notices, all in one secure place.
@@ -344,22 +352,70 @@ export default function Landing() {
             <div className="card p-5 text-center">
               <i className="fa-solid fa-landmark text-3xl text-emerald-700 a-float"></i>
               <div className="font-semibold mt-3 text-slate-900">Public Sector</div>
-              <div className="text-xs text-slate-500">Govt. of the Punjab</div>
+              <div className="text-xs text-slate-500">Govt. of the Punjab • Kamoke</div>
             </div>
             <div className="card p-5 text-center mt-6">
               <i className="fa-solid fa-award text-3xl text-emerald-700 a-tilt"></i>
-              <div className="font-semibold mt-3 text-slate-900">UOP Affiliated</div>
-              <div className="text-xs text-slate-500">Degree programs</div>
+              <div className="font-semibold mt-3 text-slate-900">UOG Affiliated</div>
+              <div className="text-xs text-slate-500">BSIT &amp; ADP Commerce</div>
             </div>
             <div className="card p-5 text-center">
               <i className="fa-solid fa-school text-3xl text-emerald-700 a-float"></i>
               <div className="font-semibold mt-3 text-slate-900">BISE Gujranwala</div>
-              <div className="text-xs text-slate-500">Intermediate level</div>
+              <div className="text-xs text-slate-500">I.Com (Intermediate)</div>
             </div>
             <div className="card p-5 text-center mt-6">
-              <i className="fa-solid fa-map-location-dot text-3xl text-emerald-700 a-tilt"></i>
-              <div className="font-semibold mt-3 text-slate-900">Kamoke</div>
-              <div className="text-xs text-slate-500">GT Road, Gujranwala</div>
+              <i className="fa-solid fa-microchip text-3xl text-emerald-700 a-tilt"></i>
+              <div className="font-semibold mt-3 text-slate-900">PBTE Lahore</div>
+              <div className="text-xs text-slate-500">D.Com &amp; DIT Programs</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Principal's Message */}
+      <section id="principal" className="px-6 lg:px-12 pb-20 max-w-7xl mx-auto">
+        <div className="card p-6 sm:p-10 bg-white border border-emerald-100 shadow-lg relative overflow-hidden reveal">
+          <div className="flex flex-col md:flex-row items-center gap-8">
+            <div className="relative shrink-0">
+              <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-4 border-emerald-100 shadow-md bg-slate-100">
+                <PrincipalPhoto className="w-full h-full" />
+              </div>
+              <div className="absolute -bottom-3 -right-3 rounded-xl shadow-lg border-2 border-white">
+                <CollegeLogo className="w-14 h-14 rounded-xl" />
+              </div>
+            </div>
+
+            <div className="flex-1 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                <i className="fa-solid fa-user-tie"></i> College Leadership
+              </div>
+              <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900">
+                {PRINCIPAL_INFO.name}
+              </h2>
+              <p className="text-sm font-semibold text-emerald-700 mt-1">
+                {PRINCIPAL_INFO.designation} • {PRINCIPAL_INFO.college}
+              </p>
+              <p className="mt-4 text-slate-600 leading-relaxed max-w-2xl">
+                “Our mission at Govt. Graduate College of Commerce, Kamoke is to cultivate disciplined, knowledgeable, and ethical commerce graduates equipped for modern industry and higher education. Through this digital portal, students, faculty, and administration stay seamlessly connected.”
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs text-slate-600">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-medium">
+                  <i className="fa-solid fa-building-columns text-emerald-700"></i> Higher Education Department, Punjab
+                </span>
+                <a
+                  href={`mailto:${COLLEGE_CONTACT.email}`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-medium hover:border-emerald-300 hover:text-emerald-700 transition"
+                >
+                  <i className="fa-solid fa-envelope text-emerald-700"></i> {COLLEGE_CONTACT.email}
+                </a>
+                <a
+                  href={COLLEGE_CONTACT.phoneHref}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-medium hover:border-emerald-300 hover:text-emerald-700 transition"
+                >
+                  <i className="fa-solid fa-phone text-emerald-700"></i> {COLLEGE_CONTACT.phone}
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -378,35 +434,38 @@ export default function Landing() {
           <div className="mt-8 flex flex-wrap justify-center gap-2 reveal">
             <button
               onClick={() => setActiveTab('t1')}
-              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${
-                activeTab === 't1' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
-              }`}
+              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${activeTab === 't1' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
+                }`}
             >
-              <i className="fa-solid fa-briefcase mr-1.5"></i>BS Commerce
+              <i className="fa-solid fa-laptop-code mr-1.5"></i>BSIT
             </button>
             <button
               onClick={() => setActiveTab('t2')}
-              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${
-                activeTab === 't2' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
-              }`}
-            >
-              <i className="fa-solid fa-coins mr-1.5"></i>BS Accounting & Finance
-            </button>
-            <button
-              onClick={() => setActiveTab('t3')}
-              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${
-                activeTab === 't3' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
-              }`}
+              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${activeTab === 't2' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
+                }`}
             >
               <i className="fa-solid fa-scroll mr-1.5"></i>ADP Commerce
             </button>
             <button
-              onClick={() => setActiveTab('t4')}
-              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${
-                activeTab === 't4' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
-              }`}
+              onClick={() => setActiveTab('t3')}
+              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${activeTab === 't3' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
+                }`}
             >
-              <i className="fa-solid fa-book-open-reader mr-1.5"></i>I.Com / ICS
+              <i className="fa-solid fa-book-open-reader mr-1.5"></i>I.Com
+            </button>
+            <button
+              onClick={() => setActiveTab('t4')}
+              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${activeTab === 't4' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
+                }`}
+            >
+              <i className="fa-solid fa-briefcase mr-1.5"></i>D.Com
+            </button>
+            <button
+              onClick={() => setActiveTab('t5')}
+              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${activeTab === 't5' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
+                }`}
+            >
+              <i className="fa-solid fa-microchip mr-1.5"></i>DIT
             </button>
           </div>
 
@@ -417,17 +476,17 @@ export default function Landing() {
                   <div className="flex flex-wrap gap-4 text-sm mb-4 text-slate-700 font-medium">
                     <span><i className="fa-solid fa-hourglass-half text-emerald-700 mr-1.5"></i>4 Years</span>
                     <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>8 Semesters</span>
-                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>University of the Punjab</span>
+                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>Affiliated with University of Gujrat (UOG)</span>
                   </div>
                   <p className="text-slate-600 leading-relaxed">
-                    A comprehensive four-year degree covering business fundamentals, management, marketing, economics, business mathematics and statistics, business communication, and commerce law.
+                    A comprehensive four-year BS in Information Technology (BSIT) degree affiliated with University of Gujrat (UOG), covering programming fundamentals, data structures, databases, web engineering, computer networks, and IT project management.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-chart-pie mr-1"></i>Marketing</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-users-gear mr-1"></i>Management</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-scale-balanced mr-1"></i>Business Law</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-chart-column mr-1"></i>Statistics</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-comments mr-1"></i>Communication</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-code mr-1"></i>Programming</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-database mr-1"></i>Databases</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-network-wired mr-1"></i>Networking</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-globe mr-1"></i>Web Systems</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-gears mr-1"></i>Software Engineering</span>
                   </div>
                 </div>
               </div>
@@ -437,18 +496,18 @@ export default function Landing() {
               <div className="tab-pane a-zoom">
                 <div className="card p-6 shadow-sm">
                   <div className="flex flex-wrap gap-4 text-sm mb-4 text-slate-700 font-medium">
-                    <span><i className="fa-solid fa-hourglass-half text-emerald-700 mr-1.5"></i>4 Years</span>
-                    <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>8 Semesters</span>
-                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>University of the Punjab</span>
+                    <span><i className="fa-solid fa-hourglass-half text-emerald-700 mr-1.5"></i>2 Years</span>
+                    <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>4 Semesters</span>
+                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>Affiliated with University of Gujrat (UOG)</span>
                   </div>
                   <p className="text-slate-600 leading-relaxed">
-                    Focused on financial and managerial accounting, auditing, taxation, corporate finance and financial reporting, preparing students for careers in accounting, banking, corporate sectors and professional qualifications (CA/ACCA).
+                    A two-year Associate Degree Program in Commerce (ADP Commerce) affiliated with University of Gujrat (UOG), giving a solid foundation in financial accounting, economics, business laws, and IT, with a direct pathway to continue into the 5th semester of BS programs.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-book mr-1"></i>Financial Accounting</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-magnifying-glass-dollar mr-1"></i>Auditing</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-file-invoice-dollar mr-1"></i>Taxation</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-building-columns mr-1"></i>Corporate Finance</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-briefcase mr-1"></i>Accounting Principles</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-calculator mr-1"></i>Business Math</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-scale-balanced mr-1"></i>Business Law</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-arrow-trend-up mr-1"></i>BS Pathway</span>
                   </div>
                 </div>
               </div>
@@ -459,16 +518,16 @@ export default function Landing() {
                 <div className="card p-6 shadow-sm">
                   <div className="flex flex-wrap gap-4 text-sm mb-4 text-slate-700 font-medium">
                     <span><i className="fa-solid fa-hourglass-half text-emerald-700 mr-1.5"></i>2 Years</span>
-                    <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>4 Semesters</span>
-                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>Associate Degree Program</span>
+                    <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>1st Year &amp; 2nd Year</span>
+                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>BISE Gujranwala</span>
                   </div>
                   <p className="text-slate-600 leading-relaxed">
-                    A two-year Associate Degree Program in Commerce, giving a solid foundation in accounting, business laws, and IT, with a direct pathway to continue into the 5th semester of the BS program.
+                    Intermediate in Commerce (I.Com) with annual examinations conducted by BISE Gujranwala, covering principles of accounting, principles of commerce, banking, commercial geography, economics, and business mathematics &amp; statistics.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-briefcase mr-1"></i>Accounting Principles</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-calculator mr-1"></i>Business Math</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-arrow-trend-up mr-1"></i>BS Pathway</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-book mr-1"></i>I.Com Part 1 &amp; 2</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-coins mr-1"></i>Accounting &amp; Banking</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-chart-line mr-1"></i>Economics</span>
                   </div>
                 </div>
               </div>
@@ -479,16 +538,36 @@ export default function Landing() {
                 <div className="card p-6 shadow-sm">
                   <div className="flex flex-wrap gap-4 text-sm mb-4 text-slate-700 font-medium">
                     <span><i className="fa-solid fa-hourglass-half text-emerald-700 mr-1.5"></i>2 Years</span>
-                    <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>1st Year & 2nd Year</span>
-                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>BISE Gujranwala</span>
+                    <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>Part 1 &amp; Part 2</span>
+                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>Punjab Board of Technical Education, Lahore</span>
                   </div>
                   <p className="text-slate-600 leading-relaxed">
-                    Intermediate in Commerce (I.Com) & Computer Science (ICS) with examinations conducted by BISE Gujranwala, covering principles of accounting, commerce, economics, computer science, and business mathematics.
+                    Diploma in Commerce (D.Com) affiliated with the Punjab Board of Technical Education (PBTE), Lahore, combining commercial accounting, office practice, shorthand/typing, business communication, and computer applications for practical careers.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-book mr-1"></i>I.Com Part 1 & 2</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-laptop-code mr-1"></i>ICS (Computer Science)</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-coins mr-1"></i>Principles of Commerce</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-book mr-1"></i>D.Com Part 1 &amp; 2</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-calculator mr-1"></i>Book-Keeping &amp; Accounting</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-keyboard mr-1"></i>Office Practice &amp; Typing</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 't5' && (
+              <div className="tab-pane a-zoom">
+                <div className="card p-6 shadow-sm">
+                  <div className="flex flex-wrap gap-4 text-sm mb-4 text-slate-700 font-medium">
+                    <span><i className="fa-solid fa-hourglass-half text-emerald-700 mr-1.5"></i>1 Year</span>
+                    <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>2 Semesters / Annual</span>
+                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>Punjab Board of Technical Education, Lahore</span>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed">
+                    Diploma in Information Technology (DIT) affiliated with the Punjab Board of Technical Education (PBTE), Lahore, offering hands-on training in computer applications, office automation, database management, networking, and web &amp; programming fundamentals.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-desktop mr-1"></i>Office Automation</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-database mr-1"></i>Database &amp; SQL</span>
+                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-network-wired mr-1"></i>Networking &amp; Web</span>
                   </div>
                 </div>
               </div>
@@ -513,7 +592,7 @@ export default function Landing() {
               <i className="fa-solid fa-user-graduate"></i>
             </div>
             <div className="font-semibold text-slate-900">Student Enrollment</div>
-            <p className="text-sm text-slate-500 mt-1">Manage 1st Year, 2nd Year, BS and ADP student records, roll numbers, sections and student files.</p>
+            <p className="text-sm text-slate-500 mt-1">Manage BSIT, ADP Commerce, I.Com, D.Com and DIT student records, roll numbers, sections and student files.</p>
           </div>
 
           <div className="card p-5 reveal">
@@ -521,7 +600,7 @@ export default function Landing() {
               <i className="fa-solid fa-school"></i>
             </div>
             <div className="font-semibold text-slate-900">Programs & Semesters</div>
-            <p className="text-sm text-slate-500 mt-1">Organised by degree programs (BS Commerce, BSAF, ADP), semesters 1 to 8, and morning/evening sections.</p>
+            <p className="text-sm text-slate-500 mt-1">Organised by programs (BSIT, ADP Commerce, I.Com, D.Com, DIT), semesters 1 to 8 / annual parts, and morning/evening sections.</p>
           </div>
 
           <div className="card p-5 reveal">
@@ -684,7 +763,7 @@ export default function Landing() {
                 <div className="font-bold text-lg text-emerald-950">18</div>
               </div>
               <div className="flex-1">
-                <div className="font-semibold text-slate-900">Admissions Open — BS & ADP Programs</div>
+                <div className="font-semibold text-slate-900">Admissions Open — BSIT, ADP Commerce, I.Com, D.Com &amp; DIT</div>
                 <p className="text-sm text-slate-500">Eligible candidates can apply online or visit the admission office in person.</p>
               </div>
               <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full font-medium">
@@ -713,7 +792,7 @@ export default function Landing() {
               </div>
               <div className="flex-1">
                 <div className="font-semibold text-slate-900">Mid-Term Academic Review</div>
-                <p className="text-sm text-slate-500">Departmental review meeting for Intermediate and BS Commerce classes.</p>
+                <p className="text-sm text-slate-500">Departmental review meeting for UOG (BSIT &amp; ADP Commerce), BISE Gujranwala (I.Com) and PBTE Lahore (D.Com &amp; DIT) classes.</p>
               </div>
               <span className="text-xs bg-sky-100 text-sky-700 px-2 py-1 rounded-full font-medium">
                 <i className="fa-solid fa-clock mr-1"></i>Schedule
@@ -809,7 +888,7 @@ export default function Landing() {
                 <i className="fa-solid fa-chevron-down acc-arrow text-slate-400"></i>
               </button>
               <div className="acc-body px-4 pb-4 text-sm text-slate-600">
-                Students must maintain at least 75% attendance in each course subject according to Punjab Higher Education / UOP regulations. You can check your live lecture-wise percentage directly in the student dashboard.
+                Students must maintain at least 75% attendance in each course subject according to Punjab Higher Education / UOG / BISE / PBTE regulations. You can check your live lecture-wise percentage directly in the student dashboard.
               </div>
             </div>
 
@@ -822,7 +901,7 @@ export default function Landing() {
                 <i className="fa-solid fa-chevron-down acc-arrow text-slate-400"></i>
               </button>
               <div className="acc-body px-4 pb-4 text-sm text-slate-600">
-                We offer Intermediate programs (I.Com & ICS for 1st Year and 2nd Year) affiliated with BISE Gujranwala, and 4-Year BS degrees (BS Commerce, BS Accounting & Finance) and 2-Year ADP Commerce affiliated with University of the Punjab.
+                We offer BSIT (4-Year) and ADP Commerce (2-Year) affiliated with University of Gujrat (UOG), I.Com (1st Year &amp; 2nd Year) affiliated with BISE Gujranwala, and D.Com (2-Year) &amp; DIT (1-Year) affiliated with Punjab Board of Technical Education (PBTE), Lahore.
               </div>
             </div>
 
@@ -867,7 +946,12 @@ export default function Landing() {
               </span>
               <div>
                 <div className="font-semibold text-slate-900">Phone</div>
-                <div className="text-sm text-slate-500">+92 (055) 681-XXXX / Official Admission Desk</div>
+                <div className="text-sm text-slate-500">
+                  <a href={COLLEGE_CONTACT.phoneHref} className="hover:text-emerald-700 font-medium transition">
+                    {COLLEGE_CONTACT.phone}
+                  </a>{' '}
+                  / Official Admission Desk
+                </div>
               </div>
             </div>
             <div className="card p-5 flex gap-4 items-center">
@@ -876,7 +960,11 @@ export default function Landing() {
               </span>
               <div>
                 <div className="font-semibold text-slate-900">Email</div>
-                <div className="text-sm text-slate-500">info@ggcck.edu.pk / principal@ggcck.edu.pk</div>
+                <div className="text-sm text-slate-500">
+                  <a href={`mailto:${COLLEGE_CONTACT.email}`} className="hover:text-emerald-700 font-medium transition">
+                    {COLLEGE_CONTACT.email}
+                  </a>
+                </div>
               </div>
             </div>
             <div className="card p-5 flex gap-4 items-center">
@@ -889,10 +977,10 @@ export default function Landing() {
               </div>
             </div>
             <div className="flex gap-3 pt-2">
-              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-11 h-11 rounded-full bg-blue-600 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
+              <a href={COLLEGE_CONTACT.facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook" className="w-11 h-11 rounded-full bg-blue-600 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
                 <i className="fa-brands fa-facebook-f"></i>
               </a>
-              <a href="https://whatsapp.com" target="_blank" rel="noreferrer" className="w-11 h-11 rounded-full bg-green-500 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
+              <a href={COLLEGE_CONTACT.whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="w-11 h-11 rounded-full bg-green-500 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
                 <i className="fa-brands fa-whatsapp"></i>
               </a>
               <a href="https://youtube.com" target="_blank" rel="noreferrer" className="w-11 h-11 rounded-full bg-red-600 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
@@ -945,8 +1033,9 @@ export default function Landing() {
       <footer className="bg-slate-900 text-slate-300">
         <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8">
           <div>
-            <div className="flex items-center gap-2 text-white font-bold text-lg">
-              <i className="fa-solid fa-graduation-cap text-emerald-400"></i> GGCC Kamoke
+            <div className="flex items-center gap-3 text-white font-bold text-lg">
+              <CollegeLogo className="w-10 h-10 rounded-lg border border-slate-700" />
+              <span>GGCC Kamoke</span>
             </div>
             <p className="text-sm mt-3 text-slate-400 leading-relaxed">
               Official student and academic management portal of Govt. Graduate College of Commerce, Kamoke (Gujranwala). Higher Education Department, Punjab.
@@ -996,9 +1085,8 @@ export default function Landing() {
       {/* Back to top */}
       <button
         id="toTop"
-        className={`fixed bottom-6 right-6 w-12 h-12 rounded-full bg-emerald-700 text-white shadow-xl z-50 a-ripple grid place-items-center transition-all duration-300 ${
-          showToTop ? 'show opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
+        className={`fixed bottom-6 right-6 w-12 h-12 rounded-full bg-emerald-700 text-white shadow-xl z-50 a-ripple grid place-items-center transition-all duration-300 ${showToTop ? 'show opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          }`}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
       >

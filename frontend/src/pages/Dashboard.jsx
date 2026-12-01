@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../lib/api'
 import { useAuth } from '../context/AuthContext'
+import { CollegeLogo, PrincipalPhoto, PRINCIPAL_INFO } from '../components/CollegeBrand'
 import './Dashboard.css'
 
 export default function Dashboard() {
@@ -27,7 +28,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     api.get('/dashboard/stats').then(r => setStats(r.data)).catch(() => setStats({}))
-    api.get('/classes').then(r => setClasses(r.data)).catch(() => {})
+    api.get('/classes').then(r => setClasses(r.data)).catch(() => { })
   }, [])
 
   async function loadDashboardAttendance() {
@@ -135,18 +136,31 @@ export default function Dashboard() {
         <i className="fa-solid fa-graduation-cap float-ico" style={{ fontSize: '5rem', inset: '12% 22% auto auto' }}></i>
         <i className="fa-solid fa-chart-pie float-ico" style={{ fontSize: '4rem', inset: 'auto 8% 8% auto', animationDelay: '1.5s' }}></i>
         <i className="fa-solid fa-book-open float-ico" style={{ fontSize: '3.5rem', inset: 'auto auto 10% 45%', animationDelay: '3s' }}></i>
-        <div>
-          <span className="tag">
-            <i className="fa-solid fa-building-columns"></i>Higher Education Department, Punjab
-          </span>
-          <h2>Govt. Graduate College of Commerce, Kamoke</h2>
-          <p>
-            Official portal for 1st Year, 2nd Year, BS Commerce, BS Accounting &amp; Finance, and ADP Commerce programs.
-          </p>
+        <div className="flex items-center gap-4 min-w-0">
+          <CollegeLogo className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-white/40 shadow-lg" />
+          <div className="min-w-0">
+            <span className="tag">
+              <i className="fa-solid fa-building-columns"></i>Higher Education Department, Punjab
+            </span>
+            <h2>Govt. Graduate College of Commerce, Kamoke</h2>
+            <p>
+              Official portal for BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), and D.Com &amp; DIT (PBTE Lahore) programs.
+            </p>
+          </div>
         </div>
-        <div className="loc">
-          <small>Campus Location</small>
-          <b><i className="fa-solid fa-location-dot"></i> Kamoke, Gujranwala</b>
+        <div className="flex items-center gap-3.5 bg-black/20 border border-white/25 rounded-2xl px-4 py-3 backdrop-blur-sm">
+          <PrincipalPhoto className="w-14 h-14 rounded-xl border-2 border-white/50 shadow" />
+          <div>
+            <small className="block text-[10px] uppercase tracking-wider text-white/75 font-semibold">
+              {PRINCIPAL_INFO.designation}
+            </small>
+            <b className="block text-sm sm:text-base font-bold text-white leading-tight">
+              {PRINCIPAL_INFO.name}
+            </b>
+            <span className="text-[11px] text-white/80 flex items-center gap-1 mt-0.5">
+              <i className="fa-solid fa-location-dot"></i> Kamoke, Gujranwala
+            </span>
+          </div>
         </div>
       </section>
 
@@ -372,11 +386,10 @@ export default function Dashboard() {
                           <td className="text-slate-500 dark:text-[#8da79c]">{r.section_name || '—'}</td>
                           <td>
                             <span className="badge" data-s={r.status}>
-                              <i className={`fa-solid ${
-                                r.status === 'present' ? 'fa-circle-check' :
-                                r.status === 'absent' ? 'fa-circle-xmark' :
-                                r.status === 'late' ? 'fa-clock' : 'fa-circle-exclamation'
-                              }`}></i>
+                              <i className={`fa-solid ${r.status === 'present' ? 'fa-circle-check' :
+                                  r.status === 'absent' ? 'fa-circle-xmark' :
+                                    r.status === 'late' ? 'fa-clock' : 'fa-circle-exclamation'
+                                }`}></i>
                               {r.status.charAt(0).toUpperCase() + r.status.slice(1)}
                             </span>
                           </td>
@@ -534,10 +547,9 @@ export default function Dashboard() {
                     stats.recent_notices.map(n => (
                       <article key={n.id} className="notice" data-p={n.priority || 'normal'}>
                         <div className="n-ico">
-                          <i className={`fa-solid ${
-                            n.priority === 'urgent' ? 'fa-door-open' :
-                            n.priority === 'high' ? 'fa-user-check' : 'fa-champagne-glasses'
-                          }`}></i>
+                          <i className={`fa-solid ${n.priority === 'urgent' ? 'fa-door-open' :
+                              n.priority === 'high' ? 'fa-user-check' : 'fa-champagne-glasses'
+                            }`}></i>
                         </div>
                         <div>
                           <b>{n.title}</b>
@@ -576,7 +588,7 @@ export default function Dashboard() {
                       <article className="notice" data-p="urgent">
                         <div className="n-ico"><i className="fa-solid fa-door-open"></i></div>
                         <div>
-                          <b>Admissions Open: 1st Year (I.Com / ICS) &amp; BS 1st Semester</b>
+                          <b>Admissions Open: BSIT, ADP Commerce, I.Com, D.Com &amp; DIT</b>
                           <div className="meta">
                             <i className="fa-regular fa-calendar"></i>Nov 18, 2026
                             <span className="badge" data-s="urgent"><i className="fa-solid fa-circle-exclamation"></i>Urgent</span>

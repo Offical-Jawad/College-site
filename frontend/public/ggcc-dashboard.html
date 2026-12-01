@@ -129,7 +129,8 @@
           <div>
             <span class="tag"><i class="fa-solid fa-building-columns"></i>Higher Education Department, Punjab</span>
             <h2>Govt. Graduate College of Commerce, Kamoke</h2>
-            <p>Official portal for 1st Year, 2nd Year, BS Commerce, BS Accounting &amp; Finance, and ADP Commerce
+            <p>Official portal for BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), and D.Com &amp; DIT (PBTE
+              Lahore)
               programs.</p>
           </div>
           <div class="loc"><small>Campus Location</small><b><i class="fa-solid fa-location-dot"></i> Kamoke,
@@ -223,13 +224,14 @@
               <div class="field"><label for="fProg">Program / Class</label>
                 <select id="fProg" class="control">
                   <option value="">All Programs &amp; Years</option>
-                  <option>I.Com (Commerce) (1st Year)</option>
-                  <option>I.Com (Commerce) (2nd Year)</option>
-                  <option>ICS (Computer &amp; Commerce) (1st Year)</option>
-                  <option>ICS (Computer &amp; Commerce) (2nd Year)</option>
-                  <option>BS Commerce (Semester 1)</option>
-                  <option>BS Commerce (Semester 3)</option>
-                  <option>BS Accounting &amp; Finance (Semester 1)</option>
+                  <option>I.Com (1st Year)</option>
+                  <option>I.Com (2nd Year)</option>
+                  <option>D.Com (Part 1 (Annual))</option>
+                  <option>D.Com (Part 2 (Annual))</option>
+                  <option>DIT (Semester 1)</option>
+                  <option>DIT (Semester 2)</option>
+                  <option>BSIT (Semester 1)</option>
+                  <option>BSIT (Semester 3)</option>
                   <option>ADP Commerce (Semester 1)</option>
                 </select>
               </div>
@@ -304,7 +306,7 @@
                 </article>
                 <article class="notice" data-p="urgent">
                   <div class="n-ico"><i class="fa-solid fa-door-open"></i></div>
-                  <div><b>Admissions Open: 1st Year (I.Com / ICS) &amp; BS 1st Semester</b>
+                  <div><b>Admissions Open: BSIT, ADP Commerce (UOG), I.Com (BISE), D.Com &amp; DIT (PBTE)</b>
                     <div class="meta"><i class="fa-regular fa-calendar"></i>Nov 18, 2026<span class="badge"
                         data-s="urgent"><i class="fa-solid fa-circle-exclamation"></i>Urgent</span></div>
                   </div>
@@ -374,17 +376,17 @@
     const D = '2026-11-18', T = 'Prof. Muhammad Tariq', P = 'Principal / Admin';
     const records = [
       [D, 'ADP-2025-001', 'Zain Ul Abideen', 'ADP Commerce (Semester 1)', 'late', T],
-      [D, 'BSAF-2025-001', 'Fatima Noor', 'BS Accounting & Finance (Semester 1)', 'present', T],
-      [D, 'COM-2025-001', 'Muhammad Ali Ahmad', 'BS Commerce (Semester 1)', 'present', T],
-      [D, 'COM-2025-002', 'Hamza Khan', 'BS Commerce (Semester 1)', 'leave', T],
-      [D, 'DEMO-001', 'Alice Smith (Demo Student)', 'I.Com (Commerce) (1st Year)', 'leave', P],
-      [D, 'ICOM-1st-001', 'Muhammad Bilal Hassan', 'I.Com (Commerce) (1st Year)', 'present', P],
-      [D, 'ICOM-1st-002', 'Saad Ali Cheema', 'I.Com (Commerce) (1st Year)', 'late', P],
-      [D, 'ICOM-1st-003', 'Abdullah Tariq', 'I.Com (Commerce) (1st Year)', 'present', P],
-      [D, 'ICOM-2nd-001', 'Danish Malik', 'I.Com (Commerce) (2nd Year)', 'leave', T],
-      [D, 'ICOM-2nd-002', 'Faisal Ur Rehman', 'I.Com (Commerce) (2nd Year)', 'present', T],
-      [D, 'ICS-1st-001', 'Ahmad Raza', 'ICS (Computer & Commerce) (1st Year)', 'late', T],
-      [D, 'ICS-2nd-001', 'Shahid Mehmood', 'ICS (Computer & Commerce) (2nd Year)', 'present', T]
+      [D, 'BSIT-2024-001', 'Fatima Noor', 'BSIT (Semester 3)', 'present', T],
+      [D, 'BSIT-2025-001', 'Muhammad Ali Ahmad', 'BSIT (Semester 1)', 'present', T],
+      [D, 'BSIT-2025-002', 'Hamza Khan', 'BSIT (Semester 1)', 'leave', T],
+      [D, 'DEMO-001', 'Alice Smith (Demo Student)', 'I.Com (1st Year)', 'leave', P],
+      [D, 'ICOM-1st-001', 'Muhammad Bilal Hassan', 'I.Com (1st Year)', 'present', P],
+      [D, 'ICOM-1st-002', 'Saad Ali Cheema', 'I.Com (1st Year)', 'late', P],
+      [D, 'ICOM-1st-003', 'Abdullah Tariq', 'I.Com (1st Year)', 'present', P],
+      [D, 'ICOM-2nd-001', 'Danish Malik', 'I.Com (2nd Year)', 'leave', T],
+      [D, 'ICOM-2nd-002', 'Faisal Ur Rehman', 'I.Com (2nd Year)', 'present', T],
+      [D, 'DCOM-P1-001', 'Ahmad Raza', 'D.Com (Part 1 (Annual))', 'late', T],
+      [D, 'DIT-2025-001', 'Shahid Mehmood', 'DIT (Semester 1)', 'present', T]
     ];
     const STATUS = { present: ['fa-circle-check', 'Present'], absent: ['fa-circle-xmark', 'Absent'], late: ['fa-clock', 'Late'], leave: ['fa-circle-exclamation', 'Leave'] };
     $('fDate').value = TODAY;

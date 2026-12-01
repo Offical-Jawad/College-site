@@ -3,6 +3,7 @@ import api from '../lib/api'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../components/Toast'
 import { Loader2 } from 'lucide-react'
+import { CollegeLogo, PrincipalPhoto, PRINCIPAL_INFO } from '../components/CollegeBrand'
 
 export default function Profile() {
   const { user } = useAuth()
@@ -69,20 +70,32 @@ export default function Profile() {
       {/* Account Info Card */}
       <div className="filter-card">
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px', flexWrap: 'wrap' }}>
-          <div style={{
-            width: '60px',
-            height: '60px',
-            borderRadius: '4px',
-            background: '#1685c5',
-            color: '#fff',
-            display: 'grid',
-            placeItems: 'center',
-            fontSize: '22px',
-            fontWeight: 700
-          }}>
-            {user.name?.charAt(0).toUpperCase()}
-          </div>
-          <div>
+          {user.role === 'admin' ? (
+            <div style={{
+              width: '72px',
+              height: '72px',
+              borderRadius: '10px',
+              overflow: 'hidden',
+              border: '2px solid #059669'
+            }}>
+              <PrincipalPhoto className="w-full h-full" />
+            </div>
+          ) : (
+            <div style={{
+              width: '60px',
+              height: '60px',
+              borderRadius: '4px',
+              background: '#1685c5',
+              color: '#fff',
+              display: 'grid',
+              placeItems: 'center',
+              fontSize: '22px',
+              fontWeight: 700
+            }}>
+              {user.name?.charAt(0).toUpperCase()}
+            </div>
+          )}
+          <div style={{ flex: 1 }}>
             <div style={{ fontSize: '18px', fontWeight: 700, color: '#202020' }}>
               {me.user.full_name}
             </div>
@@ -90,9 +103,10 @@ export default function Profile() {
               {me.user.email}
             </div>
             <div style={{ fontSize: '11px', color: '#1685c5', fontWeight: 600, textTransform: 'uppercase', marginTop: '2px' }}>
-              Role: {me.user.role}
+              Role: {me.user.role} {user.role === 'admin' ? `• ${PRINCIPAL_INFO.designation}` : ''}
             </div>
           </div>
+          <CollegeLogo className="w-14 h-14 rounded-xl border border-slate-200 shadow-sm" />
         </div>
 
         <h5>Edit Personal Details</h5>

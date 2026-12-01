@@ -25,12 +25,14 @@ router.post('/', authRequired, requireRoles('admin'), asyncH(async (req, res) =>
   const exists = await query('SELECT id FROM users WHERE email=$1', [e]);
   if (exists.rows.length) return res.status(409).json({ error: 'Email exists' });
   const hash = await bcrypt.hash(password, 10);
-  const r = await query('INSERT INTO users (email,password_hash,role,full_name,phone) VALUES ($1,$2,$3,$4,$5) RETURNING id,email,role,full_name', [e, hash, role, full_name, phone || null]);
+  const ins = await query('INSERT INTO users (email,password_hash,role,full_name,phone) VALUES ($1,$2,$3,$4,$5)', [e, hash, role, full_name, phone || null]);
+  const newId = ins.insertId || ins.rows[0].id;
   if (role === 'teacher') {
     await query('INSERT INTO teachers (user_id, employee_id, qualification, specialization, salary) VALUES ($1,$2,$3,$4,$5)',
-      [r.rows[0].id, employee_id || ('EMP' + String(r.rows[0].id).padStart(4, '0')), qualification || null, specialization || null, salary || null]);
+      [newId, employee_id || ('EMP' + String(newId).padStart(4, '0')), qualification || null, specialization || null, salary || null]);
   }
-  res.status(201).json(r.rows[0]);
+  const created = await query('SELECT id,email,role,full_name FROM users WHERE id=$1', [newId]);
+  res.status(201).json(created.rows[0]);
 }));
 
 router.put('/:id', authRequired, requireRoles('admin'), asyncH(async (req, res) => {

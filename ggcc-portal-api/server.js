@@ -250,7 +250,7 @@ async function ensureAdmin() {
   const [[row]] = await pool.query("SELECT COUNT(*) n FROM users WHERE role = 'admin'");
   if (row.n) return;
   await pool.query("INSERT INTO users (name, email, password_hash, role, is_active) VALUES (?,?,?,'admin',1)",
-    ['Principal / Admin GGCC Kamoke', ADMIN_EMAIL.toLowerCase(), await bcrypt.hash(ADMIN_PASSWORD, 10)]);
+    ['Rana Sarfraz Nawaz', ADMIN_EMAIL.toLowerCase(), await bcrypt.hash(ADMIN_PASSWORD, 10)]);
   console.log('First admin created:', ADMIN_EMAIL, '(now remove ADMIN_PASSWORD from .env)');
 }
 
