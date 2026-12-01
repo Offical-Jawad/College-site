@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../components/Toast'
-import { CollegeLogo, PrincipalPhoto, PRINCIPAL_INFO } from '../components/CollegeBrand'
+import { CollegeLogo, PrincipalPhoto, PRINCIPAL_INFO, BackHomeButton } from '../components/CollegeBrand'
 import './Login.css'
 
 const SLOGANS = [
@@ -177,14 +177,17 @@ export default function Login() {
           <i className="fa-solid fa-chart-pie absolute bottom-40 right-24 text-6xl text-white/10 a-float pointer-events-none" style={{ animationDelay: '2s' }}></i>
           <i className="fa-solid fa-book-open absolute top-1/3 left-1/2 text-5xl text-white/10 a-float pointer-events-none" style={{ animationDelay: '3s' }}></i>
 
-          <div className="flex items-center gap-3 relative a-left">
-            <Link to="/" className="rounded-xl border border-white/25 logo-ring shadow-md block">
-              <CollegeLogo className="w-12 h-12 rounded-xl" />
-            </Link>
-            <div>
-              <div className="font-bold text-lg leading-tight">Govt. Graduate College of Commerce</div>
-              <div className="text-xs text-emerald-200">
-                <i className="fa-solid fa-location-dot mr-1"></i>Kamoke, Gujranwala
+          <div className="relative a-left space-y-5">
+            <BackHomeButton variant="glass" />
+            <div className="flex items-center gap-3">
+              <Link to="/" className="rounded-xl border border-white/25 logo-ring shadow-md block">
+                <CollegeLogo className="w-12 h-12 rounded-xl" />
+              </Link>
+              <div>
+                <div className="font-bold text-lg leading-tight">Govt. Graduate College of Commerce</div>
+                <div className="text-xs text-emerald-200">
+                  <i className="fa-solid fa-location-dot mr-1"></i>Kamoke, Gujranwala
+                </div>
               </div>
             </div>
           </div>
@@ -278,13 +281,16 @@ export default function Login() {
               }`}
             noValidate
           >
-            <div className="flex items-center gap-2.5 mb-3 lg:hidden">
-              <Link to="/" className="block">
-                <CollegeLogo className="w-10 h-10 rounded-lg border border-emerald-100 shadow-sm" />
-              </Link>
-              <div>
-                <div className="font-bold text-sm text-slate-800">GGCC Kamoke</div>
-                <div className="text-[11px] text-slate-500">Principal: {PRINCIPAL_INFO.name}</div>
+            <div className="lg:hidden mb-4 space-y-3">
+              <BackHomeButton />
+              <div className="flex items-center gap-2.5">
+                <Link to="/" className="block">
+                  <CollegeLogo className="w-10 h-10 rounded-lg border border-emerald-100 shadow-sm" />
+                </Link>
+                <div>
+                  <div className="font-bold text-sm text-slate-800">GGCC Kamoke</div>
+                  <div className="text-[11px] text-slate-500">Principal: {PRINCIPAL_INFO.name}</div>
+                </div>
               </div>
             </div>
 

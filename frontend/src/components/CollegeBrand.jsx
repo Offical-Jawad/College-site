@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export const COLLEGE_LOGO_URL = '/images/ggcc-logo.jpg'
 
 export const PRINCIPAL_INFO = {
@@ -40,5 +42,25 @@ export function PrincipalPhoto({ className = 'w-16 h-16 rounded-full' }) {
       alt={`${PRINCIPAL_INFO.name} — ${PRINCIPAL_INFO.designation}`}
       className={`object-cover object-top shrink-0 ${className}`}
     />
+  )
+}
+
+/**
+ * Renders a top-left navigation button with icons returning to the home page.
+ */
+export function BackHomeButton({ variant = 'light', className = '' }) {
+  const styles =
+    variant === 'glass'
+      ? 'bg-white/15 hover:bg-white/25 border-white/25 text-white backdrop-blur-sm'
+      : 'bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-800'
+  return (
+    <Link
+      to="/"
+      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold shadow-sm transition w-fit ${styles} ${className}`}
+    >
+      <i className="fa-solid fa-arrow-left"></i>
+      <i className="fa-solid fa-house"></i>
+      <span>Back to Home</span>
+    </Link>
   )
 }

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { CollegeLogo, COLLEGE_CONTACT } from '../components/CollegeBrand'
 import './Landing.css'
+import './Privacy.css'
 
 const TOC_ITEMS = [
   { id: 'collect', icon: 'fa-database', label: 'Information we collect' },
@@ -57,7 +58,7 @@ export default function Privacy() {
   }, [])
 
   return (
-    <div className="bg-slate-50 text-slate-800 min-h-screen font-['Inter',sans-serif]">
+    <div className="privacy-page bg-slate-50 text-slate-800 min-h-screen font-['Inter',sans-serif]">
       {/* Scroll progress bar */}
       <div
         className="fixed top-0 left-0 h-1 bg-emerald-600 z-[60] transition-all duration-150"
@@ -66,35 +67,31 @@ export default function Privacy() {
 
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-6 py-3 flex items-center gap-3">
-          <Link to="/" className="flex items-center gap-3">
+        <div className="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between gap-6">
+          <Link to="/" className="flex items-center gap-3.5">
             <CollegeLogo className="w-10 h-10 rounded-xl border border-emerald-100 shadow" />
             <div className="hidden sm:block">
               <div className="font-bold text-sm leading-tight text-slate-900">
                 Govt. Graduate College of Commerce
               </div>
-              <div className="text-[11px] text-slate-500">Kamoke, Gujranwala</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">Kamoke, Gujranwala</div>
             </div>
           </Link>
 
-          <nav className="ml-auto flex items-center gap-4 text-sm font-medium text-slate-600">
-            <Link to="/" className="hover:text-emerald-700 transition flex items-center">
-              <i className="fa-solid fa-house mr-1"></i>
-              <span className="hidden sm:inline">College Home</span>
-            </Link>
-            <Link to="/privacy" className="text-emerald-700 font-semibold flex items-center">
-              <i className="fa-solid fa-lock mr-1"></i>
+          <nav className="ml-auto flex items-center gap-6 sm:gap-7 text-sm font-medium text-slate-600">
+            <Link to="/privacy" className="text-emerald-700 font-semibold flex items-center gap-1.5">
+              <i className="fa-solid fa-lock"></i>
               <span className="hidden sm:inline">Privacy</span>
             </Link>
-            <Link to="/support" className="hover:text-emerald-700 transition flex items-center">
-              <i className="fa-solid fa-headset mr-1"></i>
+            <Link to="/support" className="hover:text-emerald-700 transition flex items-center gap-1.5">
+              <i className="fa-solid fa-headset"></i>
               <span className="hidden sm:inline">Support</span>
             </Link>
             <Link
               to="/login"
-              className="bg-gradient-to-r from-emerald-700 to-teal-600 hover:from-emerald-800 hover:to-teal-700 text-white text-xs px-3.5 py-2 rounded-xl font-semibold shadow transition transform hover:-translate-y-0.5"
+              className="bg-gradient-to-r from-emerald-700 to-teal-600 hover:from-emerald-800 hover:to-teal-700 text-white text-xs px-4 py-2 rounded-xl font-semibold shadow transition transform hover:-translate-y-0.5 inline-flex items-center gap-1.5"
             >
-              <i className="fa-solid fa-right-to-bracket mr-1"></i>Sign In
+              <i className="fa-solid fa-right-to-bracket"></i>Sign In
             </Link>
           </nav>
         </div>

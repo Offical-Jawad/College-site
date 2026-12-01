@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../components/Toast'
-import { CollegeLogo } from '../components/CollegeBrand'
+import { CollegeLogo, BackHomeButton } from '../components/CollegeBrand'
 import './Register.css'
 
 const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
@@ -266,14 +266,17 @@ export default function Register() {
           <i className="fa-solid fa-book-open absolute top-1/2 right-6 text-5xl text-white/10 a-float pointer-events-none" style={{ animationDelay: '1.5s' }}></i>
           <i className="fa-solid fa-pen-nib absolute bottom-40 right-16 text-5xl text-white/10 a-float pointer-events-none" style={{ animationDelay: '3s' }}></i>
 
-          <div className="flex items-center gap-3 relative a-left">
-            <Link to="/" className="rounded-xl border border-white/25 logo-ring shadow-md block">
-              <CollegeLogo className="w-12 h-12 rounded-xl" />
-            </Link>
-            <div>
-              <div className="font-bold leading-tight">Govt. Graduate College of Commerce</div>
-              <div className="text-xs text-emerald-200">
-                <i className="fa-solid fa-location-dot mr-1"></i>Kamoke, Gujranwala
+          <div className="relative a-left space-y-5">
+            <BackHomeButton variant="glass" />
+            <div className="flex items-center gap-3">
+              <Link to="/" className="rounded-xl border border-white/25 logo-ring shadow-md block">
+                <CollegeLogo className="w-12 h-12 rounded-xl" />
+              </Link>
+              <div>
+                <div className="font-bold leading-tight">Govt. Graduate College of Commerce</div>
+                <div className="text-xs text-emerald-200">
+                  <i className="fa-solid fa-location-dot mr-1"></i>Kamoke, Gujranwala
+                </div>
               </div>
             </div>
           </div>
@@ -341,6 +344,9 @@ export default function Register() {
               }`}
             noValidate
           >
+            <div className="lg:hidden mb-4">
+              <BackHomeButton />
+            </div>
             <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100/80">
               <Link to="/" className="block shadow-sm hover:opacity-90 transition">
                 <CollegeLogo className="w-10 h-10 rounded-xl border border-emerald-100" />

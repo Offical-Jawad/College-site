@@ -1,0 +1,585 @@
+/* GGCC Privacy Page Premium CSS
+   Scoped to .privacy-page so it enhances Privacy.jsx without bleeding into other routes. */
+
+.privacy-page {
+  --ggcc-green: #08765f;
+  --ggcc-deep: #063b35;
+  --ggcc-teal: #0b8b83;
+  --ggcc-mint: #dff8ee;
+  --ggcc-ink: #102a27;
+  --ggcc-muted: #60716f;
+  --ggcc-line: #e1ebe7;
+  --ggcc-page: #f4f8f6;
+  --ggcc-shadow: 0 12px 35px rgba(13, 56, 45, .09);
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ggcc-page);
+  color: var(--ggcc-ink);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.privacy-page ::selection {
+  color: #fff;
+  background: var(--ggcc-green);
+}
+
+/* REMOVE LEFT SIDEBAR / TABLE OF CONTENTS */
+.privacy-page main.max-w-6xl > aside,
+.privacy-page main > aside,
+.privacy-page main aside {
+  display: none !important;
+}
+
+.privacy-page main.max-w-6xl {
+  display: block !important;
+  width: min(1120px, calc(100% - 48px)) !important;
+  max-width: 1120px !important;
+  margin-inline: auto !important;
+  padding: clamp(30px, 5vw, 64px) 0 !important;
+}
+
+.privacy-page main.max-w-6xl > div,
+.privacy-page main.max-w-6xl > .lg\:col-span-3 {
+  width: 100% !important;
+  max-width: 100% !important;
+  grid-column: auto !important;
+}
+
+.privacy-page main.max-w-6xl .space-y-6 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px !important;
+}
+
+/* GLASS NAVBAR */
+.privacy-page header.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, .9) !important;
+  border-bottom: 1px solid #dcebe4 !important;
+  box-shadow: 0 5px 24px rgba(12, 48, 40, .05);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: box-shadow .25s ease, background .25s ease;
+}
+
+.privacy-page header.sticky > div {
+  width: min(1180px, calc(100% - 40px));
+  min-height: 72px;
+  padding-block: 12px !important;
+}
+
+.privacy-page header.sticky a {
+  text-decoration: none;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.privacy-page header.sticky a:hover {
+  color: var(--ggcc-green) !important;
+}
+
+.privacy-page header.sticky a img {
+  transition: transform .3s ease;
+}
+
+.privacy-page header.sticky a:hover img {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.privacy-page header.sticky nav {
+  gap: clamp(10px, 2vw, 24px) !important;
+}
+
+.privacy-page header.sticky nav a:last-child {
+  padding: 11px 18px !important;
+  border-radius: 13px !important;
+  box-shadow: 0 8px 18px rgba(8, 118, 95, .18);
+}
+
+.privacy-page header.sticky nav a:last-child:hover {
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+
+/* ANIMATED HERO */
+.privacy-page section.grad-anim {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(120deg, #062d2c, #075b4e 48%, #0b8070) !important;
+  background-size: 180% 180%;
+  animation: ggccPrivacyGradient 13s ease infinite;
+}
+
+.privacy-page section.grad-anim::before,
+.privacy-page section.grad-anim::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.privacy-page section.grad-anim::before {
+  top: -260px;
+  right: -70px;
+  box-shadow: 0 0 0 35px rgba(255, 255, 255, .035), 0 0 0 75px rgba(255, 255, 255, .025);
+  animation: ggccPrivacyOrb 18s ease-in-out infinite alternate;
+}
+
+.privacy-page section.grad-anim::after {
+  width: 520px;
+  height: 520px;
+  bottom: -340px;
+  left: -130px;
+  box-shadow: 0 0 0 45px rgba(255, 255, 255, .03), 0 0 0 95px rgba(255, 255, 255, .02);
+  animation: ggccPrivacyOrb 22s ease-in-out infinite alternate-reverse;
+}
+
+.privacy-page section.grad-anim > div.relative {
+  width: min(1120px, calc(100% - 48px));
+  max-width: 1120px;
+  padding-block: clamp(55px, 8vw, 90px) !important;
+}
+
+.privacy-page section.grad-anim h1 {
+  max-width: 850px;
+  color: #fff;
+  font-size: clamp(38px, 6vw, 66px) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, .16);
+  animation: ggccPrivacyTextIn .8s .08s both;
+}
+
+.privacy-page section.grad-anim p {
+  max-width: 690px;
+  color: rgba(235, 255, 248, .9) !important;
+  font-size: clamp(15px, 1.8vw, 18px) !important;
+  line-height: 1.8 !important;
+  animation: ggccPrivacyTextIn .8s .18s both;
+}
+
+.privacy-page section.grad-anim > div.relative > span {
+  padding: 8px 14px !important;
+  border: 1px solid rgba(255, 255, 255, .24) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .12) !important;
+  backdrop-filter: blur(12px);
+}
+
+.privacy-page section.grad-anim .particle {
+  opacity: .35;
+  filter: blur(.2px);
+}
+
+.privacy-page section.grad-anim .a-blob {
+  filter: blur(70px) !important;
+  opacity: .55;
+}
+
+/* PREMIUM CONTENT CARDS */
+.privacy-page main.max-w-6xl section[id] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(22px, 3.2vw, 36px) !important;
+  border: 1px solid var(--ggcc-line) !important;
+  border-radius: 22px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 18px rgba(13, 56, 45, .055) !important;
+  transition: transform .3s cubic-bezier(.2, .75, .25, 1), box-shadow .3s ease, border-color .3s ease;
+  animation: ggccPrivacyCardIn .6s both;
+}
+
+.privacy-page main.max-w-6xl section[id]:hover {
+  transform: translateY(-4px);
+  border-color: rgba(8, 118, 95, .25) !important;
+  box-shadow: var(--ggcc-shadow) !important;
+}
+
+.privacy-page main.max-w-6xl section[id]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  opacity: 0;
+  background: linear-gradient(90deg, #08765f, #38c9a0, #8de9c8);
+  transition: opacity .3s;
+}
+
+.privacy-page main.max-w-6xl section[id]:hover::after {
+  opacity: 1;
+}
+
+.privacy-page main.max-w-6xl section[id] h2 {
+  display: flex;
+  align-items: center;
+  gap: 15px !important;
+  margin: 0;
+  color: #102d28 !important;
+  font-size: clamp(19px, 2.2vw, 23px) !important;
+  line-height: 1.35;
+  font-weight: 800 !important;
+  letter-spacing: -.025em;
+}
+
+.privacy-page main.max-w-6xl section[id] h2 > span {
+  flex: 0 0 48px;
+  width: 48px !important;
+  height: 48px !important;
+  border: 1px solid #d7f1e7;
+  border-radius: 15px !important;
+  background: linear-gradient(145deg, #eafff5, #d9f5e9) !important;
+  color: #08765f !important;
+  box-shadow: inset 0 1px 0 #fff, 0 5px 14px rgba(8, 118, 95, .07);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.privacy-page main.max-w-6xl section[id]:hover h2 > span {
+  transform: rotate(-5deg) scale(1.06);
+  box-shadow: 0 8px 18px rgba(8, 118, 95, .13);
+}
+
+.privacy-page main.max-w-6xl section[id] p,
+.privacy-page main.max-w-6xl section[id] li {
+  color: #536663 !important;
+  font-size: 14px !important;
+  line-height: 1.85 !important;
+}
+
+.privacy-page main.max-w-6xl section[id] p {
+  margin-top: 17px;
+}
+
+.privacy-page main.max-w-6xl section[id] b,
+.privacy-page main.max-w-6xl section[id] strong {
+  color: #183d35;
+  font-weight: 750;
+}
+
+.privacy-page main.max-w-6xl section[id] ul {
+  margin-top: 18px !important;
+  padding-left: 0;
+}
+
+.privacy-page main.max-w-6xl section[id] ul li {
+  padding: 8px 0;
+}
+
+.privacy-page main.max-w-6xl section[id] ul li i {
+  flex-shrink: 0;
+}
+
+/* DRAFT WARNING */
+.privacy-page main.max-w-6xl .bg-amber-50 {
+  padding: 18px 22px !important;
+  border: 1px solid #f1d89a !important;
+  border-radius: 17px !important;
+  background: linear-gradient(120deg, #fff9e9, #fffdf6) !important;
+  box-shadow: 0 7px 20px rgba(130, 91, 12, .055);
+  line-height: 1.8;
+}
+
+/* ROLE CARDS */
+.privacy-page main.max-w-6xl section[id] .grid.sm\:grid-cols-3 {
+  gap: 16px !important;
+  margin-top: 22px !important;
+}
+
+.privacy-page main.max-w-6xl section[id] .grid.sm\:grid-cols-3 > div {
+  min-height: 150px;
+  padding: 22px 16px !important;
+  border: 1px solid #e3eee9 !important;
+  border-radius: 17px !important;
+  background: linear-gradient(145deg, #fbfefc, #f1f8f4) !important;
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+
+.privacy-page main.max-w-6xl section[id] .grid.sm\:grid-cols-3 > div:hover {
+  transform: translateY(-5px);
+  border-color: #a8ddc9 !important;
+  box-shadow: 0 14px 28px rgba(8, 118, 95, .09);
+}
+
+/* CONTACT SECTION */
+.privacy-page main.max-w-6xl section#contact {
+  border-color: #bfe8d8 !important;
+  background: radial-gradient(circle at 100% 0%, rgba(111, 220, 176, .16), transparent 35%), linear-gradient(135deg, #f0fff7, #e7f8f0) !important;
+}
+
+.privacy-page main.max-w-6xl section#contact h2 {
+  color: #075846 !important;
+}
+
+.privacy-page main.max-w-6xl section#contact h2 > span {
+  color: #fff !important;
+  background: linear-gradient(145deg, #08765f, #075846) !important;
+}
+
+.privacy-page main.max-w-6xl section#contact a {
+  text-decoration: none;
+  transition: transform .22s, box-shadow .22s, background .22s;
+}
+
+.privacy-page main.max-w-6xl section#contact a[href^="tel:"],
+.privacy-page main.max-w-6xl section#contact a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
+.privacy-page main.max-w-6xl section#contact .mt-6 a {
+  min-height: 44px;
+  border-radius: 12px !important;
+}
+
+.privacy-page main.max-w-6xl section#contact .mt-6 a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(8, 118, 95, .17);
+}
+
+/* FOCUS, BUTTONS, TOP BUTTON */
+.privacy-page a,
+.privacy-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.privacy-page a:focus-visible,
+.privacy-page button:focus-visible {
+  outline: 3px solid rgba(35, 176, 137, .55) !important;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.privacy-page button {
+  cursor: pointer;
+}
+
+.privacy-page button[aria-label="Back to top"] {
+  width: 48px !important;
+  height: 48px !important;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, #0b8b70, #075846) !important;
+  box-shadow: 0 12px 28px rgba(5, 74, 58, .25) !important;
+  transition: transform .25s, box-shadow .25s, opacity .25s;
+}
+
+.privacy-page button[aria-label="Back to top"]:hover {
+  transform: translateY(-5px) rotate(4deg);
+  box-shadow: 0 17px 35px rgba(5, 74, 58, .32) !important;
+}
+
+/* FOOTER */
+.privacy-page footer {
+  margin-top: 28px !important;
+  color: rgba(232, 245, 240, .72) !important;
+  background: linear-gradient(115deg, #092a28, #102f35 55%, #0b453c) !important;
+}
+
+.privacy-page footer > div {
+  width: min(1120px, calc(100% - 48px));
+  max-width: 1120px;
+  min-height: 88px;
+  padding-block: 25px !important;
+  line-height: 1.8;
+}
+
+.privacy-page footer a {
+  color: rgba(232, 245, 240, .8) !important;
+  text-decoration: none;
+}
+
+.privacy-page footer a:hover {
+  color: #fff !important;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 900px) {
+  .privacy-page main.max-w-6xl {
+    width: min(calc(100% - 36px), 760px) !important;
+  }
+
+  .privacy-page section.grad-anim > div.relative {
+    width: min(calc(100% - 36px), 760px);
+  }
+
+  .privacy-page main.max-w-6xl section[id] {
+    border-radius: 19px !important;
+  }
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 600px) {
+  .privacy-page header.sticky > div {
+    width: calc(100% - 28px);
+    min-height: 64px;
+    gap: 9px !important;
+  }
+
+  .privacy-page header.sticky nav {
+    gap: 10px !important;
+    font-size: 12px !important;
+  }
+
+  .privacy-page header.sticky nav a:last-child {
+    padding: 9px 11px !important;
+    white-space: nowrap;
+  }
+
+  .privacy-page main.max-w-6xl {
+    width: calc(100% - 28px) !important;
+    padding: 26px 0 !important;
+  }
+
+  .privacy-page section.grad-anim > div.relative {
+    width: calc(100% - 36px);
+    padding-block: 48px !important;
+  }
+
+  .privacy-page section.grad-anim h1 {
+    font-size: clamp(34px, 10vw, 46px) !important;
+  }
+
+  .privacy-page section.grad-anim p {
+    font-size: 14px !important;
+    line-height: 1.75 !important;
+  }
+
+  .privacy-page main.max-w-6xl .space-y-6 {
+    gap: 15px !important;
+  }
+
+  .privacy-page main.max-w-6xl section[id] {
+    padding: 21px 18px !important;
+    border-radius: 17px !important;
+  }
+
+  .privacy-page main.max-w-6xl section[id] h2 {
+    gap: 11px !important;
+    font-size: 18px !important;
+  }
+
+  .privacy-page main.max-w-6xl section[id] h2 > span {
+    flex-basis: 42px;
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 13px !important;
+  }
+
+  .privacy-page main.max-w-6xl section[id] p,
+  .privacy-page main.max-w-6xl section[id] li {
+    font-size: 13px !important;
+  }
+
+  .privacy-page main.max-w-6xl section[id] .grid.sm\:grid-cols-3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .privacy-page main.max-w-6xl section[id] .grid.sm\:grid-cols-3 > div {
+    min-height: auto;
+    padding: 18px !important;
+  }
+
+  .privacy-page footer > div {
+    width: calc(100% - 32px);
+    justify-content: center !important;
+    text-align: center;
+  }
+}
+
+/* SHORT SCREEN / LANDSCAPE */
+@media (max-height: 650px) and (min-width: 601px) {
+  .privacy-page section.grad-anim > div.relative {
+    padding-block: 42px !important;
+  }
+
+  .privacy-page section.grad-anim h1 {
+    font-size: 44px !important;
+  }
+}
+
+/* ACCESSIBILITY: REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .privacy-page *,
+  .privacy-page *::before,
+  .privacy-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* PRINT VERSION */
+@media print {
+  .privacy-page {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .privacy-page header,
+  .privacy-page footer,
+  .privacy-page button[aria-label="Back to top"],
+  .privacy-page .particle,
+  .privacy-page section.grad-anim .a-blob,
+  .privacy-page section.grad-anim > i {
+    display: none !important;
+  }
+
+  .privacy-page section.grad-anim {
+    color: #111 !important;
+    background: #fff !important;
+  }
+
+  .privacy-page section.grad-anim h1,
+  .privacy-page section.grad-anim p {
+    color: #111 !important;
+    text-shadow: none !important;
+  }
+
+  .privacy-page main.max-w-6xl {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .privacy-page main.max-w-6xl section[id] {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}
+
+/* ANIMATION KEYFRAMES */
+@keyframes ggccPrivacyGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes ggccPrivacyOrb {
+  from { transform: translate3d(0, 0, 0) rotate(0); }
+  to { transform: translate3d(-35px, 28px, 0) rotate(12deg); }
+}
+
+@keyframes ggccPrivacyTextIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ggccPrivacyCardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
