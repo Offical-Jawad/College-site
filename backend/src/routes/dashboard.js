@@ -499,12 +499,11 @@ router.get('/stats', authRequired, asyncH(async (req, res) => {
   }
 
   if (role === 'teacher') {
-    const [assignedCls, ttRes, notices, upcomingExamsRes, pendingAssignRes] = await Promise.all([
-      query(`SELECT id, name, semester, academic_year, room FROM classes WHERE class_teacher_id=$1`, [req.user.id]),
+    const [assignedCls, ttRes, notices, upcomingExamsRes] = await Promise.all([
+      query(`SELECT id FROM classes WHERE class_teacher_id=$1`, [req.user.id]),
       query(`
         SELECT t.id, t.class_id, t.day_of_week, t.period, t.start_time, t.end_time, t.room,
-               sub.name AS subject_name, sub.code AS subject_code,
-               c.name AS class_name, c.semester AS class_semester, c.academic_year, c.room AS class_room
+               sub.name AS subject_name, c.name AS class_name, c.semester AS class_semester
         FROM timetable t
         LEFT JOIN subjects sub ON sub.id = t.subject_id
         LEFT JOIN classes c ON c.id = t.class_id
@@ -518,237 +517,52 @@ router.get('/stats', authRequired, asyncH(async (req, res) => {
         WHERE status IN ('upcoming','ongoing') OR start_date >= $1
         ORDER BY start_date ASC LIMIT 5
       `, [todayStr]),
-      query(`
-        SELECT COUNT(*) AS pending_count,
-               MAX(a.title) AS latest_title
-        FROM assignment_submissions s
-        JOIN assignments a ON a.id = s.assignment_id
-        WHERE a.teacher_id=$1 AND (s.marks_obtained IS NULL OR s.status IN ('submitted','late'))
-      `, [req.user.id]).catch(() => ({ rows: [{ pending_count: 0, latest_title: null }] })),
     ]);
-
-    const classMap = new Map();
-    for (const c of assignedCls.rows) {
-      classMap.set(c.id, {
-        id: c.id,
-        name: c.name,
-        semester: c.semester,
-        academic_year: c.academic_year,
-        room: c.room || '—',
-        subjects: new Set(),
-        codes: new Set(),
-      });
-    }
+    const classIdSet = new Set(assignedCls.rows.map((r) => r.id));
     for (const row of ttRes.rows) {
-      if (!row.class_id) continue;
-      if (!classMap.has(row.class_id)) {
-        classMap.set(row.class_id, {
-          id: row.class_id,
-          name: row.class_name || 'Class',
-          semester: row.class_semester || '',
-          academic_year: row.academic_year || '',
-          room: row.room || row.class_room || '—',
-          subjects: new Set(),
-          codes: new Set(),
-        });
-      }
-      const entry = classMap.get(row.class_id);
-      if (row.subject_name) entry.subjects.add(row.subject_name);
-      if (row.subject_code) entry.codes.add(row.subject_code);
-      if (row.room && entry.room === '—') entry.room = row.room;
+      if (row.class_id) classIdSet.add(row.class_id);
     }
-
-    const ids = Array.from(classMap.keys());
     let studentCount = 0;
-    let classAttendanceAvg = 0;
-    let myClassCards = [];
-    let studentPerformance = [];
-
-    if (ids.length > 0) {
+    if (classIdSet.size > 0) {
+      const ids = Array.from(classIdSet);
       const placeholders = ids.map((_, idx) => `$${idx + 1}`).join(',');
-      const [stByClsRes, attByClsRes, stuPerfRes] = await Promise.all([
-        query(`SELECT class_id, COUNT(*) AS cnt FROM students WHERE class_id IN (${placeholders}) GROUP BY class_id`, ids),
-        query(`
-          SELECT COALESCE(a.class_id, s.class_id) AS class_id,
-                 COUNT(*) AS total,
-                 COALESCE(SUM(CASE WHEN a.status IN ('present','late') THEN 1 ELSE 0 END), 0) AS attended
-          FROM attendance a
-          JOIN students s ON s.id = a.student_id
-          WHERE COALESCE(a.class_id, s.class_id) IN (${placeholders})
-          GROUP BY COALESCE(a.class_id, s.class_id)
-        `, ids),
-        query(`
-          SELECT s.id, s.roll_number, COALESCE(s.full_name, u.full_name) AS full_name,
-                 c.name AS class_name, c.semester AS class_semester,
-                 (SELECT COUNT(*) FROM attendance a WHERE a.student_id = s.id) AS att_total,
-                 (SELECT COUNT(*) FROM attendance a WHERE a.student_id = s.id AND a.status IN ('present','late')) AS att_present,
-                 (SELECT AVG(asub.marks_obtained) FROM assignment_submissions asub WHERE asub.student_id = s.id AND asub.marks_obtained IS NOT NULL) AS assign_avg,
-                 (SELECT AVG(em.obtained_marks) FROM exam_marks em WHERE em.student_id = s.id AND em.is_absent = 0 AND em.obtained_marks IS NOT NULL) AS exam_avg
-          FROM students s
-          JOIN users u ON u.id = s.user_id
-          LEFT JOIN classes c ON c.id = s.class_id
-          WHERE s.class_id IN (${placeholders}) AND u.is_active = 1
-          ORDER BY s.roll_number ASC
-          LIMIT 8
-        `, ids),
-      ]);
-
-      const stuCountMap = {};
-      for (const r of stByClsRes.rows) {
-        const cnt = Number(r.cnt) || 0;
-        stuCountMap[r.class_id] = cnt;
-        studentCount += cnt;
-      }
-
-      const attMap = {};
-      let grandAttTotal = 0;
-      let grandAttPresent = 0;
-      for (const r of attByClsRes.rows) {
-        const tot = Number(r.total) || 0;
-        const pres = Number(r.attended) || 0;
-        grandAttTotal += tot;
-        grandAttPresent += pres;
-        attMap[r.class_id] = tot > 0 ? Number(((pres / tot) * 100).toFixed(1)) : 0;
-      }
-      classAttendanceAvg = grandAttTotal > 0 ? Number(((grandAttPresent / grandAttTotal) * 100).toFixed(1)) : 0;
-
-      myClassCards = Array.from(classMap.values()).map((c) => ({
-        id: c.id,
-        name: c.name,
-        semester: c.semester,
-        academic_year: c.academic_year,
-        room: c.room,
-        code: Array.from(c.codes)[0] || `CLS-${c.id}`,
-        subject_summary: Array.from(c.subjects).slice(0, 2).join(', ') || c.name,
-        student_count: stuCountMap[c.id] || 0,
-        attendance_rate: attMap[c.id] ?? 0,
-      }));
-
-      studentPerformance = stuPerfRes.rows.map((r) => {
-        const attTot = Number(r.att_total) || 0;
-        const attPres = Number(r.att_present) || 0;
-        const attPct = attTot > 0 ? Number(((attPres / attTot) * 100).toFixed(1)) : 0;
-        const assignAvg = r.assign_avg != null ? Number(Number(r.assign_avg).toFixed(1)) : null;
-        const examAvg = r.exam_avg != null ? Number(Number(r.exam_avg).toFixed(1)) : null;
-        let standing = 'On Track';
-        if (attPct >= 90 && (examAvg === null || examAvg >= 75)) standing = 'Excellent';
-        else if (attTot > 0 && attPct < 75) standing = 'At Risk';
-        return {
-          id: r.id,
-          roll_number: r.roll_number,
-          full_name: r.full_name,
-          class_name: r.class_name,
-          class_semester: r.class_semester,
-          attendance_pct: attPct,
-          assignment_avg: assignAvg,
-          exam_avg: examAvg,
-          standing,
-        };
-      });
+      const stRes = await query(`SELECT COUNT(*) AS n FROM students WHERE class_id IN (${placeholders})`, ids);
+      studentCount = Number(stRes.rows[0].n) || 0;
     }
-
-    const todayLectures = ttRes.rows.filter((r) => r.day_of_week === todayDay);
-    const pendingRow = pendingAssignRes.rows[0] || {};
-
     return res.json({
       college_name: COLLEGE_NAME,
       today_day: todayDay,
       today_date: todayStr,
-      my_classes: classMap.size,
+      my_classes: classIdSet.size,
       my_students: studentCount,
       my_lectures: ttRes.rows.length,
-      today_lectures: todayLectures.length,
       my_notices: Number(notices.rows[0].n) || 0,
-      pending_grading: Number(pendingRow.pending_count) || 0,
-      pending_assignment_title: pendingRow.latest_title || null,
-      class_attendance_avg: classAttendanceAvg,
-      my_class_cards: myClassCards,
       my_schedule: ttRes.rows,
-      student_performance: studentPerformance,
       upcoming_exams: upcomingExamsRes.rows,
     });
   }
 
   // student
-  const s = await query(`
-    SELECT s.id, s.class_id, s.roll_number, s.program, s.semester,
-           c.name AS class_name, c.semester AS class_semester, c.room AS class_room
-    FROM students s
-    LEFT JOIN classes c ON c.id = s.class_id
-    WHERE s.user_id=$1
-  `, [req.user.id]);
-  if (!s.rows.length) return res.json({ college_name: COLLEGE_NAME, today_day: todayDay, today_date: todayStr });
-  const stu = s.rows[0];
-  const sid = stu.id;
-  const cid = stu.class_id;
-
-  const [att, notices, feeRes, examsRes, ttRes, subRes, assignRes, marksRes] = await Promise.all([
-    query(`SELECT COUNT(*) AS total, COALESCE(SUM(CASE WHEN status IN ('present','late') THEN 1 ELSE 0 END), 0) AS present FROM attendance WHERE student_id=$1`, [sid]),
+  const s = await query('SELECT id, class_id, roll_number FROM students WHERE user_id=$1', [req.user.id]);
+  if (!s.rows.length) return res.json({ college_name: COLLEGE_NAME });
+  const sid = s.rows[0].id;
+  const [att, notices, feeRes, examsRes] = await Promise.all([
+    query(`SELECT COUNT(*) AS total, COALESCE(SUM(CASE WHEN status='present' THEN 1 ELSE 0 END), 0) AS present FROM attendance WHERE student_id=$1`, [sid]),
     query(`SELECT COUNT(*) AS n FROM notices`),
     query(`SELECT COALESCE(SUM(GREATEST((total_amount - discount_amount) - paid_amount, 0)), 0) AS pending FROM fee_invoices WHERE student_id=$1`, [sid]),
     query(`SELECT id, title, exam_type, start_date, status FROM exams WHERE status IN ('upcoming','ongoing') OR start_date >= $1 ORDER BY start_date ASC LIMIT 5`, [todayStr]),
-    cid
-      ? query(`
-          SELECT t.id, t.day_of_week, t.period, t.start_time, t.end_time, t.room,
-                 sub.name AS subject_name, sub.code AS subject_code, u.full_name AS teacher_name
-          FROM timetable t
-          LEFT JOIN subjects sub ON sub.id = t.subject_id
-          LEFT JOIN users u ON u.id = t.teacher_id
-          WHERE t.class_id=$1
-          ORDER BY CASE t.day_of_week WHEN 'Monday' THEN 1 WHEN 'Tuesday' THEN 2 WHEN 'Wednesday' THEN 3 WHEN 'Thursday' THEN 4 WHEN 'Friday' THEN 5 WHEN 'Saturday' THEN 6 ELSE 7 END, t.period
-        `, [cid])
-      : Promise.resolve({ rows: [] }),
-    cid
-      ? query(`
-          SELECT sub.id, sub.name, sub.code, sub.credit_hours, sub.subject_type, u.full_name AS teacher_name
-          FROM subjects sub
-          LEFT JOIN users u ON u.id = sub.teacher_id
-          WHERE sub.class_id=$1
-          ORDER BY sub.name ASC
-        `, [cid])
-      : Promise.resolve({ rows: [] }),
-    cid
-      ? query(`
-          SELECT COUNT(*) AS total_open,
-                 COALESCE(SUM(CASE WHEN asub.id IS NULL THEN 1 ELSE 0 END), 0) AS pending_count
-          FROM assignments a
-          LEFT JOIN assignment_submissions asub ON asub.assignment_id = a.id AND asub.student_id = $2
-          WHERE a.class_id=$1 AND a.status='published'
-        `, [cid, sid]).catch(() => ({ rows: [{ total_open: 0, pending_count: 0 }] }))
-      : Promise.resolve({ rows: [{ total_open: 0, pending_count: 0 }] }),
-    query(`
-      SELECT em.id, e.title AS exam_title, sub.name AS subject_name, sub.code AS subject_code,
-             em.obtained_marks, em.total_marks, em.percentage, em.grade, em.pass_status
-      FROM exam_marks em
-      JOIN exams e ON e.id = em.exam_id
-      JOIN subjects sub ON sub.id = em.subject_id
-      WHERE em.student_id=$1 AND em.is_published=1
-      ORDER BY em.updated_at DESC
-      LIMIT 8
-    `, [sid]).catch(() => ({ rows: [] })),
   ]);
-
   const total = Number(att.rows[0].total) || 0;
   const present = Number(att.rows[0].present) || 0;
-  const assignRow = assignRes.rows[0] || {};
   return res.json({
     college_name: COLLEGE_NAME,
     today_day: todayDay,
     today_date: todayStr,
-    roll_number: stu.roll_number,
-    class_name: stu.class_name || stu.program || '—',
-    class_semester: stu.class_semester || stu.semester || '',
     attendance_percentage: total ? Math.round((present / total) * 100) : 0,
     attendance_total: total,
-    attendance_present: present,
     total_notices: Number(notices.rows[0].n) || 0,
     pending_fees: Number(feeRes.rows[0]?.pending) || 0,
-    pending_assignments: Number(assignRow.pending_count) || 0,
-    total_assignments: Number(assignRow.total_open) || 0,
     upcoming_exams: examsRes.rows,
-    my_schedule: ttRes.rows,
-    my_subjects: subRes.rows,
-    my_results: marksRes.rows,
   });
 }));
 

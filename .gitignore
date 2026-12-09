@@ -50,7 +50,3 @@ coverage/
 # pem / secrets — never commit
 *.pem
 *.key
-
-# local-only files
-j.html
-ggcc_portal_database.sql
