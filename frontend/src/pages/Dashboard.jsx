@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  BookOpen,
+  Clock,
+  NotebookPen,
+  CheckCircle2,
+  Calendar,
+  Plus,
+  ArrowRight,
+} from 'lucide-react'
+import {
   ResponsiveContainer,
   AreaChart,
   Area,
@@ -1301,138 +1310,666 @@ export default function Dashboard() {
         </>
       )}
 
-      {/* Role: Teacher (Preserved + Upcoming Exams) */}
-      {user.role === 'teacher' && (
-        <>
-          <section className="stats">
-            <article className="stat">
-              <div className="stat-inner">
-                <div className="tile"><i className="fa-solid fa-school"></i></div>
-                <div>
-                  <div className="label">Assigned Classes</div>
-                  <div className="value">{stats?.my_classes || 0}</div>
-                </div>
-              </div>
-            </article>
-            <article className="stat">
-              <div className="stat-inner">
-                <div className="tile"><i className="fa-solid fa-graduation-cap"></i></div>
-                <div>
-                  <div className="label">My Students</div>
-                  <div className="value">{stats?.my_students || 0}</div>
-                </div>
-              </div>
-            </article>
-            <article className="stat">
-              <div className="stat-inner">
-                <div className="tile"><i className="fa-solid fa-chalkboard-user"></i></div>
-                <div>
-                  <div className="label">Weekly Lectures</div>
-                  <div className="value">{stats?.my_lectures || 0}</div>
-                </div>
-              </div>
-            </article>
-            <article className="stat">
-              <div className="stat-inner">
-                <div className="tile"><i className="fa-solid fa-bullhorn"></i></div>
-                <div>
-                  <div className="label">Published Notices</div>
-                  <div className="value">{stats?.my_notices || 0}</div>
-                </div>
-              </div>
-            </article>
-          </section>
+      {/* Role: Teacher (j.html Faculty Workspace Dashboard) */}
+      {user.role === 'teacher' && (() => {
+        const classCards = stats?.my_class_cards || []
+        const allSchedule = stats?.my_schedule || []
+        const todayDay = stats?.today_day || new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: 'Asia/Karachi' }).format(new Date())
+        const todayLectures = allSchedule.filter((l) => l.day_of_week === todayDay)
+        const perfRows = stats?.student_performance || []
 
-          <div className="panel">
-            <div className="panel-head">
-              <div>
-                <h3><i className="fa-solid fa-calendar-days mr-2 text-[#E8B52D]"></i>My Weekly Lecture Schedule</h3>
-                <p>Assigned lectures across programs and semesters for this week.</p>
+        // Compute current HH:MM in Asia/Karachi to tag Completed / Up Next / Scheduled
+        const karachiTime = new Intl.DateTimeFormat('en-GB', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+          timeZone: 'Asia/Karachi',
+        }).format(new Date())
+
+        let upNextAssigned = false
+        const taggedTodayLectures = todayLectures.map((l) => {
+          const start = l.start_time ? l.start_time.slice(0, 5) : ''
+          const end = l.end_time ? l.end_time.slice(0, 5) : ''
+          let status = 'Scheduled'
+          if (end && end <= karachiTime) {
+            status = 'Completed'
+          } else if (!upNextAssigned) {
+            status = 'Up Next'
+            upNextAssigned = true
+          }
+          return { ...l, status }
+        })
+
+        return (
+          <div className="space-y-6">
+            {/* Faculty Workspace Header Bar */}
+            <div className="bg-white border border-slate-200 rounded-xl px-5 py-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+              <div className="min-w-0">
+                <h2 className="text-[16px] font-bold text-[#0B1C30] truncate">
+                  Faculty Workspace — Govt. Graduate College of Commerce, Kamoke
+                </h2>
+                <p className="text-[13px] text-slate-600 mt-0.5 truncate">
+                  {user.full_name} • Teacher Portal • Department of Information Technology &amp; Commerce
+                </p>
               </div>
-              <div className="btns">
-                <Link className="btn btn-primary btn-sm" to={`/app/timetable?teacher_id=${user.id}`}>
-                  View Full Timetable <i className="fa-solid fa-arrow-right"></i>
+              <div className="flex items-center gap-2.5 shrink-0">
+                <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[13px] font-mono">
+                  <Calendar className="w-4 h-4 text-[#061B35]" />
+                  <span>{formatShortDate(stats?.today_date || todayStr)}</span>
+                </div>
+                <Link
+                  to="/app/assignments"
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#061B35] text-white hover:bg-[#1E314C] transition-colors text-[13px] font-semibold"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>New Assignment</span>
                 </Link>
               </div>
             </div>
-            {(!stats?.my_schedule || stats.my_schedule.length === 0) ? (
-              <div className="empty py-6">
-                <i className="fa-solid fa-calendar"></i>
-                <p><b>No lectures assigned in timetable yet.</b></p>
+
+            {/* Faculty KPI Row */}
+            <section aria-label="Faculty Metrics" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              <article className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between gap-2">
+                <header className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-[12px] font-semibold text-slate-500">Assigned Classes</h3>
+                    <p className="text-[28px] font-bold text-[#0B1C30] tabular-nums mt-1 leading-tight">
+                      {stats?.my_classes ?? 0}
+                    </p>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-[#061B35]">
+                    <BookOpen className="w-5 h-5" />
+                  </div>
+                </header>
+                <p className="text-[13px] text-slate-500">
+                  {stats?.my_students ?? 0} total students enrolled
+                </p>
+              </article>
+
+              <article className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between gap-2">
+                <header className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-[12px] font-semibold text-slate-500">Weekly Lectures</h3>
+                    <p className="text-[28px] font-bold text-[#0B1C30] tabular-nums mt-1 leading-tight">
+                      {stats?.my_lectures ?? 0}
+                    </p>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-[#061B35]">
+                    <Clock className="w-5 h-5" />
+                  </div>
+                </header>
+                <p className="text-[13px] text-slate-500">
+                  {stats?.today_lectures ?? todayLectures.length} lectures scheduled today
+                </p>
+              </article>
+
+              <article className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between gap-2">
+                <header className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-[12px] font-semibold text-slate-500">Pending Grading</h3>
+                    <p className="text-[28px] font-bold text-[#0B1C30] tabular-nums mt-1 leading-tight">
+                      {stats?.pending_grading ?? 0}
+                    </p>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-[#061B35]">
+                    <NotebookPen className="w-5 h-5" />
+                  </div>
+                </header>
+                <p className="text-[13px] text-[#B45309] font-medium truncate">
+                  {stats?.pending_assignment_title
+                    ? `${stats.pending_assignment_title} due`
+                    : `${stats?.upcoming_exams?.length || 0} upcoming exams`}
+                </p>
+              </article>
+
+              <article className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between gap-2">
+                <header className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-[12px] font-semibold text-slate-500">Class Attendance Avg</h3>
+                    <p className="text-[28px] font-bold text-[#0B1C30] tabular-nums mt-1 leading-tight">
+                      {stats?.class_attendance_avg ?? 0}%
+                    </p>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-[#061B35]">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                </header>
+                <p className="text-[13px] text-[#047857] font-medium">
+                  {stats?.my_notices ?? 0} published campus notices
+                </p>
+              </article>
+            </section>
+
+            {/* My Active Classes & Today's Schedule */}
+            <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-[18px] font-semibold text-[#0B1C30]">My Active Classes</h2>
+                  <Link to="/app/classes" className="text-[12px] font-semibold text-[#061B35] hover:underline">
+                    View All Classes
+                  </Link>
+                </div>
+
+                {classCards.length === 0 ? (
+                  <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-slate-500">
+                    <i className="fa-solid fa-school text-2xl mb-2 text-slate-400"></i>
+                    <p className="font-semibold text-slate-700">No classes assigned yet.</p>
+                    <p className="text-xs mt-1">Classes assigned to you as class teacher or in the timetable will appear here.</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+                    {classCards.map((c) => (
+                      <article
+                        key={c.id}
+                        className="h-full bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between gap-4 hover:border-[#E8B52D] transition-colors"
+                      >
+                        <header>
+                          <div className="flex items-center justify-between gap-2 mb-1.5">
+                            <span className="font-mono text-[11px] font-medium text-[#061B35]">
+                              {c.code}
+                            </span>
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#D1FAE5] text-[#065F46] text-[12px] font-semibold">
+                              {c.attendance_rate}% Att.
+                            </span>
+                          </div>
+                          <h3 className="text-[15px] font-semibold text-[#0B1C30]">{c.subject_summary}</h3>
+                          <p className="text-[13px] text-slate-500 mt-1">
+                            {c.name}{c.semester ? ` • ${c.semester}` : ''}{c.room && c.room !== '—' ? ` • ${c.room}` : ''}
+                          </p>
+                        </header>
+                        <footer className="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                          <span className="font-mono text-[12px] text-slate-500">
+                            {c.student_count} students
+                          </span>
+                          <Link
+                            to={`/app/attendance?class_id=${c.id}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#061B35] text-white hover:bg-[#1E314C] transition-colors text-[12px] font-semibold"
+                          >
+                            <span>Mark Attendance</span>
+                          </Link>
+                        </footer>
+                      </article>
+                    ))}
+                  </div>
+                )}
               </div>
-            ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px', marginTop: '12px' }}>
-                {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-                  .filter((d) => stats.my_schedule.some((l) => l.day_of_week === d))
-                  .map((day) => (
-                    <div key={day} style={{ border: '1px solid rgba(6,27,53,0.12)', borderRadius: '10px', overflow: 'hidden', background: '#fff' }}>
-                      <div style={{ padding: '8px 12px', background: '#061B35', color: '#fff', fontWeight: 700, fontSize: '13px', borderBottom: '2px solid #E8B52D', display: 'flex', justifyContent: 'space-between' }}>
-                        <span>{day}</span>
-                        <span style={{ color: '#E8B52D', fontSize: '11px' }}>
-                          {stats.my_schedule.filter((l) => l.day_of_week === day).length} Lectures
-                        </span>
-                      </div>
-                      <div style={{ padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                        {stats.my_schedule.filter((l) => l.day_of_week === day).map((l) => (
-                          <div key={l.id} style={{ padding: '6px 8px', background: '#f8fafc', borderRadius: '6px', fontSize: '12px', border: '1px solid #e2e8f0' }}>
-                            <div style={{ fontWeight: 700, color: '#061B35' }}>
-                              P{l.period} • {l.subject_name || '—'}
+
+              {/* Today's Timetable */}
+              <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-[18px] font-semibold text-[#0B1C30]">Today&apos;s Timetable</h2>
+                  <div className="flex items-center gap-3">
+                    <span className="text-[12px] font-semibold text-[#061B35]">{todayDay}</span>
+                    <Link
+                      to={`/app/timetable?teacher_id=${user.id}`}
+                      className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#B45309] hover:underline"
+                    >
+                      <span>Full Week</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+
+                {taggedTodayLectures.length === 0 ? (
+                  <div className="p-6 rounded-lg bg-slate-50 border border-slate-200 text-center text-slate-500">
+                    <p className="text-[13px] font-semibold text-slate-700">No lectures scheduled for {todayDay}.</p>
+                    <p className="text-[12px] mt-1">
+                      You have {allSchedule.length} total weekly lectures.{' '}
+                      <Link to={`/app/timetable?teacher_id=${user.id}`} className="text-[#061B35] font-semibold underline">
+                        View Weekly Timetable
+                      </Link>
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-2.5">
+                    {taggedTodayLectures.map((l) => {
+                      const isUpNext = l.status === 'Up Next'
+                      const pillClass =
+                        l.status === 'Completed'
+                          ? 'bg-[#D1FAE5] text-[#065F46]'
+                          : isUpNext
+                            ? 'bg-[#FEF3C7] text-[#78350F]'
+                            : 'bg-[#DBEAFE] text-[#1E40AF]'
+                      return (
+                        <div
+                          key={l.id}
+                          className={`p-3.5 rounded-lg bg-slate-50 border flex items-center justify-between gap-3 ${
+                            isUpNext ? 'border-[#E8B52D]' : 'border-slate-200'
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <div className="font-mono text-[13px] font-medium text-[#061B35] tabular-nums">
+                              {l.start_time && l.end_time
+                                ? `${l.start_time.slice(0, 5)} – ${l.end_time.slice(0, 5)}`
+                                : `Period ${l.period}`}
                             </div>
-                            <div style={{ fontSize: '11px', color: '#475569', marginTop: '2px' }}>
-                              {l.class_name} ({l.class_semester}) {l.start_time ? `• ${l.start_time.slice(0, 5)} - ${l.end_time?.slice(0, 5)}` : ''}
+                            <div className="text-[14px] font-semibold text-[#0B1C30] truncate">
+                              {l.subject_name || 'Lecture'} ({l.class_name}{l.class_semester ? ` • ${l.class_semester}` : ''})
+                            </div>
+                            <div className="text-[13px] text-slate-500">
+                              {l.room ? `Room ${l.room}` : 'Assigned Room'}
                             </div>
                           </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+                          <span className={`px-2.5 py-0.5 rounded-full text-[12px] font-semibold shrink-0 ${pillClass}`}>
+                            {l.status}
+                          </span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        </>
-      )}
+            </section>
 
-      {/* Role: Student (Preserved + Fee & Exam cards) */}
-      {user.role === 'student' && (
-        <section className="stats">
-          <article className="stat">
-            <div className="stat-inner">
-              <div className="tile"><i className="fa-solid fa-clipboard-check"></i></div>
-              <div>
-                <div className="label">Attendance %</div>
-                <div className="value">{stats?.attendance_percentage || 0}%</div>
+            {/* Student Performance & Marks Entry Table */}
+            <section className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+              <div className="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-[18px] font-semibold text-[#0B1C30]">
+                    Student Performance &amp; Marks Entry
+                  </h2>
+                  <p className="text-[13px] text-slate-500">
+                    Continuous assessment, attendance &amp; exam marks ledger across your assigned classes.
+                  </p>
+                </div>
+                <Link
+                  to="/app/results"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#061B35] text-white hover:bg-[#1E314C] transition-colors text-[12px] font-semibold"
+                >
+                  <span>Publish Marks</span>
+                </Link>
+              </div>
+              <div className="w-full overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead className="bg-slate-50 border-b border-slate-200">
+                    <tr>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Roll No.</th>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Student Name</th>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Class</th>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Attendance</th>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Assignment Avg</th>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Exam Avg</th>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Standing</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {perfRows.length === 0 ? (
+                      <tr>
+                        <td colSpan={7} className="px-4 py-8 text-center text-sm text-slate-500">
+                          No student records found for your assigned classes yet.
+                        </td>
+                      </tr>
+                    ) : (
+                      perfRows.map((s) => {
+                        const badgeClass =
+                          s.standing === 'Excellent'
+                            ? 'bg-[#D1FAE5] text-[#065F46]'
+                            : s.standing === 'At Risk'
+                              ? 'bg-[#FEF3C7] text-[#78350F]'
+                              : 'bg-[#DBEAFE] text-[#1E40AF]'
+                        return (
+                          <tr key={s.id} className="hover:bg-slate-50 transition-colors">
+                            <td className="px-4 py-2.5 font-mono text-[13px] tabular-nums text-[#0B1C30]">
+                              {s.roll_number}
+                            </td>
+                            <td className="px-4 py-2.5 text-[14px] font-medium text-[#0B1C30]">
+                              {s.full_name}
+                            </td>
+                            <td className="px-4 py-2.5 text-[13px] text-slate-600">
+                              {s.class_name || '—'}
+                            </td>
+                            <td className="px-4 py-2.5 font-mono text-[13px] tabular-nums text-[#0B1C30]">
+                              {s.attendance_pct}%
+                            </td>
+                            <td className="px-4 py-2.5 font-mono text-[13px] tabular-nums text-[#0B1C30]">
+                              {s.assignment_avg !== null ? s.assignment_avg : '—'}
+                            </td>
+                            <td className="px-4 py-2.5 font-mono text-[13px] tabular-nums text-[#0B1C30]">
+                              {s.exam_avg !== null ? s.exam_avg : '—'}
+                            </td>
+                            <td className="px-4 py-2.5">
+                              <span className={`px-2.5 py-0.5 rounded-full text-[12px] font-semibold ${badgeClass}`}>
+                                {s.standing}
+                              </span>
+                            </td>
+                          </tr>
+                        )
+                      })
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        )
+      })()}
+
+      {/* Role: Student (j.html Student Workspace Dashboard) */}
+      {user.role === 'student' && (() => {
+        const subjects = stats?.my_subjects || []
+        const allSchedule = stats?.my_schedule || []
+        const todayDay = stats?.today_day || new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: 'Asia/Karachi' }).format(new Date())
+        const todayLectures = allSchedule.filter((l) => l.day_of_week === todayDay)
+        const resultRows = stats?.my_results || []
+
+        const karachiTime = new Intl.DateTimeFormat('en-GB', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+          timeZone: 'Asia/Karachi',
+        }).format(new Date())
+
+        let upNextAssigned = false
+        const taggedTodayLectures = todayLectures.map((l) => {
+          const end = l.end_time ? l.end_time.slice(0, 5) : ''
+          let status = 'Scheduled'
+          if (end && end <= karachiTime) {
+            status = 'Completed'
+          } else if (!upNextAssigned) {
+            status = 'Up Next'
+            upNextAssigned = true
+          }
+          return { ...l, status }
+        })
+
+        return (
+          <div className="space-y-6">
+            {/* Student Workspace Header Bar */}
+            <div className="bg-white border border-slate-200 rounded-xl px-5 py-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+              <div className="min-w-0">
+                <h2 className="text-[16px] font-bold text-[#0B1C30] truncate">
+                  Student Workspace — Govt. Graduate College of Commerce, Kamoke
+                </h2>
+                <p className="text-[13px] text-slate-600 mt-0.5 truncate">
+                  {user.full_name} • Roll No: {stats?.roll_number || '—'} • {stats?.class_name || 'Student Portal'}
+                  {stats?.class_semester ? ` (${stats.class_semester})` : ''}
+                </p>
+              </div>
+              <div className="flex items-center gap-2.5 shrink-0">
+                <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[13px] font-mono">
+                  <Calendar className="w-4 h-4 text-[#061B35]" />
+                  <span>{formatShortDate(stats?.today_date || todayStr)}</span>
+                </div>
+                <Link
+                  to="/app/assignments"
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#061B35] text-white hover:bg-[#1E314C] transition-colors text-[13px] font-semibold"
+                >
+                  <NotebookPen className="w-4 h-4" />
+                  <span>My Assignments</span>
+                </Link>
               </div>
             </div>
-          </article>
-          <article className="stat">
-            <div className="stat-inner">
-              <div className="tile"><i className="fa-solid fa-bullhorn"></i></div>
-              <div>
-                <div className="label">Campus Notices</div>
-                <div className="value">{stats?.total_notices || 0}</div>
+
+            {/* Student KPI Row */}
+            <section aria-label="Student Metrics" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              <article className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between gap-2">
+                <header className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-[12px] font-semibold text-slate-500">Attendance %</h3>
+                    <p className="text-[28px] font-bold text-[#0B1C30] tabular-nums mt-1 leading-tight">
+                      {stats?.attendance_percentage || 0}%
+                    </p>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-[#061B35]">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                </header>
+                <p className="text-[13px] text-[#047857] font-medium">
+                  {stats?.attendance_present || 0} of {stats?.attendance_total || 0} classes attended
+                </p>
+              </article>
+
+              <article className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between gap-2">
+                <header className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-[12px] font-semibold text-slate-500">Pending Assignments</h3>
+                    <p className="text-[28px] font-bold text-[#0B1C30] tabular-nums mt-1 leading-tight">
+                      {stats?.pending_assignments || 0}
+                    </p>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-[#061B35]">
+                    <NotebookPen className="w-5 h-5" />
+                  </div>
+                </header>
+                <p className="text-[13px] text-[#B45309] font-medium">
+                  {stats?.total_assignments || 0} published assignments
+                </p>
+              </article>
+
+              <article className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between gap-2">
+                <header className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-[12px] font-semibold text-slate-500">Pending Fees</h3>
+                    <p className="text-[24px] font-bold text-[#0B1C30] tabular-nums mt-1 leading-tight">
+                      PKR {formatPKR(stats?.pending_fees || 0)}
+                    </p>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-[#061B35]">
+                    <i className="fa-solid fa-file-invoice-dollar text-[18px]"></i>
+                  </div>
+                </header>
+                <Link to="/app/fees" className="text-[13px] text-[#061B35] font-semibold hover:underline">
+                  View Fee Vouchers →
+                </Link>
+              </article>
+
+              <article className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between gap-2">
+                <header className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-[12px] font-semibold text-slate-500">Upcoming Exams</h3>
+                    <p className="text-[28px] font-bold text-[#0B1C30] tabular-nums mt-1 leading-tight">
+                      {stats?.upcoming_exams?.length || 0}
+                    </p>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-[#061B35]">
+                    <BookOpen className="w-5 h-5" />
+                  </div>
+                </header>
+                <p className="text-[13px] text-slate-500">
+                  {stats?.total_notices || 0} campus notices active
+                </p>
+              </article>
+            </section>
+
+            {/* My Enrolled Subjects & Today's Schedule */}
+            <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-[18px] font-semibold text-[#0B1C30]">My Enrolled Subjects</h2>
+                  <span className="text-[12px] font-semibold text-slate-500">
+                    {stats?.class_name || 'Current Semester'}
+                  </span>
+                </div>
+
+                {subjects.length === 0 ? (
+                  <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-slate-500">
+                    <i className="fa-solid fa-book-open text-2xl mb-2 text-slate-400"></i>
+                    <p className="font-semibold text-slate-700">No subjects assigned to your class yet.</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+                    {subjects.map((sub) => (
+                      <article
+                        key={sub.id}
+                        className="h-full bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between gap-4 hover:border-[#E8B52D] transition-colors"
+                      >
+                        <header>
+                          <div className="flex items-center justify-between gap-2 mb-1.5">
+                            <span className="font-mono text-[11px] font-medium text-[#061B35]">
+                              {sub.code || `SUB-${sub.id}`}
+                            </span>
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#DBEAFE] text-[#1E40AF] text-[11px] font-semibold capitalize">
+                              {sub.subject_type || 'core'}
+                            </span>
+                          </div>
+                          <h3 className="text-[15px] font-semibold text-[#0B1C30]">{sub.name}</h3>
+                          <p className="text-[13px] text-slate-500 mt-1">
+                            {sub.teacher_name ? `Instructor: ${sub.teacher_name}` : 'Department Faculty'}
+                          </p>
+                        </header>
+                        <footer className="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                          <span className="font-mono text-[12px] text-slate-500">
+                            {sub.credit_hours || 3} Credit Hrs
+                          </span>
+                          <Link
+                            to="/app/attendance-records"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#061B35] text-white hover:bg-[#1E314C] transition-colors text-[12px] font-semibold"
+                          >
+                            <span>Attendance</span>
+                          </Link>
+                        </footer>
+                      </article>
+                    ))}
+                  </div>
+                )}
               </div>
-            </div>
-          </article>
-          <article className="stat">
-            <div className="stat-inner">
-              <div className="tile"><i className="fa-solid fa-file-invoice-dollar"></i></div>
-              <div>
-                <div className="label">Pending Fees</div>
-                <div className="value">PKR {formatPKR(stats?.pending_fees || 0)}</div>
+
+              {/* Today's Timetable */}
+              <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-[18px] font-semibold text-[#0B1C30]">Today&apos;s Timetable</h2>
+                  <div className="flex items-center gap-3">
+                    <span className="text-[12px] font-semibold text-[#061B35]">{todayDay}</span>
+                    <Link
+                      to="/app/timetable"
+                      className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#B45309] hover:underline"
+                    >
+                      <span>Full Week</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+
+                {taggedTodayLectures.length === 0 ? (
+                  <div className="p-6 rounded-lg bg-slate-50 border border-slate-200 text-center text-slate-500">
+                    <p className="text-[13px] font-semibold text-slate-700">No lectures scheduled for {todayDay}.</p>
+                    <p className="text-[12px] mt-1">
+                      <Link to="/app/timetable" className="text-[#061B35] font-semibold underline">
+                        View Weekly Timetable
+                      </Link>
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-2.5">
+                    {taggedTodayLectures.map((l) => {
+                      const isUpNext = l.status === 'Up Next'
+                      const pillClass =
+                        l.status === 'Completed'
+                          ? 'bg-[#D1FAE5] text-[#065F46]'
+                          : isUpNext
+                            ? 'bg-[#FEF3C7] text-[#78350F]'
+                            : 'bg-[#DBEAFE] text-[#1E40AF]'
+                      return (
+                        <div
+                          key={l.id}
+                          className={`p-3.5 rounded-lg bg-slate-50 border flex items-center justify-between gap-3 ${
+                            isUpNext ? 'border-[#E8B52D]' : 'border-slate-200'
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <div className="font-mono text-[13px] font-medium text-[#061B35] tabular-nums">
+                              {l.start_time && l.end_time
+                                ? `${l.start_time.slice(0, 5)} – ${l.end_time.slice(0, 5)}`
+                                : `Period ${l.period}`}
+                            </div>
+                            <div className="text-[14px] font-semibold text-[#0B1C30] truncate">
+                              {l.subject_name || 'Lecture'}
+                            </div>
+                            <div className="text-[13px] text-slate-500 truncate">
+                              {l.teacher_name || 'Faculty'}{l.room ? ` • Room ${l.room}` : ''}
+                            </div>
+                          </div>
+                          <span className={`px-2.5 py-0.5 rounded-full text-[12px] font-semibold shrink-0 ${pillClass}`}>
+                            {l.status}
+                          </span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
               </div>
-            </div>
-          </article>
-          <article className="stat">
-            <div className="stat-inner">
-              <div className="tile"><i className="fa-solid fa-file-pen"></i></div>
-              <div>
-                <div className="label">Upcoming Exams</div>
-                <div className="value">{stats?.upcoming_exams?.length || 0}</div>
+            </section>
+
+            {/* Published Results & Exam Performance Table */}
+            <section className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+              <div className="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-[18px] font-semibold text-[#0B1C30]">
+                    Published Results &amp; Exam Performance
+                  </h2>
+                  <p className="text-[13px] text-slate-500">
+                    Your latest published subject marks, grades, and pass standing.
+                  </p>
+                </div>
+                <Link
+                  to="/app/results"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#061B35] text-white hover:bg-[#1E314C] transition-colors text-[12px] font-semibold"
+                >
+                  <span>View All Results</span>
+                </Link>
               </div>
-            </div>
-          </article>
-        </section>
-      )}
+              <div className="w-full overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead className="bg-slate-50 border-b border-slate-200">
+                    <tr>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Code</th>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Subject</th>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Exam</th>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Marks</th>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Percentage</th>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Grade</th>
+                      <th scope="col" className="px-4 py-2.5 text-[12px] font-semibold text-slate-500">Standing</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {resultRows.length === 0 ? (
+                      <tr>
+                        <td colSpan={7} className="px-4 py-8 text-center text-sm text-slate-500">
+                          No published exam results yet.
+                        </td>
+                      </tr>
+                    ) : (
+                      resultRows.map((r) => {
+                        const badgeClass =
+                          r.pass_status === 'pass'
+                            ? 'bg-[#D1FAE5] text-[#065F46]'
+                            : 'bg-[#FEF3C7] text-[#78350F]'
+                        return (
+                          <tr key={r.id} className="hover:bg-slate-50 transition-colors">
+                            <td className="px-4 py-2.5 font-mono text-[13px] tabular-nums text-[#0B1C30]">
+                              {r.subject_code || '—'}
+                            </td>
+                            <td className="px-4 py-2.5 text-[14px] font-medium text-[#0B1C30]">
+                              {r.subject_name}
+                            </td>
+                            <td className="px-4 py-2.5 text-[13px] text-slate-600">
+                              {r.exam_title}
+                            </td>
+                            <td className="px-4 py-2.5 font-mono text-[13px] tabular-nums text-[#0B1C30]">
+                              {r.obtained_marks ?? 0} / {r.total_marks}
+                            </td>
+                            <td className="px-4 py-2.5 font-mono text-[13px] tabular-nums text-[#0B1C30]">
+                              {r.percentage}%
+                            </td>
+                            <td className="px-4 py-2.5 font-mono text-[13px] font-semibold text-[#061B35]">
+                              {r.grade}
+                            </td>
+                            <td className="px-4 py-2.5">
+                              <span className={`px-2.5 py-0.5 rounded-full text-[12px] font-semibold capitalize ${badgeClass}`}>
+                                {r.pass_status}
+                              </span>
+                            </td>
+                          </tr>
+                        )
+                      })
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        )
+      })()}
     </div>
   )
 }
