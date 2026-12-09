@@ -32,7 +32,8 @@ export default function Profile() {
   async function changePw(e) {
     e.preventDefault()
     try {
-      await api.post('/auth/change-password', pw)
+      const { data } = await api.post('/auth/change-password', pw)
+      if (data?.token) localStorage.setItem('hm_token', data.token)
       toast.success('Password updated successfully')
       setPw({ current_password: '', new_password: '' })
     } catch (e) {
@@ -43,7 +44,7 @@ export default function Profile() {
   if (!me) {
     return (
       <div className="sale-invoices-page" style={{ display: 'grid', placeItems: 'center', minHeight: '60vh' }}>
-        <Loader2 className="w-6 h-6 animate-spin text-[#1685c5]" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#061B35]" />
       </div>
     )
   }
@@ -76,7 +77,7 @@ export default function Profile() {
               height: '72px',
               borderRadius: '10px',
               overflow: 'hidden',
-              border: '2px solid #059669'
+              border: '2px solid #E8B52D'
             }}>
               <PrincipalPhoto className="w-full h-full" />
             </div>
@@ -84,9 +85,10 @@ export default function Profile() {
             <div style={{
               width: '60px',
               height: '60px',
-              borderRadius: '4px',
-              background: '#1685c5',
-              color: '#fff',
+              borderRadius: '10px',
+              background: '#061B35',
+              color: '#E8B52D',
+              border: '2px solid #E8B52D',
               display: 'grid',
               placeItems: 'center',
               fontSize: '22px',
@@ -96,13 +98,13 @@ export default function Profile() {
             </div>
           )}
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: '18px', fontWeight: 700, color: '#202020' }}>
+            <div style={{ fontSize: '18px', fontWeight: 700, color: '#061B35' }}>
               {me.user.full_name}
             </div>
-            <div style={{ fontSize: '13px', color: '#666' }}>
+            <div style={{ fontSize: '13px', color: '#44474D' }}>
               {me.user.email}
             </div>
-            <div style={{ fontSize: '11px', color: '#1685c5', fontWeight: 600, textTransform: 'uppercase', marginTop: '2px' }}>
+            <div style={{ fontSize: '11px', color: '#061B35', fontWeight: 700, textTransform: 'uppercase', marginTop: '2px' }}>
               Role: {me.user.role} {user.role === 'admin' ? `• ${PRINCIPAL_INFO.designation}` : ''}
             </div>
           </div>
@@ -148,7 +150,7 @@ export default function Profile() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px', fontSize: '13px', color: '#444' }}>
             <div>
               <span style={{ color: '#888', display: 'block', fontSize: '11px', textTransform: 'uppercase' }}>Roll Number</span>
-              <b style={{ color: '#1685c5' }}>{me.student.roll_number}</b>
+              <b style={{ color: '#061B35' }}>{me.student.roll_number}</b>
             </div>
             <div>
               <span style={{ color: '#888', display: 'block', fontSize: '11px', textTransform: 'uppercase' }}>Program & Section</span>

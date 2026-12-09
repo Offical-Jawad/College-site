@@ -1,0 +1,3382 @@
+/* =====================================================================
+   GGCC Kamoke Portal — Enhancement Stylesheet (V1 + V2 + V3 + V4 + V5 + V6)
+   Loaded AFTER LandingDeepEnhancement.css, Login.css, Register.css & Privacy.css.
+   Scoped to .landing-page / .login-page / .register-page / .support-page / .privacy-page
+   so /app routes remain clean.
+   ===================================================================== */
+
+/* ---------- 0. Design tokens ---------- */
+:root {
+  --fx-gold: #d4a72c;
+  --fx-gold-soft: rgba(212, 167, 44, .35);
+  --fx-navy: #0b2a4f;
+  --fx-ease: cubic-bezier(.22, .8, .24, 1);
+  --fx-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --fx-shadow-sm: 0 2px 8px rgba(6, 27, 53, .08);
+  --fx-shadow-md: 0 10px 28px rgba(6, 27, 53, .14);
+  --fx-shadow-lg: 0 22px 50px rgba(6, 27, 53, .22);
+  --fx-radius: 14px;
+}
+
+/* ---------- 1. Base polish ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+
+.landing-page,
+.login-page,
+.register-page,
+.support-page,
+.privacy-page {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+.landing-page ::selection,
+.login-page ::selection,
+.register-page ::selection,
+.support-page ::selection,
+.privacy-page ::selection {
+  background: var(--fx-gold);
+  color: #061b35;
+}
+
+.landing-page img,
+.login-page img,
+.register-page img,
+.support-page img,
+.privacy-page img {
+  image-rendering: auto;
+}
+
+.landing-page a,
+.landing-page button,
+.landing-page input,
+.landing-page textarea,
+.landing-page select,
+.login-page a,
+.login-page button,
+.login-page input,
+.register-page a,
+.register-page button,
+.register-page input,
+.register-page textarea,
+.register-page select,
+.support-page a,
+.support-page button,
+.support-page input,
+.support-page textarea,
+.support-page select,
+.privacy-page a,
+.privacy-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* custom scrollbar */
+.landing-page *,
+.login-page *,
+.register-page *,
+.support-page *,
+.privacy-page * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fx-gold) transparent;
+}
+
+.landing-page ::-webkit-scrollbar,
+.login-page ::-webkit-scrollbar,
+.register-page ::-webkit-scrollbar,
+.support-page ::-webkit-scrollbar,
+.privacy-page ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.landing-page ::-webkit-scrollbar-track,
+.login-page ::-webkit-scrollbar-track,
+.register-page ::-webkit-scrollbar-track,
+.support-page ::-webkit-scrollbar-track,
+.privacy-page ::-webkit-scrollbar-track {
+  background: rgba(6, 27, 53, .06);
+}
+
+.landing-page ::-webkit-scrollbar-thumb,
+.login-page ::-webkit-scrollbar-thumb,
+.register-page ::-webkit-scrollbar-thumb,
+.support-page ::-webkit-scrollbar-thumb,
+.privacy-page ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--fx-gold), #a8801c);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.landing-page ::-webkit-scrollbar-thumb:hover,
+.login-page ::-webkit-scrollbar-thumb:hover,
+.register-page ::-webkit-scrollbar-thumb:hover,
+.support-page ::-webkit-scrollbar-thumb:hover,
+.privacy-page ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f0c847, var(--fx-gold));
+  background-clip: padding-box;
+}
+
+/* keyboard focus */
+.landing-page :focus-visible,
+.login-page :focus-visible,
+.register-page :focus-visible,
+.support-page :focus-visible,
+.privacy-page :focus-visible {
+  outline: 3px solid var(--fx-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- 2. Keyframes library ---------- */
+@keyframes fx-fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fx-fade-down {
+  from { opacity: 0; transform: translateY(-22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fx-fade-left {
+  from { opacity: 0; transform: translateX(-36px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fx-fade-right {
+  from { opacity: 0; transform: translateX(36px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fx-zoom-in {
+  from { opacity: 0; transform: scale(.88); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fx-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes fx-float-slow {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  50% { transform: translate(10px, -14px) rotate(3deg); }
+}
+@keyframes fx-pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--fx-gold-soft); }
+  70% { box-shadow: 0 0 0 14px rgba(212, 167, 44, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 167, 44, 0); }
+}
+@keyframes fx-shine {
+  from { transform: translateX(-130%) skewX(-20deg); }
+  to { transform: translateX(230%) skewX(-20deg); }
+}
+@keyframes fx-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes fx-wiggle {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(4deg); }
+}
+@keyframes fx-bounce-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+@keyframes fx-spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes fx-underline {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes fx-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+@keyframes fx-border-glow {
+  0%, 100% { border-color: rgba(212, 167, 44, .35); }
+  50% { border-color: rgba(212, 167, 44, .9); }
+}
+@keyframes fx-drift {
+  from { background-position: 0 0; }
+  to { background-position: 120px 120px; }
+}
+@keyframes fx-kenburns {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.12) translate(-1.5%, -1.5%); }
+}
+
+/* ---------- 3. Scroll progress + route bar ---------- */
+.landing-page #progress {
+  background: linear-gradient(90deg, var(--fx-gold), #f5d46a, var(--fx-gold)) !important;
+  background-size: 200% 100%;
+  animation: fx-gradient 3s linear infinite;
+  box-shadow: 0 0 12px var(--fx-gold);
+  height: 4px !important;
+}
+
+/* ---------- 4. Top info bar + header ---------- */
+.landing-page .top-info-bar span i {
+  transition: transform .35s var(--fx-spring);
+}
+
+.landing-page .top-info-bar span:hover i {
+  transform: scale(1.3) rotate(-8deg);
+}
+
+.landing-page .stitch-header,
+.login-page .stitch-header,
+.register-page .stitch-header,
+.support-page .stitch-header,
+.privacy-page .stitch-header {
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .25);
+  transition: box-shadow .3s var(--fx-ease), background-color .3s;
+  position: sticky;
+}
+
+.landing-page .stitch-header::after,
+.login-page .stitch-header::after,
+.register-page .stitch-header::after,
+.support-page .stitch-header::after,
+.privacy-page .stitch-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--fx-gold), transparent);
+  opacity: .7;
+}
+
+.landing-page .stitch-brand img,
+.support-page .stitch-header a.group img,
+.privacy-page .stitch-header a.group img {
+  transition: transform .6s var(--fx-spring);
+}
+
+.landing-page .stitch-brand:hover img,
+.support-page .stitch-header a.group:hover img,
+.privacy-page .stitch-header a.group:hover img {
+  transform: rotate(360deg) scale(1.08);
+}
+
+.landing-page .stitch-brand .brand-title {
+  transition: color .3s, letter-spacing .4s var(--fx-ease);
+}
+
+.landing-page .stitch-brand:hover .brand-title {
+  letter-spacing: .04em;
+}
+
+/* header buttons */
+.landing-page .stitch-header a[href*="login"],
+.landing-page .stitch-header a[href*="register"],
+.login-page .stitch-header a[href*="login"],
+.login-page .stitch-header a[href*="register"],
+.register-page .stitch-header a[href*="login"],
+.register-page .stitch-header a[href*="register"],
+.support-page .stitch-header a[href*="login"],
+.support-page .stitch-header a[href*="register"],
+.privacy-page .stitch-header a[href*="login"],
+.privacy-page .stitch-header a[href*="register"] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .3s var(--fx-spring), box-shadow .3s, background-color .3s, color .3s, border-color .3s;
+}
+
+.landing-page .stitch-header a[href*="login"]:hover,
+.landing-page .stitch-header a[href*="register"]:hover,
+.login-page .stitch-header a[href*="login"]:hover,
+.login-page .stitch-header a[href*="register"]:hover,
+.register-page .stitch-header a[href*="login"]:hover,
+.register-page .stitch-header a[href*="register"]:hover,
+.support-page .stitch-header a[href*="login"]:hover,
+.support-page .stitch-header a[href*="register"]:hover,
+.privacy-page .stitch-header a[href*="login"]:hover,
+.privacy-page .stitch-header a[href*="register"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .35);
+}
+
+.landing-page .stitch-header a[href*="register"]::before,
+.landing-page .stitch-header a[href*="login"]::before,
+.login-page .stitch-header a[href*="register"]::before,
+.login-page .stitch-header a[href*="login"]::before,
+.register-page .stitch-header a[href*="register"]::before,
+.register-page .stitch-header a[href*="login"]::before,
+.support-page .stitch-header a[href*="register"]::before,
+.support-page .stitch-header a[href*="login"]::before,
+.privacy-page .stitch-header a[href*="register"]::before,
+.privacy-page .stitch-header a[href*="login"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+}
+
+.landing-page .stitch-header a[href*="register"]:hover::before,
+.landing-page .stitch-header a[href*="login"]:hover::before,
+.login-page .stitch-header a[href*="register"]:hover::before,
+.login-page .stitch-header a[href*="login"]:hover::before,
+.register-page .stitch-header a[href*="register"]:hover::before,
+.register-page .stitch-header a[href*="login"]:hover::before,
+.support-page .stitch-header a[href*="register"]:hover::before,
+.support-page .stitch-header a[href*="login"]:hover::before,
+.privacy-page .stitch-header a[href*="register"]:hover::before,
+.privacy-page .stitch-header a[href*="login"]:hover::before {
+  animation: fx-shine .8s var(--fx-ease);
+}
+
+.landing-page .stitch-header a[href*="register"],
+.login-page .stitch-header a[href*="register"],
+.register-page .stitch-header a[href*="register"],
+.support-page .stitch-header a[href*="register"],
+.privacy-page .stitch-header a[href*="register"] {
+  animation: fx-pulse-ring 2.6s infinite;
+}
+
+.landing-page .stitch-header a i,
+.login-page .stitch-header a i,
+.register-page .stitch-header a i,
+.support-page .stitch-header a i,
+.privacy-page .stitch-header a i {
+  transition: transform .35s var(--fx-spring);
+}
+
+.landing-page .stitch-header a:hover i,
+.login-page .stitch-header a:hover i,
+.register-page .stitch-header a:hover i,
+.support-page .stitch-header a:hover i,
+.privacy-page .stitch-header a:hover i {
+  transform: translateX(3px) scale(1.2);
+}
+
+/* mobile menu button */
+.landing-page .stitch-header button[aria-controls],
+.login-page .stitch-header button,
+.register-page .stitch-header button,
+.support-page .stitch-header button,
+.privacy-page .stitch-header button {
+  transition: transform .3s var(--fx-spring), background .3s;
+}
+
+.landing-page .stitch-header button[aria-controls]:active,
+.login-page .stitch-header button:active,
+.register-page .stitch-header button:active,
+.support-page .stitch-header button:active,
+.privacy-page .stitch-header button:active {
+  transform: scale(.88);
+}
+
+/* ---------- 5. Marquee / ticker ---------- */
+.landing-page .marquee-wrap {
+  background: linear-gradient(90deg, #fff7de, #fffdf5, #fff7de);
+  border-bottom: 1px solid var(--fx-gold-soft);
+  box-shadow: inset 0 -6px 12px -10px rgba(0, 0, 0, .2);
+}
+
+.landing-page .marquee-track {
+  will-change: transform;
+}
+
+.landing-page .marquee-wrap:hover .marquee-track {
+  animation-play-state: paused !important;
+}
+
+.landing-page .marquee-track span {
+  transition: transform .3s var(--fx-ease), color .3s;
+}
+
+.landing-page .marquee-track span:hover {
+  transform: scale(1.04);
+  color: #a8801c;
+}
+
+.landing-page .marquee-wrap .fa-bullhorn {
+  animation: fx-wiggle 2.2s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+
+/* ---------- 6. Hero ---------- */
+.landing-page #home {
+  isolation: isolate;
+}
+
+.landing-page #home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(620px 420px at 88% 12%, rgba(233, 195, 73, .22), transparent 62%),
+    radial-gradient(520px 380px at 6% 92%, rgba(80, 130, 255, .18), transparent 62%),
+    radial-gradient(rgba(255, 255, 255, .14) 1.2px, transparent 1.3px);
+  background-size: 100% 100%, 100% 100%, 34px 34px;
+  animation: fx-drift 18s linear infinite;
+  opacity: .75;
+}
+
+.landing-page #home > .relative {
+  z-index: 5;
+}
+
+.landing-page .stitch-kenburns {
+  animation: fx-kenburns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.landing-page #home h1 {
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .45);
+}
+
+.landing-page .stitch-text-gold-shimmer,
+.login-page .stitch-text-gold-shimmer,
+.register-page .stitch-text-gold-shimmer,
+.support-page .stitch-text-gold-shimmer,
+.privacy-page .stitch-text-gold-shimmer {
+  background: linear-gradient(100deg, #b8860b 10%, #ffe08a 35%, #fff6cf 50%, #ffe08a 65%, #b8860b 90%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: fx-gradient 4s linear infinite;
+  filter: drop-shadow(0 2px 8px rgba(212, 167, 44, .45));
+}
+
+.landing-page .stitch-breathe {
+  animation: fx-float 4s ease-in-out infinite, fx-border-glow 3s ease-in-out infinite;
+}
+
+/* hero feature cards */
+.landing-page .stitch-hero-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--fx-radius);
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid rgba(255, 255, 255, .6);
+  box-shadow: var(--fx-shadow-md);
+  transition: transform .45s var(--fx-spring), box-shadow .4s, background .4s;
+  backdrop-filter: blur(8px);
+}
+
+.landing-page .stitch-hero-card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--fx-gold), #f5d46a);
+  transform: translateX(-50%);
+  transition: width .45s var(--fx-ease);
+}
+
+.landing-page .stitch-hero-card:hover {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: var(--fx-shadow-lg);
+}
+
+.landing-page .stitch-hero-card:hover::before {
+  opacity: 1;
+}
+
+.landing-page .stitch-hero-card:hover::after {
+  width: 80%;
+}
+
+.landing-page .stitch-hero-card:active {
+  transform: translateY(-3px) scale(.98);
+}
+
+.landing-page .hero-card-icon {
+  transition: transform .5s var(--fx-spring), color .3s;
+  display: inline-flex;
+}
+
+.landing-page .stitch-hero-card:hover .hero-card-icon {
+  transform: translateY(-3px) scale(1.25) rotate(-8deg);
+  color: #a8801c;
+}
+
+.landing-page .stitch-hero-card:nth-child(odd) .hero-card-icon {
+  animation: fx-float 3.6s ease-in-out infinite;
+}
+
+.landing-page .stitch-hero-card:nth-child(even) .hero-card-icon {
+  animation: fx-float 4.2s ease-in-out .6s infinite;
+}
+
+.landing-page .a-fadeleft {
+  animation: fx-fade-left .9s var(--fx-ease) both;
+}
+
+.landing-page .a-faderight {
+  animation: fx-fade-right .9s var(--fx-ease) .2s both;
+}
+
+.landing-page .stitch-page-enter {
+  animation: fx-fade-down .8s var(--fx-ease) both;
+}
+
+.landing-page .hero-actions a,
+.landing-page .hero-actions button {
+  transition: transform .3s var(--fx-spring), box-shadow .3s;
+}
+
+.landing-page .hero-actions a:hover,
+.landing-page .hero-actions button:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--fx-shadow-lg);
+}
+
+/* ---------- 7. Stats band (animated gradient) ---------- */
+.landing-page .grad-anim {
+  background: linear-gradient(120deg, #061b35, #0b2a4f, #14406f, #0b2a4f, #061b35) !important;
+  background-size: 300% 300%;
+  animation: fx-gradient 14s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-page .grad-anim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(212, 167, 44, .25), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(255, 255, 255, .12), transparent 40%);
+}
+
+.landing-page .grad-anim > div {
+  position: relative;
+  z-index: 1;
+}
+
+.landing-page .grad-anim .reveal {
+  padding: 18px 10px;
+  border-radius: var(--fx-radius);
+  transition: transform .4s var(--fx-spring), background .3s, box-shadow .3s;
+}
+
+.landing-page .grad-anim .reveal:hover {
+  transform: translateY(-8px) scale(1.05);
+  background: rgba(255, 255, 255, .08);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px var(--fx-gold-soft);
+}
+
+.landing-page .grad-anim .reveal i {
+  transition: transform .5s var(--fx-spring);
+  display: inline-block;
+}
+
+.landing-page .grad-anim .reveal:hover i {
+  transform: rotateY(360deg) scale(1.25);
+}
+
+.landing-page .grad-anim .font-display {
+  text-shadow: 0 2px 14px rgba(212, 167, 44, .45);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 8. Section headings ---------- */
+.landing-page section h2,
+.support-page section h2 {
+  position: relative;
+}
+
+.landing-page section .w-14.h-0\.5,
+.support-page section .w-14.h-0\.5 {
+  height: 3px !important;
+  border-radius: 4px;
+  width: 64px !important;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--fx-gold), #f5d46a, var(--fx-gold)) !important;
+  background-size: 200% 100%;
+  animation: fx-gradient 3s linear infinite;
+}
+
+.landing-page section .w-14.h-0\.5::after,
+.support-page section .w-14.h-0\.5::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  animation: fx-shine 2.4s ease-in-out infinite;
+}
+
+.landing-page section .text-center > span.uppercase,
+.support-page section .text-center > span.uppercase {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(212, 167, 44, .12);
+  border: 1px solid var(--fx-gold-soft);
+  transition: transform .3s var(--fx-spring), background .3s;
+}
+
+.landing-page section .text-center > span.uppercase:hover,
+.support-page section .text-center > span.uppercase:hover {
+  transform: scale(1.07);
+  background: rgba(212, 167, 44, .22);
+}
+
+.landing-page section .text-center > span.uppercase i,
+.support-page section .text-center > span.uppercase i {
+  animation: fx-float 3s ease-in-out infinite;
+}
+
+/* ---------- 9. Scroll reveal ---------- */
+.landing-page .reveal,
+.landing-page .reveal-left,
+.landing-page .reveal-right {
+  transition: opacity .8s var(--fx-ease), transform .8s var(--fx-ease);
+}
+
+.landing-page .reveal.show,
+.landing-page .reveal-left.show,
+.landing-page .reveal-right.show {
+  opacity: 1;
+}
+
+.landing-page .grid > .reveal:nth-child(2),
+.landing-page .space-y-3 > .reveal:nth-child(2) {
+  transition-delay: .08s;
+}
+
+.landing-page .grid > .reveal:nth-child(3),
+.landing-page .space-y-3 > .reveal:nth-child(3) {
+  transition-delay: .16s;
+}
+
+.landing-page .grid > .reveal:nth-child(4),
+.landing-page .space-y-3 > .reveal:nth-child(4) {
+  transition-delay: .24s;
+}
+
+.landing-page .grid > .reveal:nth-child(5),
+.landing-page .space-y-3 > .reveal:nth-child(5) {
+  transition-delay: .32s;
+}
+
+/* ---------- 10. Generic cards ---------- */
+.landing-page .card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--fx-radius);
+  border: 1px solid rgba(6, 27, 53, .08);
+  box-shadow: var(--fx-shadow-sm);
+  transition: transform .45s var(--fx-spring), box-shadow .4s var(--fx-ease), border-color .3s;
+}
+
+.landing-page .card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--fx-gold), #f5d46a);
+  transition: width .5s var(--fx-ease);
+}
+
+.landing-page .card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--fx-shadow-lg);
+  border-color: var(--fx-gold-soft);
+}
+
+.landing-page .card:hover::before {
+  opacity: 1;
+}
+
+.landing-page .card:hover::after {
+  width: 100%;
+}
+
+.landing-page .card .rounded-full.bg-primary,
+.landing-page .card span.w-12.h-12,
+.landing-page .card span.w-14.h-14 {
+  transition: transform .5s var(--fx-spring), box-shadow .4s, background .3s;
+}
+
+.landing-page .card:hover .rounded-full.bg-primary,
+.landing-page .card:hover span.w-12.h-12,
+.landing-page .card:hover span.w-14.h-14 {
+  transform: scale(1.14) rotate(-8deg);
+  box-shadow: 0 0 0 6px rgba(212, 167, 44, .2), 0 8px 18px rgba(6, 27, 53, .3);
+}
+
+.landing-page .card .ico {
+  transition: transform .5s var(--fx-spring);
+}
+
+.landing-page .card:hover .ico {
+  transform: scale(1.18) rotate(6deg);
+}
+
+/* ---------- 11. About / Principal ---------- */
+.landing-page #about img,
+.landing-page #principal img {
+  border-radius: var(--fx-radius);
+  transition: transform .7s var(--fx-ease), box-shadow .5s, filter .5s;
+  box-shadow: var(--fx-shadow-md);
+}
+
+.landing-page #about img:hover,
+.landing-page #principal img:hover {
+  transform: scale(1.04) rotate(-1deg);
+  box-shadow: var(--fx-shadow-lg);
+  filter: saturate(1.15);
+}
+
+.landing-page #principal .rounded-full img,
+.landing-page #principal img.rounded-full {
+  border: 4px solid var(--fx-gold);
+  animation: fx-pulse-ring 3s infinite;
+}
+
+.landing-page #about li,
+.landing-page #principal li {
+  transition: transform .3s var(--fx-ease), color .3s;
+}
+
+.landing-page #about li:hover,
+.landing-page #principal li:hover {
+  transform: translateX(8px);
+}
+
+.landing-page .fa-circle-check {
+  transition: transform .4s var(--fx-spring);
+}
+
+.landing-page li:hover > .fa-circle-check,
+.landing-page div:hover > .fa-circle-check {
+  transform: scale(1.35) rotate(-10deg);
+}
+
+/* ---------- 12. Programs ---------- */
+.landing-page .stitch-program-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  border-radius: var(--fx-radius);
+  box-shadow: var(--fx-shadow-sm);
+  transition: transform .5s var(--fx-spring), box-shadow .4s, border-color .3s;
+}
+
+.landing-page .stitch-program-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.landing-page .stitch-program-card::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  width: auto;
+  height: auto;
+  transform: none;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0 60%, var(--fx-gold) 80%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+.landing-page .stitch-program-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: var(--fx-shadow-lg);
+  border-color: var(--fx-gold-soft);
+}
+
+.landing-page .stitch-program-card:hover::before {
+  opacity: 1;
+}
+
+.landing-page .stitch-program-card:hover::after {
+  opacity: 1;
+  animation: fx-spin-slow 3s linear infinite;
+}
+
+.landing-page .stitch-program-card:active {
+  transform: translateY(-4px) scale(.99);
+}
+
+.landing-page .stitch-program-card .rounded-lg {
+  transition: transform .5s var(--fx-spring);
+}
+
+.landing-page .stitch-program-card:hover .rounded-lg.bg-secondary {
+  transform: rotate(-12deg) scale(1.2);
+}
+
+.landing-page .stitch-program-card h3 {
+  transition: color .3s;
+}
+
+.landing-page .stitch-program-card:hover h3 {
+  color: #f5d46a;
+}
+
+.landing-page .stitch-shimmer,
+.login-page .stitch-shimmer,
+.register-page .stitch-shimmer,
+.support-page .stitch-shimmer,
+.privacy-page .stitch-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-page .stitch-shimmer::after,
+.login-page .stitch-shimmer::after,
+.register-page .stitch-shimmer::after,
+.support-page .stitch-shimmer::after,
+.privacy-page .stitch-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent);
+  animation: fx-shine 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ---------- 13. Modules / Roles ---------- */
+.landing-page #modules .card .fa-solid,
+.landing-page #modules .card .fa-regular {
+  transition: transform .45s var(--fx-spring);
+}
+
+.landing-page #modules .card:hover .fa-solid,
+.landing-page #modules .card:hover .fa-regular {
+  transform: scale(1.25) rotate(-8deg);
+}
+
+.landing-page section#roles {
+  isolation: isolate;
+}
+
+.landing-page section#roles::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(212, 167, 44, .18), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(255, 255, 255, .08), transparent 45%);
+  animation: fx-float-slow 12s ease-in-out infinite;
+}
+
+.landing-page section#roles .card,
+.landing-page section#roles [class*="bg-white/"] {
+  background: rgba(255, 255, 255, .07);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .14);
+}
+
+.landing-page section#roles .card:hover,
+.landing-page section#roles [class*="bg-white/"]:hover {
+  background: rgba(255, 255, 255, .14);
+  border-color: var(--fx-gold);
+}
+
+/* ---------- 14. Facilities ---------- */
+.landing-page #facilities .card {
+  text-align: center;
+}
+
+.landing-page #facilities .card i {
+  transition: transform .5s var(--fx-spring), color .3s;
+}
+
+.landing-page #facilities .card:hover i {
+  transform: translateY(-4px) scale(1.3);
+  color: var(--fx-gold);
+}
+
+/* ---------- 15. Notices ---------- */
+.landing-page .notice-item {
+  position: relative;
+  overflow: hidden;
+  transition: transform .4s var(--fx-spring), box-shadow .35s, border-color .3s, background .3s;
+}
+
+.landing-page .notice-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--fx-gold), #a8801c);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .45s var(--fx-ease);
+}
+
+.landing-page .notice-item:hover {
+  transform: translateX(10px);
+  background: #fff;
+  box-shadow: var(--fx-shadow-md);
+  border-color: var(--fx-gold-soft);
+}
+
+.landing-page .notice-item:hover::before {
+  transform: scaleY(1);
+}
+
+.landing-page .notice-item .w-14 {
+  transition: transform .4s var(--fx-spring), box-shadow .3s;
+}
+
+.landing-page .notice-item:hover .w-14 {
+  transform: rotate(-6deg) scale(1.1);
+  box-shadow: 0 8px 16px rgba(6, 27, 53, .3);
+}
+
+.landing-page .notice-item .rounded-full {
+  transition: transform .3s var(--fx-spring);
+}
+
+.landing-page .notice-item:hover .rounded-full {
+  transform: scale(1.08);
+}
+
+/* ---------- 16. Admission steps ---------- */
+.landing-page #admission .card {
+  counter-increment: step;
+}
+
+.landing-page #admission .card .rounded-full {
+  animation: fx-pulse-ring 3.2s infinite;
+}
+
+.landing-page #admission a,
+.landing-page #admission button {
+  transition: transform .3s var(--fx-spring), box-shadow .3s;
+}
+
+/* ---------- 17. FAQ accordion ---------- */
+.landing-page .acc {
+  transition: box-shadow .35s, border-color .3s, transform .35s var(--fx-ease);
+}
+
+.landing-page .acc > button {
+  transition: background .3s, color .3s, padding .3s;
+}
+
+.landing-page .acc > button:hover {
+  background: rgba(212, 167, 44, .08);
+  color: #a8801c;
+}
+
+.landing-page .acc-arrow {
+  transition: transform .45s var(--fx-spring), color .3s;
+}
+
+.landing-page .acc.open .acc-arrow {
+  transform: rotate(180deg);
+  color: var(--fx-gold);
+}
+
+.landing-page .acc.open {
+  border-color: var(--fx-gold) !important;
+  box-shadow: 0 12px 30px rgba(212, 167, 44, .2);
+}
+
+.landing-page .acc-body {
+  transition: max-height .5s var(--fx-ease), opacity .4s, padding .3s;
+}
+
+.landing-page .acc.open .acc-body {
+  animation: fx-fade-up .5s var(--fx-ease);
+}
+
+.landing-page .acc:hover {
+  transform: translateX(4px);
+}
+
+/* ---------- 18. Contact form ---------- */
+.landing-page form.card {
+  background: linear-gradient(145deg, #fff, #fbf8ef);
+}
+
+.landing-page form input:not([type=checkbox]):not([type=radio]),
+.landing-page form textarea,
+.landing-page form select {
+  transition: border-color .3s, box-shadow .3s, transform .3s var(--fx-ease), background .3s;
+  background-clip: padding-box;
+}
+
+.landing-page form input:not([type=checkbox]):not([type=radio]):hover,
+.landing-page form textarea:hover {
+  border-color: var(--fx-gold) !important;
+}
+
+.landing-page form input:not([type=checkbox]):not([type=radio]):focus,
+.landing-page form textarea:focus,
+.landing-page form select:focus {
+  outline: none !important;
+  border-color: var(--fx-gold) !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(212, 167, 44, .22), 0 8px 20px rgba(6, 27, 53, .1);
+  transform: translateY(-2px);
+}
+
+.landing-page form input::placeholder,
+.landing-page form textarea::placeholder {
+  transition: opacity .3s, transform .3s;
+}
+
+.landing-page form input:focus::placeholder,
+.landing-page form textarea::placeholder {
+  opacity: .5;
+}
+
+.landing-page form input:focus::placeholder {
+  transform: translateX(6px);
+  opacity: .35;
+}
+
+.landing-page form .absolute i,
+.landing-page form .absolute {
+  transition: color .3s, transform .3s var(--fx-spring);
+}
+
+.landing-page form .relative:focus-within .absolute {
+  color: var(--fx-gold);
+  transform: scale(1.2);
+}
+
+.landing-page form input:invalid:not(:placeholder-shown),
+.landing-page form textarea:invalid:not(:placeholder-shown) {
+  border-color: #d9534f !important;
+}
+
+.landing-page form input:valid:not(:placeholder-shown),
+.landing-page form textarea:valid:not(:placeholder-shown) {
+  border-color: #2e9e5b !important;
+}
+
+.landing-page form button[type="submit"],
+.landing-page form button:not([type]) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-image: linear-gradient(120deg, #0b2a4f, #14406f, #0b2a4f);
+  background-size: 200% 100%;
+  transition: transform .3s var(--fx-spring), box-shadow .3s, background-position .6s;
+}
+
+.landing-page form button[type="submit"]:hover,
+.landing-page form button:not([type]):hover {
+  transform: translateY(-3px);
+  background-position: 100% 0;
+  box-shadow: 0 12px 26px rgba(6, 27, 53, .35);
+}
+
+.landing-page form button[type="submit"]:active,
+.landing-page form button:not([type]):active {
+  transform: scale(.97);
+}
+
+.landing-page form button[type="submit"]::after,
+.landing-page form button:not([type])::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .4), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+}
+
+.landing-page form button[type="submit"]:hover::after,
+.landing-page form button:not([type]):hover::after {
+  animation: fx-shine .8s var(--fx-ease);
+}
+
+.landing-page #contact a {
+  transition: color .3s, transform .3s var(--fx-ease);
+}
+
+.landing-page #contact a:hover {
+  transform: translateX(3px);
+}
+
+.landing-page #contact iframe {
+  border-radius: var(--fx-radius);
+  box-shadow: var(--fx-shadow-md);
+  transition: box-shadow .4s;
+}
+
+.landing-page #contact iframe:hover {
+  box-shadow: var(--fx-shadow-lg);
+}
+
+/* ---------- 19. Generic buttons & links ---------- */
+.landing-page a.bg-secondary,
+.landing-page button.bg-secondary,
+.landing-page a.bg-primary,
+.landing-page button.bg-primary,
+.login-page a.bg-secondary,
+.login-page button.bg-secondary,
+.register-page a.bg-secondary,
+.register-page button.bg-secondary,
+.support-page a.bg-secondary,
+.support-page button.bg-secondary,
+.support-page a.bg-primary,
+.support-page button.bg-primary,
+.privacy-page a.bg-secondary,
+.privacy-page button.bg-secondary,
+.privacy-page a.bg-primary,
+.privacy-page button.bg-primary {
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s var(--fx-spring), box-shadow .3s, background-color .3s, color .3s;
+}
+
+.landing-page a.bg-secondary:hover,
+.landing-page button.bg-secondary:hover,
+.login-page a.bg-secondary:hover,
+.login-page button.bg-secondary:hover,
+.register-page a.bg-secondary:hover,
+.register-page button.bg-secondary:hover,
+.support-page a.bg-secondary:hover,
+.support-page button.bg-secondary:hover,
+.privacy-page a.bg-secondary:hover,
+.privacy-page button.bg-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(212, 167, 44, .45);
+}
+
+.landing-page a.bg-primary:hover,
+.landing-page button.bg-primary:hover,
+.support-page a.bg-primary:hover,
+.support-page button.bg-primary:hover,
+.privacy-page a.bg-primary:hover,
+.privacy-page button.bg-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(6, 27, 53, .4);
+}
+
+.landing-page a.bg-secondary:active,
+.landing-page button.bg-secondary:active,
+.landing-page a.bg-primary:active,
+.landing-page button.bg-primary:active,
+.support-page a.bg-secondary:active,
+.support-page button.bg-secondary:active,
+.support-page a.bg-primary:active,
+.support-page button.bg-primary:active,
+.privacy-page a.bg-secondary:active,
+.privacy-page button.bg-secondary:active,
+.privacy-page a.bg-primary:active,
+.privacy-page button.bg-primary:active {
+  transform: scale(.96);
+}
+
+.landing-page p a,
+.landing-page li a,
+.landing-page .text-sm a:not([class*="bg-"]):not(.stitch-hero-card) {
+  background: linear-gradient(var(--fx-gold), var(--fx-gold)) left bottom/0 2px no-repeat;
+  transition: background-size .4s var(--fx-ease), color .3s;
+}
+
+.landing-page p a:hover,
+.landing-page li a:hover,
+.landing-page .text-sm a:not([class*="bg-"]):not(.stitch-hero-card):hover {
+  background-size: 100% 2px;
+}
+
+/* ---------- 20. Footer ---------- */
+.landing-page footer,
+.login-page footer,
+.register-page footer,
+.support-page footer,
+.privacy-page footer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.landing-page footer::before,
+.login-page footer::before,
+.register-page footer::before,
+.support-page footer::before,
+.privacy-page footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(212, 167, 44, .14), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(255, 255, 255, .06), transparent 40%);
+}
+
+.landing-page footer a,
+.login-page footer a,
+.register-page footer a,
+.support-page footer a,
+.privacy-page footer a {
+  transition: color .3s, transform .3s var(--fx-ease), padding .3s;
+}
+
+.landing-page footer ul a:hover,
+.landing-page footer li a:hover,
+.login-page footer ul a:hover,
+.login-page footer li a:hover,
+.register-page footer ul a:hover,
+.register-page footer li a:hover,
+.support-page footer ul a:hover,
+.support-page footer li a:hover,
+.privacy-page footer ul a:hover,
+.privacy-page footer li a:hover {
+  color: var(--fx-gold);
+  transform: translateX(6px);
+}
+
+.landing-page footer h3,
+.landing-page footer h4,
+.login-page footer h3,
+.login-page footer h4,
+.register-page footer h3,
+.register-page footer h4,
+.support-page footer h3,
+.support-page footer h4,
+.privacy-page footer h3,
+.privacy-page footer h4 {
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.landing-page footer h3::after,
+.landing-page footer h4::after,
+.login-page footer h3::after,
+.login-page footer h4::after,
+.register-page footer h3::after,
+.register-page footer h4::after,
+.support-page footer h3::after,
+.support-page footer h4::after,
+.privacy-page footer h3::after,
+.privacy-page footer h4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 2px;
+  background: var(--fx-gold);
+  transition: width .4s var(--fx-ease);
+}
+
+.landing-page footer div:hover > h3::after,
+.landing-page footer div:hover > h4::after,
+.login-page footer div:hover > h3::after,
+.login-page footer div:hover > h4::after,
+.register-page footer div:hover > h3::after,
+.register-page footer div:hover > h4::after,
+.support-page footer div:hover > h3::after,
+.support-page footer div:hover > h4::after,
+.privacy-page footer div:hover > h3::after,
+.privacy-page footer div:hover > h4::after {
+  width: 70px;
+}
+
+.landing-page footer .fa-brands,
+.login-page footer .fa-brands,
+.register-page footer .fa-brands,
+.support-page footer .fa-brands,
+.privacy-page footer .fa-brands {
+  transition: transform .4s var(--fx-spring);
+}
+
+.landing-page footer a.rounded-full,
+.login-page footer a.rounded-full,
+.register-page footer a.rounded-full,
+.support-page footer a.rounded-full,
+.privacy-page footer a.rounded-full {
+  transition: transform .4s var(--fx-spring), background .3s, border-color .3s, color .3s, box-shadow .3s;
+}
+
+.landing-page footer a.rounded-full:hover,
+.login-page footer a.rounded-full:hover,
+.register-page footer a.rounded-full:hover,
+.support-page footer a.rounded-full:hover,
+.privacy-page footer a.rounded-full:hover {
+  transform: translateY(-6px) rotate(360deg) scale(1.12);
+  background: var(--fx-gold);
+  color: #061b35 !important;
+  border-color: var(--fx-gold);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .4);
+}
+
+.landing-page footer img,
+.login-page footer img,
+.register-page footer img,
+.support-page footer img,
+.privacy-page footer img {
+  transition: transform .6s var(--fx-spring);
+}
+
+.landing-page footer img:hover,
+.login-page footer img:hover,
+.register-page footer img:hover,
+.support-page footer img:hover,
+.privacy-page footer img:hover {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.landing-page footer strong.text-secondary,
+.login-page footer strong.text-secondary,
+.register-page footer strong.text-secondary,
+.support-page footer strong.text-secondary,
+.privacy-page footer strong.text-secondary {
+  background: linear-gradient(100deg, #b8860b, #ffe08a, #b8860b);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fx-gradient 4s linear infinite;
+}
+
+/* ---------- 21. Back-to-top buttons ---------- */
+.landing-page #toTop,
+#e-top,
+.support-page button[aria-label="Back to top"],
+.privacy-page button[aria-label="Back to top"] {
+  background: linear-gradient(135deg, var(--fx-gold), #a8801c) !important;
+  color: #061b35 !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+  transition: transform .35s var(--fx-spring), opacity .3s, box-shadow .3s !important;
+}
+
+.landing-page #toTop:hover,
+#e-top:hover,
+.support-page button[aria-label="Back to top"]:hover,
+.privacy-page button[aria-label="Back to top"]:hover {
+  transform: translateY(-6px) scale(1.12) !important;
+  box-shadow: 0 16px 32px rgba(212, 167, 44, .5);
+}
+
+.landing-page #toTop i,
+.support-page button[aria-label="Back to top"] i,
+.privacy-page button[aria-label="Back to top"] i {
+  animation: fx-bounce-y 1.6s ease-in-out infinite;
+}
+
+/* ---------- 22. Toast / drawer / modal polish ---------- */
+.fixed.top-4.right-4 > * {
+  animation: fx-fade-right .5s var(--fx-spring) both;
+  border-radius: 12px;
+  box-shadow: var(--fx-shadow-lg);
+}
+
+.landing-page #mobile-nav-drawer {
+  animation: fx-fade-right .4s var(--fx-ease) both;
+}
+
+.landing-page [role="dialog"],
+.login-page [role="dialog"],
+.register-page [role="dialog"],
+.support-page [role="dialog"],
+.privacy-page [role="dialog"] {
+  animation: fx-zoom-in .4s var(--fx-spring) both;
+  border-radius: var(--fx-radius);
+}
+
+/* ---------- 23. Images: lazy fade + hover ---------- */
+.landing-page img,
+.login-page img,
+.register-page img,
+.support-page img,
+.privacy-page img {
+  transition: opacity .6s var(--fx-ease);
+}
+
+.landing-page img[loading="lazy"] {
+  opacity: 1;
+}
+
+/* ---------- 24. Utility classes ---------- */
+.fx-float { animation: fx-float 4s ease-in-out infinite; }
+.fx-pulse { animation: fx-pulse-ring 2.4s infinite; }
+.fx-wiggle:hover { animation: fx-wiggle .7s; }
+.fx-spin { animation: fx-spin-slow 8s linear infinite; }
+.fx-fade-up { animation: fx-fade-up .8s var(--fx-ease) both; }
+.fx-zoom { animation: fx-zoom-in .7s var(--fx-spring) both; }
+.fx-glass { background: rgba(255, 255, 255, .12); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, .25); }
+.fx-lift { transition: transform .4s var(--fx-spring), box-shadow .4s; }
+.fx-lift:hover { transform: translateY(-8px); box-shadow: var(--fx-shadow-lg); }
+.fx-gold-text {
+  background: linear-gradient(100deg, #b8860b, #ffe08a, #b8860b);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fx-gradient 4s linear infinite;
+}
+
+/* ---------- 25. Dark theme support ---------- */
+[data-theme="dark"] .landing-page .card,
+[data-theme="dark"] .landing-page .stitch-program-card,
+[data-theme="dark"] .landing-page form.card {
+  background: #0f2742;
+  border-color: rgba(255, 255, 255, .1);
+}
+
+[data-theme="dark"] .landing-page .notice-item:hover {
+  background: #12304f;
+}
+
+[data-theme="dark"] .landing-page .marquee-wrap {
+  background: linear-gradient(90deg, #0f2742, #12304f, #0f2742);
+}
+
+[data-theme="dark"] .landing-page .stitch-hero-card {
+  background: rgba(15, 39, 66, .92);
+}
+
+/* ---------- 26. Responsive tweaks ---------- */
+@media (max-width: 767px) {
+  .landing-page .card:hover,
+  .landing-page .stitch-program-card:hover,
+  .landing-page .stitch-hero-card:hover {
+    transform: translateY(-4px);
+  }
+  .landing-page .notice-item:hover {
+    transform: translateX(4px);
+  }
+  .landing-page .grad-anim .reveal {
+    padding: 12px 6px;
+  }
+  html {
+    scroll-padding-top: 80px;
+  }
+}
+
+@media (hover: none) {
+  .landing-page .card:active,
+  .landing-page .stitch-program-card:active,
+  .landing-page .notice-item:active {
+    transform: scale(.98);
+  }
+}
+
+/* =====================================================================
+   V2 — EXTRA EFFECTS (driven by useGgccEffects)
+   ===================================================================== */
+
+/* ---- Page loader ---- */
+#fx-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, #14406f, #061b35 70%);
+  transition: opacity .7s var(--fx-ease), visibility .7s;
+}
+
+#fx-loader.fx-hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#fx-loader .fx-ring {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 4px solid rgba(212, 167, 44, .2);
+  border-top-color: var(--fx-gold);
+  animation: fx-spin-slow 1s linear infinite;
+  box-shadow: 0 0 30px rgba(212, 167, 44, .35);
+}
+
+#fx-loader .fx-txt {
+  position: absolute;
+  margin-top: 140px;
+  color: #f5d46a;
+  font: 600 13px/1 system-ui, sans-serif;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  animation: fx-blink 1.4s ease-in-out infinite;
+}
+
+/* ---- Ripple on click ---- */
+.fx-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(0);
+  background: rgba(255, 255, 255, .5);
+  animation: fx-ripple .65s ease-out forwards;
+}
+
+@keyframes fx-ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ---- 3D tilt cards ---- */
+.fx-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform .15s ease-out, box-shadow .4s;
+}
+
+.fx-tilt.fx-tilt-reset {
+  transition: transform .6s var(--fx-spring), box-shadow .4s;
+}
+
+/* ---- Floating decorative shapes in light sections ---- */
+.landing-page #about,
+.landing-page #programs,
+.landing-page #facilities,
+.landing-page #admission,
+.landing-page #contact {
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-page #about::before,
+.landing-page #facilities::before,
+.landing-page #contact::before {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(212, 167, 44, .16), transparent 68%);
+  top: -120px;
+  right: -100px;
+  animation: fx-float-slow 11s ease-in-out infinite;
+}
+
+.landing-page #programs::before,
+.landing-page #admission::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(11, 42, 79, .10), transparent 68%);
+  bottom: -110px;
+  left: -90px;
+  animation: fx-float-slow 13s ease-in-out infinite reverse;
+}
+
+.landing-page section > .max-w-7xl,
+.landing-page section > .max-w-5xl,
+.landing-page section > .max-w-3xl {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Section divider wave look (soft top fade) ---- */
+.landing-page section[id]:not(#home)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 27, 53, .05), transparent);
+}
+
+/* ---- Header: shrink on scroll (class added by JS) ---- */
+.stitch-header.fx-scrolled {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .4);
+}
+
+.stitch-header.fx-scrolled > div > div {
+  min-height: 62px !important;
+  transition: min-height .35s var(--fx-ease);
+}
+
+/* ---- Active nav / section indicator dots ---- */
+#fx-dots {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#fx-dots a {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: block;
+  position: relative;
+  background: rgba(6, 27, 53, .25);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+  transition: transform .35s var(--fx-spring), background .3s;
+}
+
+#fx-dots a:hover {
+  transform: scale(1.5);
+  background: var(--fx-gold);
+}
+
+#fx-dots a.fx-active {
+  background: var(--fx-gold);
+  transform: scale(1.45);
+}
+
+#fx-dots a::before {
+  content: attr(data-label);
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  background: #061b35;
+  color: #f5d46a;
+  font: 600 11px/1 system-ui, sans-serif;
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+}
+
+#fx-dots a:hover::before {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 1023px) {
+  #fx-dots {
+    display: none;
+  }
+}
+
+/* ---- Character-by-character title reveal ---- */
+.fx-split span.fx-ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(24px) rotateX(-60deg);
+  animation: fx-fade-up .6s var(--fx-spring) forwards;
+}
+
+/* ---- Neon glow on hover for gold badges ---- */
+.landing-page .bg-secondary.rounded-full,
+.landing-page .bg-secondary.rounded-lg {
+  transition: box-shadow .35s;
+}
+
+.landing-page .bg-secondary.rounded-full:hover,
+.landing-page .bg-secondary.rounded-lg:hover {
+  box-shadow: 0 0 18px rgba(212, 167, 44, .75);
+}
+
+/* ---- Status chips (notice tags) shimmer ---- */
+.landing-page .notice-item span.rounded-full {
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-page .notice-item span.rounded-full::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent);
+  animation: fx-shine 3.5s ease-in-out infinite;
+}
+
+/* ---- Image hover zoom inside overflow containers ---- */
+.landing-page .overflow-hidden > img {
+  transition: transform .8s var(--fx-ease);
+}
+
+.landing-page .overflow-hidden:hover > img:not(.stitch-kenburns) {
+  transform: scale(1.08);
+}
+
+/* ---- Heading underline sweep on hover ---- */
+.landing-page section h2 {
+  background: linear-gradient(var(--fx-gold), var(--fx-gold)) center bottom/0 3px no-repeat;
+  padding-bottom: 6px;
+  transition: background-size .6s var(--fx-ease);
+}
+
+.landing-page section h2:hover {
+  background-size: 60% 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #fx-loader {
+    display: none !important;
+  }
+  .fx-split span.fx-ch {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  #fx-loader,
+  #fx-dots {
+    display: none !important;
+  }
+}
+
+/* ---- Hover tooltips (data-tip="text") ---- */
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]::before,
+[data-tip]::after {
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s, transform .3s var(--fx-spring);
+  z-index: 80;
+}
+
+[data-tip]::after {
+  content: attr(data-tip);
+  bottom: calc(100% + 10px);
+  transform: translate(-50%, 6px) scale(.9);
+  background: #061b35;
+  color: #f5d46a;
+  font: 600 12px/1.3 system-ui, sans-serif;
+  padding: 7px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+}
+
+[data-tip]::before {
+  content: "";
+  bottom: calc(100% + 4px);
+  transform: translate(-50%, 6px);
+  border: 6px solid transparent;
+  border-top-color: #061b35;
+}
+
+[data-tip]:hover::after,
+[data-tip]:hover::before {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* ---- 7. Hover / active / focus helpers ---- */
+.landing-page :is(a, button, .card, .stitch-hero-card, .stitch-program-card):active,
+.login-page :is(a, button, .stitch-card):active {
+  filter: brightness(.96);
+}
+
+.fx-hover-grow { transition: transform .35s var(--fx-spring); }
+.fx-hover-grow:hover { transform: scale(1.08); }
+.fx-hover-shrink { transition: transform .3s; }
+.fx-hover-shrink:hover { transform: scale(.94); }
+.fx-hover-rotate { transition: transform .5s var(--fx-spring); }
+.fx-hover-rotate:hover { transform: rotate(8deg) scale(1.05); }
+.fx-hover-skew { transition: transform .4s; }
+.fx-hover-skew:hover { transform: skewX(-6deg); }
+.fx-hover-glow { transition: box-shadow .4s; }
+.fx-hover-glow:hover { box-shadow: 0 0 0 3px rgba(212, 167, 44, .35), 0 0 30px rgba(212, 167, 44, .55); }
+.fx-hover-border { position: relative; }
+.fx-hover-border::after { content: ""; position: absolute; inset: 0; border: 2px solid transparent; border-radius: inherit; transition: border-color .3s, inset .3s; }
+.fx-hover-border:hover::after { border-color: var(--fx-gold); inset: -4px; }
+.fx-hover-fill { position: relative; overflow: hidden; z-index: 0; transition: color .4s; }
+.fx-hover-fill::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fx-gold); transform: translateY(101%); transition: transform .4s var(--fx-ease); }
+.fx-hover-fill:hover::before { transform: none; }
+.fx-hover-fill:hover { color: #061b35; }
+.fx-hover-dim:hover { opacity: .75; }
+.fx-hover-blur-siblings:hover > *:not(:hover) { filter: blur(2px) grayscale(.5); opacity: .6; }
+.fx-hover-blur-siblings > * { transition: filter .4s, opacity .4s; }
+
+/* Dim sibling cards when one is hovered */
+.landing-page #programs .grid:hover > .stitch-program-card:not(:hover) {
+  opacity: .72;
+  filter: saturate(.7);
+  transform: scale(.98);
+}
+
+.landing-page #hero-features:hover > .stitch-hero-card:not(:hover) {
+  opacity: .8;
+  transform: scale(.96);
+}
+
+.landing-page #programs .stitch-program-card,
+.landing-page #hero-features .stitch-hero-card {
+  transition: opacity .4s, filter .4s, transform .5s var(--fx-spring), box-shadow .4s;
+}
+
+/* ---- 8. Text selection / drag behaviour ---- */
+.landing-page .stitch-header,
+.landing-page .marquee-wrap,
+.landing-page button,
+.landing-page .acc > button,
+.landing-page #toTop,
+#e-top,
+.landing-page .stitch-hero-card {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.landing-page img,
+.login-page img {
+  -webkit-user-drag: none;
+}
+
+.landing-page p::selection,
+.landing-page h1::selection,
+.landing-page h2::selection,
+.landing-page h3::selection {
+  background: var(--fx-gold);
+  color: #061b35;
+}
+
+.landing-page footer ::selection {
+  background: #fff;
+  color: #061b35;
+}
+
+/* ---- 9. Pointer-events helpers ---- */
+.fx-no-pointer { pointer-events: none; }
+.fx-pointer-auto { pointer-events: auto; }
+.landing-page .stitch-hero-card *,
+.landing-page .stitch-program-card * {
+  pointer-events: none;
+}
+
+/* ---- 8. Text selection / drag behaviour ---- */
+
+/* =====================================================================
+   V4 — LOGIN / AUTH PAGE (.login-page)
+   ===================================================================== */
+
+.login-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.login-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(212, 167, 44, .10), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(11, 42, 79, .10), transparent 45%);
+}
+
+.login-page .flex-1.grid > div:last-child {
+  position: relative;
+  background-image: radial-gradient(rgba(11, 42, 79, .10) 1.2px, transparent 1.3px);
+  background-size: 28px 28px;
+  animation: fx-drift 40s linear infinite;
+}
+
+/* ---- Left hero panel ---- */
+.login-grad-anim {
+  background: linear-gradient(135deg, #061b35, #0b2a4f 40%, #14406f 70%, #061b35) !important;
+  background-size: 300% 300%;
+  animation: fx-gradient 16s ease infinite;
+}
+
+.login-grad-anim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+}
+
+.login-grad-anim > * {
+  z-index: 1;
+}
+
+.login-grad-anim h2 {
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .4);
+}
+
+.login-page .particle,
+.register-page .particle,
+.support-page .particle,
+.privacy-page .particle {
+  box-shadow: 0 0 12px rgba(212, 167, 44, .6);
+  background: radial-gradient(circle, #fff6cf, rgba(212, 167, 44, .8) 60%, transparent 72%) !important;
+}
+
+.login-page .logo-ring,
+.register-page .logo-ring {
+  position: relative;
+  animation: fx-pulse-ring 3s infinite;
+  transition: transform .5s var(--fx-spring);
+}
+
+.login-page .logo-ring:hover,
+.register-page .logo-ring:hover {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.login-grad-anim a.inline-flex {
+  transition: transform .35s var(--fx-spring), box-shadow .3s, background .3s;
+}
+
+.login-grad-anim a.inline-flex:hover {
+  transform: translateX(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .35);
+}
+
+.login-grad-anim a.inline-flex .fa-arrow-left {
+  transition: transform .35s var(--fx-spring);
+}
+
+.login-grad-anim a.inline-flex:hover .fa-arrow-left {
+  transform: translateX(-5px);
+}
+
+.login-page .swap-text {
+  position: relative;
+  display: inline-block;
+  animation: fx-fade-up .6s var(--fx-ease) both;
+}
+
+.login-page .swap-text::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 4px;
+  vertical-align: -3px;
+  background: var(--fx-gold);
+  animation: fx-blink 1s steps(2) infinite;
+}
+
+/* feature tiles on the left */
+.login-grad-anim .grid > div.rounded-xl {
+  position: relative;
+  overflow: hidden;
+  transition: transform .45s var(--fx-spring), background .3s, border-color .3s, box-shadow .4s !important;
+}
+
+.login-grad-anim .grid > div.rounded-xl::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .22), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+}
+
+.login-grad-anim .grid > div.rounded-xl:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, .35);
+}
+
+.login-grad-anim .grid > div.rounded-xl:hover::before {
+  animation: fx-shine .8s var(--fx-ease);
+}
+
+.login-grad-anim .grid > div.rounded-xl i {
+  display: inline-block;
+  transition: transform .5s var(--fx-spring);
+}
+
+.login-grad-anim .grid > div.rounded-xl:hover i {
+  transform: scale(1.3) rotate(-10deg);
+}
+
+.login-grad-anim i.a-float {
+  transition: transform .25s ease-out;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .25));
+}
+
+/* ---- Sign-in & registration wizard card ---- */
+.login-page .stitch-card,
+.register-page .stitch-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 167, 44, .35);
+  box-shadow: 0 25px 60px rgba(6, 27, 53, .18), 0 0 0 1px rgba(255, 255, 255, .6) inset;
+  transition: box-shadow .5s var(--fx-ease), transform .5s var(--fx-ease);
+}
+
+.login-page .stitch-card::before,
+.register-page .stitch-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  width: auto;
+  transform: none;
+  background: linear-gradient(90deg, var(--fx-gold), #f5d46a, var(--fx-gold));
+  background-size: 200% 100%;
+  animation: fx-gradient 3s linear infinite;
+}
+
+.login-page .stitch-card:hover,
+.register-page .stitch-card:hover {
+  transform: none;
+  box-shadow: 0 35px 80px rgba(6, 27, 53, .25), 0 0 0 1px rgba(212, 167, 44, .4);
+}
+
+.login-page .stitch-card h1,
+.register-page .stitch-card h1 {
+  position: relative;
+  display: inline-block;
+}
+
+.login-page .stitch-card h1::after,
+.register-page .stitch-card h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 42px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--fx-gold);
+  transition: width .5s var(--fx-ease);
+}
+
+.login-page .stitch-card:hover h1::after,
+.register-page .stitch-card:hover h1::after {
+  width: 100%;
+}
+
+.login-page .stitch-card .a-float {
+  box-shadow: 0 10px 24px rgba(6, 27, 53, .2);
+  animation: fx-float 4s ease-in-out infinite;
+}
+
+.login-page .stitch-card .w-14.h-14 {
+  transition: transform .6s var(--fx-spring);
+}
+
+.login-page .stitch-card .w-14.h-14:hover {
+  transform: rotateY(360deg) scale(1.1);
+}
+
+/* ---- Role switcher ---- */
+.login-page .role-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .3s var(--fx-spring), color .3s, background .35s, box-shadow .35s;
+}
+
+.login-page .role-btn:not(.active):hover {
+  transform: translateY(-2px);
+  background: rgba(212, 167, 44, .14);
+}
+
+.login-page .role-btn:active {
+  transform: scale(.94);
+}
+
+.login-page .role-btn i {
+  display: inline-block;
+  transition: transform .4s var(--fx-spring);
+}
+
+.login-page .role-btn:hover i {
+  transform: scale(1.3) rotate(-10deg);
+}
+
+.login-page .role-btn.active {
+  background: linear-gradient(135deg, #0b2a4f, #14406f) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 18px rgba(6, 27, 53, .35), inset 0 0 0 1px rgba(212, 167, 44, .6);
+  animation: fx-zoom-in .35s var(--fx-spring);
+}
+
+.login-page .role-btn.active i {
+  color: var(--fx-gold);
+}
+
+/* ---- Inputs ---- */
+.login-page .stitch-card label.text-sm {
+  transition: color .3s, transform .3s var(--fx-ease);
+  display: inline-block;
+}
+
+.login-page .stitch-card .space-y-4 > div:focus-within > label {
+  color: #a8801c;
+  transform: translateX(4px);
+}
+
+.login-page .login-field {
+  position: relative;
+}
+
+.login-page .login-input {
+  width: 100%;
+  transition: border-color .3s, box-shadow .35s, background .3s, transform .3s var(--fx-ease);
+}
+
+.login-page .login-input:hover {
+  border-color: var(--fx-gold) !important;
+}
+
+.login-page .login-input:focus {
+  outline: none !important;
+  border-color: var(--fx-gold) !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(212, 167, 44, .22), 0 10px 24px rgba(6, 27, 53, .12) !important;
+  transform: translateY(-2px);
+}
+
+.login-page .login-field .lead {
+  transition: color .3s, transform .4s var(--fx-spring);
+}
+
+.login-page .login-field:focus-within .lead {
+  color: var(--fx-gold) !important;
+  transform: scale(1.25) rotate(-8deg);
+}
+
+.login-page .login-field button {
+  transition: transform .3s var(--fx-spring), color .3s;
+}
+
+.login-page .login-field button:hover {
+  transform: scale(1.25);
+}
+
+.login-page .login-field button:active {
+  transform: scale(.85);
+}
+
+.login-page .login-input:not(:placeholder-shown):valid {
+  border-color: #2e9e5b;
+}
+
+.login-page .login-input:not(:placeholder-shown):invalid {
+  border-color: #d9534f;
+}
+
+.fx-caps {
+  position: absolute;
+  right: 42px;
+  top: 50%;
+  transform: translateY(-50%) scale(.8);
+  opacity: 0;
+  pointer-events: none;
+  font: 700 10px/1 system-ui, sans-serif;
+  letter-spacing: .06em;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #d9534f;
+  color: #fff;
+  transition: opacity .25s, transform .35s var(--fx-spring);
+}
+
+.fx-caps.fx-on {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.login-page .stitch-card input[type="checkbox"] {
+  transition: transform .3s var(--fx-spring);
+  cursor: pointer;
+}
+
+.login-page .stitch-card input[type="checkbox"]:hover {
+  transform: scale(1.2);
+}
+
+.login-page .stitch-card input[type="checkbox"]:active {
+  transform: scale(.85);
+}
+
+.login-page .stitch-card .fa-key,
+.login-page .stitch-card .fa-user-plus,
+.login-page .stitch-card .fa-shield-halved,
+.login-page .stitch-card .fa-circle-question {
+  transition: transform .4s var(--fx-spring);
+}
+
+.login-page .stitch-card button:hover > .fa-key,
+.login-page .stitch-card a:hover > .fa-user-plus {
+  transform: rotate(-20deg) scale(1.3);
+}
+
+.login-page .stitch-card a,
+.login-page .stitch-card button.text-primary {
+  transition: color .3s, transform .3s var(--fx-ease);
+}
+
+.login-page .stitch-card a:hover {
+  transform: translateY(-1px);
+}
+
+/* ---- Sign-in button ---- */
+.login-page .login-btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  background: linear-gradient(120deg, #0b2a4f, #14406f, #0b2a4f) !important;
+  background-size: 200% 100%;
+  color: #fff;
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  transition: transform .35s var(--fx-spring), box-shadow .35s, background-position .6s;
+}
+
+.login-page .login-btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+}
+
+.login-page .login-btn-primary:hover {
+  transform: translateY(-4px);
+  background-position: 100% 0;
+  box-shadow: 0 16px 32px rgba(6, 27, 53, .4), 0 0 0 3px rgba(212, 167, 44, .3);
+}
+
+.login-page .login-btn-primary:hover::before {
+  animation: fx-shine .9s var(--fx-ease);
+}
+
+.login-page .login-btn-primary:active {
+  transform: scale(.97);
+}
+
+.login-page .login-btn-primary .fa-right-to-bracket {
+  display: inline-block;
+  transition: transform .4s var(--fx-spring);
+}
+
+.login-page .login-btn-primary:hover .fa-right-to-bracket {
+  transform: translateX(5px) scale(1.2);
+}
+
+.login-page .login-btn-primary:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+@keyframes fx-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-9px); }
+  30% { transform: translateX(8px); }
+  45% { transform: translateX(-6px); }
+  60% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+.fx-shake {
+  animation: fx-shake .55s ease-in-out;
+}
+
+/* ---- Header nav links ---- */
+.login-page .stitch-nav-link,
+.register-page .stitch-nav-link,
+.support-page .stitch-nav-link,
+.privacy-page .stitch-nav-link {
+  position: relative;
+  padding: 6px 2px;
+  transition: color .3s;
+}
+
+.login-page .stitch-nav-link::after,
+.register-page .stitch-nav-link::after,
+.support-page .stitch-nav-link::after,
+.privacy-page .stitch-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--fx-gold), #f5d46a);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .4s var(--fx-ease);
+}
+
+.login-page .stitch-nav-link:hover,
+.register-page .stitch-nav-link:hover,
+.support-page .stitch-nav-link:hover,
+.support-page .stitch-nav-link.is-active,
+.privacy-page .stitch-nav-link:hover,
+.privacy-page .stitch-nav-link.is-active {
+  color: var(--fx-gold);
+}
+
+.login-page .stitch-nav-link:hover::after,
+.login-page .stitch-nav-link.active::after,
+.login-page .stitch-nav-link.is-active::after,
+.login-page .stitch-nav-link[aria-current]::after,
+.register-page .stitch-nav-link:hover::after,
+.register-page .stitch-nav-link.active::after,
+.register-page .stitch-nav-link.is-active::after,
+.register-page .stitch-nav-link[aria-current]::after,
+.support-page .stitch-nav-link:hover::after,
+.support-page .stitch-nav-link.active::after,
+.support-page .stitch-nav-link.is-active::after,
+.support-page .stitch-nav-link[aria-current]::after,
+.privacy-page .stitch-nav-link:hover::after,
+.privacy-page .stitch-nav-link.active::after,
+.privacy-page .stitch-nav-link.is-active::after,
+.privacy-page .stitch-nav-link[aria-current]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---- Login & register page stagger entrance ---- */
+.login-page .a-left,
+.register-page .a-left { animation: fx-fade-left .8s var(--fx-ease) both; }
+.login-page .a-up,
+.register-page .a-up { animation: fx-fade-up .8s var(--fx-ease) both; }
+.login-page .a-zoom,
+.register-page .a-zoom { animation: fx-zoom-in .7s var(--fx-spring) both; }
+.login-page .stitch-card .space-y-4 > * { animation: fx-fade-up .6s var(--fx-ease) both; }
+.login-page .stitch-card .space-y-4 > *:nth-child(1) { animation-delay: .15s; }
+.login-page .stitch-card .space-y-4 > *:nth-child(2) { animation-delay: .25s; }
+.login-page .stitch-card .space-y-4 > *:nth-child(3) { animation-delay: .35s; }
+.login-page .stitch-card .space-y-4 > *:nth-child(4) { animation-delay: .45s; }
+
+.login-page footer,
+.register-page footer {
+  margin-top: auto;
+}
+
+[data-theme="dark"] .login-page .stitch-card,
+[data-theme="dark"] .register-page .stitch-card {
+  background: rgba(15, 39, 66, .92);
+  border-color: rgba(212, 167, 44, .3);
+}
+
+[data-theme="dark"] .login-page .stitch-card h1,
+[data-theme="dark"] .login-page .stitch-card .text-primary,
+[data-theme="dark"] .register-page .stitch-card h1,
+[data-theme="dark"] .register-page .stitch-card .text-primary {
+  color: #f5d46a;
+}
+
+[data-theme="dark"] .login-page .login-input {
+  background: #0b2036;
+  color: #fff;
+}
+
+@media (max-width: 1023px) {
+  .login-page .flex-1.grid > div:last-child,
+  .register-page .flex-1.grid > div:last-child {
+    background-size: 22px 22px;
+  }
+  .login-page .stitch-card,
+  .register-page .stitch-card {
+    border-radius: 16px;
+  }
+}
+
+/* =====================================================================
+   V5 — REGISTER PAGE (.register-page) — 4-step wizard
+   ===================================================================== */
+
+/* ---- Page background ---- */
+.register-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.register-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(212, 167, 44, .10), transparent 40%),
+    radial-gradient(circle at 5% 95%, rgba(11, 42, 79, .10), transparent 45%);
+}
+
+.register-page .flex-1.grid > div:last-child {
+  position: relative;
+  background-image: radial-gradient(rgba(11, 42, 79, .10) 1.2px, transparent 1.3px);
+  background-size: 28px 28px;
+  animation: fx-drift 40s linear infinite;
+}
+
+/* ---- Left panel ---- */
+.reg-grad-anim {
+  background: linear-gradient(135deg, #061b35, #0b2a4f 40%, #14406f 70%, #061b35) !important;
+  background-size: 300% 300%;
+  animation: fx-gradient 16s ease infinite;
+}
+
+.reg-grad-anim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+}
+
+.reg-grad-anim > * {
+  z-index: 1;
+}
+
+.reg-grad-anim h2 {
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .4);
+}
+
+.reg-grad-anim a.inline-flex {
+  transition: transform .35s var(--fx-spring), box-shadow .3s, background .3s;
+}
+
+.reg-grad-anim a.inline-flex:hover {
+  transform: translateX(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .35);
+}
+
+.reg-grad-anim a.inline-flex .fa-arrow-left {
+  transition: transform .35s var(--fx-spring);
+}
+
+.reg-grad-anim a.inline-flex:hover .fa-arrow-left {
+  transform: translateX(-5px);
+}
+
+.reg-grad-anim i.a-float {
+  transition: transform .25s ease-out;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .25));
+}
+
+/* benefit list */
+.reg-grad-anim ul li {
+  transition: transform .4s var(--fx-spring), color .3s;
+}
+
+.reg-grad-anim ul li:hover {
+  transform: translateX(10px);
+  color: #f5d46a;
+}
+
+.reg-grad-anim ul li > span {
+  transition: transform .5s var(--fx-spring), background .3s, box-shadow .3s;
+}
+
+.reg-grad-anim ul li:hover > span {
+  transform: rotate(-10deg) scale(1.15);
+  background: rgba(212, 167, 44, .25);
+  box-shadow: 0 0 18px rgba(212, 167, 44, .5);
+}
+
+/* programs box */
+.reg-grad-anim .rounded-xl.bg-white\/10 {
+  position: relative;
+  overflow: hidden;
+  transition: transform .45s var(--fx-spring), box-shadow .4s, border-color .3s;
+}
+
+.reg-grad-anim .rounded-xl.bg-white\/10::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .2), transparent);
+  animation: fx-shine 4s ease-in-out infinite;
+}
+
+.reg-grad-anim .rounded-xl.bg-white\/10:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, .35);
+  border-color: var(--fx-gold);
+}
+
+/* ---- Wizard card (shares .stitch-card styling from V4) ---- */
+.register-page .stitch-card h1 i {
+  display: inline-block;
+  animation: fx-float 3.2s ease-in-out infinite;
+  transition: transform .5s var(--fx-spring);
+}
+
+.register-page .stitch-card h1:hover i {
+  transform: rotate(-12deg) scale(1.3);
+}
+
+.register-page .stitch-card > .flex.items-center.gap-2\.5 img {
+  transition: transform .6s var(--fx-spring);
+}
+
+.register-page .stitch-card > .flex.items-center.gap-2\.5 a:hover img {
+  transform: rotate(360deg);
+}
+
+/* ---- Step indicator dots ---- */
+.register-page .dot {
+  position: relative;
+  flex-shrink: 0;
+  transition: transform .45s var(--fx-spring), background .4s, color .4s, box-shadow .4s;
+}
+
+.register-page .dot:hover {
+  transform: scale(1.18) rotate(-6deg);
+}
+
+.register-page .dot.active {
+  background: linear-gradient(135deg, #0b2a4f, #14406f) !important;
+  color: var(--fx-gold) !important;
+  box-shadow: 0 0 0 4px rgba(212, 167, 44, .25), 0 8px 18px rgba(6, 27, 53, .35);
+  animation: fx-pulse-ring 2.4s infinite, fx-zoom-in .4s var(--fx-spring);
+}
+
+.register-page .dot.done,
+.register-page .dot.completed {
+  background: linear-gradient(135deg, #2e9e5b, #3cc074) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 14px rgba(46, 158, 91, .4);
+}
+
+.register-page .dot i {
+  transition: transform .4s var(--fx-spring);
+}
+
+.register-page .dot:hover i {
+  transform: scale(1.2);
+}
+
+.register-page .dot + span {
+  transition: color .3s, transform .3s var(--fx-ease);
+}
+
+.register-page .dot.active + span {
+  color: #a8801c;
+  font-weight: 700;
+  transform: translateX(2px);
+}
+
+/* progress bar */
+.register-page .bar {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(90deg, #0b2a4f, #14406f, var(--fx-gold), #f5d46a) !important;
+  background-size: 200% 100%;
+  transition: width .8s var(--fx-ease) !important;
+  box-shadow: 0 0 12px rgba(212, 167, 44, .6);
+}
+
+.register-page .bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent);
+  animation: fx-shine 1.8s ease-in-out infinite;
+}
+
+/* ---- Step transition ---- */
+.register-page .step-in {
+  animation: fx-step-in .55s var(--fx-ease) both;
+}
+
+@keyframes fx-step-in {
+  from { opacity: 0; transform: translateX(34px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.register-page .step-in .reg-field {
+  animation: fx-fade-up .55s var(--fx-ease) both;
+}
+
+.register-page .step-in .reg-field:nth-child(1) { animation-delay: .05s; }
+.register-page .step-in .reg-field:nth-child(2) { animation-delay: .10s; }
+.register-page .step-in .reg-field:nth-child(3) { animation-delay: .15s; }
+.register-page .step-in .reg-field:nth-child(4) { animation-delay: .20s; }
+.register-page .step-in .reg-field:nth-child(5) { animation-delay: .25s; }
+.register-page .step-in .reg-field:nth-child(6) { animation-delay: .30s; }
+.register-page .step-in .reg-field:nth-child(n+7) { animation-delay: .35s; }
+
+/* ---- Fields ---- */
+.register-page .reg-field {
+  position: relative;
+}
+
+.register-page .reg-label {
+  display: inline-block;
+  transition: color .3s, transform .35s var(--fx-ease);
+}
+
+.register-page .reg-field:focus-within > .reg-label {
+  color: #a8801c;
+  transform: translateX(4px);
+}
+
+.register-page .reg-field .lead {
+  transition: color .3s, transform .45s var(--fx-spring);
+}
+
+.register-page .reg-field:focus-within .lead {
+  color: var(--fx-gold) !important;
+  transform: scale(1.25) rotate(-8deg);
+}
+
+.register-page .reg-input {
+  width: 100%;
+  transition: border-color .3s, box-shadow .35s, background .3s, transform .3s var(--fx-ease);
+}
+
+.register-page .reg-input:hover {
+  border-color: var(--fx-gold) !important;
+}
+
+.register-page .reg-input:focus {
+  outline: none !important;
+  border-color: var(--fx-gold) !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(212, 167, 44, .22), 0 10px 24px rgba(6, 27, 53, .12) !important;
+  transform: translateY(-2px);
+}
+
+.register-page select.reg-input {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d4a72c' stroke-width='3' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.register-page input[type="date"].reg-input {
+  cursor: pointer;
+}
+
+.register-page input[type="date"].reg-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: .7;
+  transition: transform .3s var(--fx-spring), opacity .3s;
+}
+
+.register-page input[type="date"].reg-input::-webkit-calendar-picker-indicator:hover {
+  transform: scale(1.25);
+  opacity: 1;
+}
+
+.register-page .reg-input:not(:placeholder-shown):valid {
+  border-color: #2e9e5b;
+}
+
+.register-page .reg-input.error,
+.register-page .reg-input.invalid,
+.register-page .reg-input.border-error,
+.register-page .reg-input[aria-invalid="true"] {
+  border-color: #d9534f !important;
+  animation: fx-shake .5s ease-in-out;
+  box-shadow: 0 0 0 3px rgba(217, 83, 79, .15) !important;
+}
+
+.register-page .reg-field p.text-error,
+.register-page .reg-field .text-error,
+.register-page .reg-field .error-text {
+  animation: fx-fade-down .35s var(--fx-spring) both;
+}
+
+.register-page .reg-field input[type="file"] {
+  cursor: pointer;
+}
+
+.register-page input[type="checkbox"],
+.register-page input[type="radio"] {
+  accent-color: #0b2a4f;
+  cursor: pointer;
+  transition: transform .3s var(--fx-spring);
+}
+
+.register-page input[type="checkbox"]:hover,
+.register-page input[type="radio"]:hover {
+  transform: scale(1.2);
+}
+
+/* review cards & info panels in step 4 */
+.register-page .step-in .rounded-xl,
+.register-page .step-in .rounded-lg.border {
+  transition: transform .35s var(--fx-spring), box-shadow .3s, border-color .3s;
+}
+
+.register-page .step-in .rounded-xl.border:hover,
+.register-page .step-in .rounded-lg.border:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--fx-shadow-md);
+  border-color: var(--fx-gold-soft);
+}
+
+/* ---- Buttons (Next / Back / Submit) ---- */
+.register-page .reg-btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  background: linear-gradient(120deg, #0b2a4f, #14406f, #0b2a4f) !important;
+  background-size: 200% 100%;
+  color: #fff;
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  transition: transform .35s var(--fx-spring), box-shadow .35s, background-position .6s;
+}
+
+.register-page .reg-btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+}
+
+.register-page .reg-btn-primary:hover {
+  transform: translateY(-4px);
+  background-position: 100% 0;
+  box-shadow: 0 16px 32px rgba(6, 27, 53, .4), 0 0 0 3px rgba(212, 167, 44, .3);
+}
+
+.register-page .reg-btn-primary:hover::before {
+  animation: fx-shine .9s var(--fx-ease);
+}
+
+.register-page .reg-btn-primary:active {
+  transform: scale(.97);
+}
+
+.register-page .reg-btn-primary:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.register-page .reg-btn-primary .fa-arrow-right {
+  display: inline-block;
+  transition: transform .4s var(--fx-spring);
+}
+
+.register-page .reg-btn-primary:hover .fa-arrow-right {
+  transform: translateX(7px);
+}
+
+.register-page .reg-btn-primary .fa-arrow-left {
+  display: inline-block;
+  transition: transform .4s var(--fx-spring);
+}
+
+.register-page .reg-btn-primary:hover .fa-arrow-left {
+  transform: translateX(-7px);
+}
+
+/* secondary / back button next to it */
+.register-page form .flex.gap-3 > button:not(.reg-btn-primary) {
+  border-radius: 12px;
+  transition: transform .3s var(--fx-spring), background .3s, border-color .3s, box-shadow .3s;
+}
+
+.register-page form .flex.gap-3 > button:not(.reg-btn-primary):hover {
+  transform: translateY(-3px);
+  border-color: var(--fx-gold);
+  background: rgba(212, 167, 44, .1);
+  box-shadow: var(--fx-shadow-sm);
+}
+
+/* footer note chips */
+.register-page .stitch-card .border-t span {
+  transition: transform .3s var(--fx-spring), color .3s;
+}
+
+.register-page .stitch-card .border-t span:hover {
+  transform: translateY(-2px);
+  color: #a8801c;
+}
+
+.register-page .stitch-card .border-t i {
+  transition: transform .4s var(--fx-spring);
+}
+
+.register-page .stitch-card .border-t span:hover i {
+  transform: scale(1.3) rotate(-10deg);
+}
+
+/* dark + responsive */
+[data-theme="dark"] .register-page .reg-input {
+  background: #0b2036;
+  color: #fff;
+}
+
+[data-theme="dark"] .register-page .reg-label {
+  color: #f5d46a;
+}
+
+@media (max-width: 640px) {
+  .register-page .dot {
+    width: 30px;
+    height: 30px;
+  }
+  .register-page .step-in {
+    animation-name: fx-fade-up;
+  }
+}
+
+/* =====================================================================
+   V6 — SUPPORT (.support-page) & PRIVACY (.privacy-page) PAGES
+   ===================================================================== */
+
+/* ---- Page ambient backdrop ---- */
+.support-page,
+.privacy-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.support-page::before,
+.privacy-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(212, 167, 44, .09), transparent 40%),
+    radial-gradient(circle at 8% 88%, rgba(11, 42, 79, .09), transparent 45%);
+}
+
+/* Scroll progress bar glow */
+.support-page > div.fixed.top-0.left-0.h-1,
+.privacy-page > div.fixed.top-0.left-0.h-1 {
+  background: linear-gradient(90deg, var(--fx-gold), #f5d46a, var(--fx-gold)) !important;
+  background-size: 200% 100%;
+  animation: fx-gradient 3s linear infinite;
+  box-shadow: 0 0 12px var(--fx-gold);
+}
+
+/* ---- Animated Hero Navy Banner ---- */
+.support-page section.stitch-grad-anim,
+.privacy-page section.stitch-grad-anim {
+  background: linear-gradient(135deg, #041326, #0b2a4f 42%, #14406f 72%, #061b35) !important;
+  background-size: 300% 300%;
+  animation: fx-gradient 16s ease infinite;
+}
+
+.support-page section.stitch-grad-anim::after,
+.privacy-page section.stitch-grad-anim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 82%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 82%);
+}
+
+.support-page section.stitch-grad-anim > *,
+.privacy-page section.stitch-grad-anim > * {
+  z-index: 1;
+}
+
+.support-page section.stitch-grad-anim h1,
+.privacy-page section.stitch-grad-anim h1 {
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .42);
+}
+
+.support-page section.stitch-grad-anim i.a-float,
+.privacy-page section.stitch-grad-anim i.a-float {
+  transition: transform .25s ease-out;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .25));
+}
+
+.support-page section.stitch-grad-anim span.rounded-full,
+.privacy-page section.stitch-grad-anim span.rounded-full {
+  transition: transform .35s var(--fx-spring), box-shadow .3s, border-color .3s;
+}
+
+.support-page section.stitch-grad-anim span.rounded-full:hover,
+.privacy-page section.stitch-grad-anim span.rounded-full:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 18px rgba(212, 167, 44, .4);
+}
+
+/* ---- Support Search Bar ---- */
+.support-page #search {
+  border: 2px solid transparent;
+  box-shadow: 0 14px 36px rgba(4, 19, 38, .28);
+  transition: transform .35s var(--fx-ease), box-shadow .35s, border-color .3s;
+}
+
+.support-page #search:hover {
+  border-color: var(--fx-gold-soft);
+}
+
+.support-page #search:focus {
+  border-color: var(--fx-gold) !important;
+  box-shadow: 0 0 0 4px rgba(212, 167, 44, .28), 0 18px 42px rgba(4, 19, 38, .35) !important;
+  transform: translateY(-2px);
+}
+
+.support-page .relative:focus-within > .fa-magnifying-glass {
+  color: var(--fx-gold);
+  transform: scale(1.18) rotate(-8deg);
+  transition: color .3s, transform .4s var(--fx-spring);
+}
+
+/* ---- Support Cards (Contact, Quick Fixes, FAQ items, Ticket Form) ---- */
+.support-page .stitch-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(11, 42, 79, .10);
+  box-shadow: var(--fx-shadow-sm);
+  transition: transform .4s var(--fx-spring), box-shadow .4s var(--fx-ease), border-color .35s;
+}
+
+.support-page .stitch-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--fx-gold), #f5d46a, var(--fx-gold));
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity .35s;
+  animation: fx-gradient 3s linear infinite;
+}
+
+.support-page .stitch-card:hover {
+  border-color: var(--fx-gold-soft);
+  box-shadow: var(--fx-shadow-md);
+}
+
+.support-page .stitch-card:hover::before {
+  opacity: 1;
+}
+
+.support-page .stitch-card > .w-12.h-12 {
+  transition: transform .45s var(--fx-spring), box-shadow .35s, background-color .3s;
+}
+
+.support-page .stitch-card:hover > .w-12.h-12 {
+  transform: scale(1.12) rotate(-8deg);
+  box-shadow: 0 10px 22px rgba(6, 27, 53, .28), 0 0 0 3px rgba(212, 167, 44, .28);
+}
+
+.support-page .stitch-card a .fa-arrow-right {
+  transition: transform .35s var(--fx-spring);
+}
+
+.support-page .stitch-card a:hover .fa-arrow-right {
+  transform: translateX(5px);
+}
+
+/* ---- FAQ Filter Pills & Accordion ---- */
+.support-page .stitch-pill-hover {
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s var(--fx-spring), box-shadow .3s, border-color .3s, background-color .3s;
+}
+
+.support-page .stitch-pill-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--fx-shadow-sm);
+}
+
+.support-page .stitch-pill-hover:active {
+  transform: scale(.96);
+}
+
+.support-page #faq .stitch-card {
+  border-radius: 14px;
+}
+
+.support-page #faq .stitch-card:hover {
+  transform: translateX(4px);
+}
+
+.support-page #faq .stitch-card > div:last-child {
+  animation: fx-fade-up .35s var(--fx-ease) both;
+}
+
+/* ---- Support Ticket Form ---- */
+.support-page form.stitch-card {
+  border-radius: 20px;
+  border-color: rgba(212, 167, 44, .32);
+  box-shadow: 0 22px 54px rgba(6, 27, 53, .14);
+}
+
+.support-page form.stitch-card::before {
+  opacity: 1;
+  height: 4px;
+}
+
+.support-page form.stitch-card.a-shake {
+  animation: fx-shake .55s ease-in-out;
+}
+
+.support-page form.stitch-card input,
+.support-page form.stitch-card select,
+.support-page form.stitch-card textarea {
+  transition: border-color .3s, box-shadow .35s, background .3s, transform .3s var(--fx-ease);
+}
+
+.support-page form.stitch-card input:hover,
+.support-page form.stitch-card select:hover,
+.support-page form.stitch-card textarea:hover {
+  border-color: var(--fx-gold) !important;
+}
+
+.support-page form.stitch-card input:focus,
+.support-page form.stitch-card select:focus,
+.support-page form.stitch-card textarea:focus {
+  outline: none !important;
+  border-color: var(--fx-gold) !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(212, 167, 44, .22), 0 8px 22px rgba(6, 27, 53, .10) !important;
+  transform: translateY(-2px);
+}
+
+.support-page form.stitch-card select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d4a72c' stroke-width='3' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.support-page form.stitch-card .relative i {
+  transition: color .3s, transform .4s var(--fx-spring);
+}
+
+.support-page form.stitch-card .relative:focus-within > i {
+  color: var(--fx-gold);
+  transform: scale(1.2) rotate(-8deg);
+}
+
+.support-page form.stitch-card label {
+  transition: color .3s, transform .3s var(--fx-ease);
+}
+
+.support-page form.stitch-card div:focus-within > label {
+  color: #a8801c;
+}
+
+.support-page form.stitch-card button[type="submit"] {
+  background: linear-gradient(120deg, #0b2a4f, #14406f, #0b2a4f) !important;
+  background-size: 200% 100%;
+  border-radius: 12px;
+  transition: transform .35s var(--fx-spring), box-shadow .35s, background-position .6s;
+}
+
+.support-page form.stitch-card button[type="submit"]:hover {
+  transform: translateY(-3px);
+  background-position: 100% 0;
+  box-shadow: 0 14px 28px rgba(6, 27, 53, .35), 0 0 0 3px rgba(212, 167, 44, .3);
+}
+
+.support-page form.stitch-card button[type="submit"] .fa-paper-plane {
+  transition: transform .4s var(--fx-spring);
+}
+
+.support-page form.stitch-card button[type="submit"]:hover .fa-paper-plane {
+  transform: translate(4px, -3px) scale(1.15);
+}
+
+/* Support bottom CTA banner */
+.support-page main > section:last-child > .stitch-grad-anim {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(4, 19, 38, .25);
+}
+
+.support-page main > section:last-child a.border {
+  transition: transform .3s var(--fx-spring), border-color .3s, color .3s, background-color .3s;
+}
+
+.support-page main > section:last-child a.border:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, .08);
+}
+
+/* ---- Privacy Page Specifics ---- */
+.privacy-page aside > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border-color: rgba(212, 167, 44, .28);
+  box-shadow: var(--fx-shadow-md);
+}
+
+.privacy-page aside > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--fx-gold), #f5d46a, var(--fx-gold));
+  background-size: 200% 100%;
+  animation: fx-gradient 3s linear infinite;
+}
+
+.privacy-page aside nav a {
+  transition: transform .3s var(--fx-spring), background-color .25s, color .25s, border-color .25s;
+}
+
+.privacy-page aside nav a:hover {
+  transform: translateX(4px);
+}
+
+.privacy-page aside button {
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s var(--fx-spring), background-color .3s, color .3s, box-shadow .3s;
+}
+
+.privacy-page aside button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(6, 27, 53, .22);
+}
+
+.privacy-page main section[id] {
+  border-radius: 16px;
+  box-shadow: var(--fx-shadow-sm);
+  transition: transform .4s var(--fx-spring), box-shadow .4s var(--fx-ease), border-color .35s;
+}
+
+.privacy-page main section[id]::after {
+  background: linear-gradient(90deg, var(--fx-gold), #f5d46a, var(--fx-gold));
+  background-size: 200% 100%;
+  animation: fx-gradient 3s linear infinite;
+}
+
+.privacy-page main section[id] h2 > span.w-10.h-10 {
+  transition: transform .45s var(--fx-spring), box-shadow .35s;
+}
+
+.privacy-page main section[id]:hover h2 > span.w-10.h-10 {
+  transform: scale(1.12) rotate(-8deg);
+  box-shadow: 0 8px 18px rgba(6, 27, 53, .28), 0 0 0 3px rgba(212, 167, 44, .28);
+}
+
+.privacy-page #access .grid > div {
+  transition: transform .4s var(--fx-spring), box-shadow .35s, border-color .35s, background-color .3s;
+}
+
+.privacy-page #access .grid > div:hover {
+  transform: translateY(-6px);
+  border-color: var(--fx-gold);
+  box-shadow: var(--fx-shadow-md);
+}
+
+.privacy-page #access .grid > div i {
+  display: inline-block;
+  transition: transform .45s var(--fx-spring), color .3s;
+}
+
+.privacy-page #access .grid > div:hover i {
+  transform: scale(1.22) rotate(-8deg);
+  color: var(--fx-gold);
+}
+
+.privacy-page #contact a.border-2 {
+  transition: transform .3s var(--fx-spring), background-color .3s, color .3s, box-shadow .3s;
+}
+
+.privacy-page #contact a.border-2:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(6, 27, 53, .22);
+}
+
+/* Dark theme support for Support & Privacy */
+[data-theme="dark"] .support-page .stitch-card,
+[data-theme="dark"] .privacy-page aside > div,
+[data-theme="dark"] .privacy-page main section[id] {
+  background: rgba(15, 39, 66, .92);
+  border-color: rgba(212, 167, 44, .25);
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .support-page form.stitch-card input,
+[data-theme="dark"] .support-page form.stitch-card select,
+[data-theme="dark"] .support-page form.stitch-card textarea {
+  background: #0b2036;
+  color: #fff;
+}
+
+[data-theme="dark"] .privacy-page #access .grid > div {
+  background: #0b2036;
+  border-color: rgba(212, 167, 44, .25);
+}
+
+/* ---------- 27. Accessibility: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .landing-page *,
+  .landing-page *::before,
+  .landing-page *::after,
+  .login-page *,
+  .login-page *::before,
+  .login-page *::after,
+  .register-page *,
+  .register-page *::before,
+  .register-page *::after,
+  .support-page *,
+  .support-page *::before,
+  .support-page *::after,
+  .privacy-page *,
+  .privacy-page *::before,
+  .privacy-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .login-page .swap-text::after {
+    animation: none;
+  }
+  .reg-grad-anim,
+  .register-page .flex-1.grid > div:last-child,
+  .support-page section.stitch-grad-anim,
+  .privacy-page section.stitch-grad-anim {
+    animation: none !important;
+  }
+  .register-page .bar::after,
+  .reg-grad-anim .rounded-xl.bg-white\/10::before {
+    animation: none;
+  }
+}
+
+/* ---------- 28. Print ---------- */
+@media print {
+  .landing-page .stitch-header,
+  .landing-page .top-info-bar,
+  .landing-page .marquee-wrap,
+  .landing-page #toTop,
+  #e-top,
+  .landing-page #progress,
+  .landing-page #mobile-nav-drawer,
+  .support-page .stitch-header,
+  .support-page footer,
+  .support-page button[aria-label="Back to top"],
+  .support-page > div.fixed.top-0,
+  .privacy-page .stitch-header,
+  .privacy-page > div.fixed.top-0 {
+    display: none !important;
+  }
+  .login-page::before,
+  .login-grad-anim::after,
+  .register-page::before,
+  .reg-grad-anim::after,
+  .support-page::before,
+  .support-page section.stitch-grad-anim::after,
+  .privacy-page::before,
+  .privacy-page section.stitch-grad-anim::after {
+    display: none;
+  }
+  .landing-page * {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+  .landing-page .reveal,
+  .landing-page .reveal-left,
+  .landing-page .reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

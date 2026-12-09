@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../components/Toast'
 import { CollegeLogo, PrincipalPhoto, PRINCIPAL_INFO, BackHomeButton } from '../components/CollegeBrand'
+import { PublicHeader, PublicFooter } from '../components/PublicShell'
 import './Login.css'
 
 const SLOGANS = [
@@ -147,13 +148,15 @@ export default function Login() {
   }
 
   return (
-    <div className="login-page bg-slate-50 text-slate-800 min-h-screen">
-      <div className="min-h-screen grid lg:grid-cols-2">
+    <div className="login-page bg-surface-container-low text-on-surface min-h-screen flex flex-col">
+      <PublicHeader />
+
+      <div className="flex-1 grid lg:grid-cols-2">
 
         {/* ============ LEFT PANEL ============ */}
         <div className="hidden lg:flex flex-col justify-between login-grad-anim text-white p-12 relative overflow-hidden">
-          <div className="absolute -top-32 -right-32 w-96 h-96 bg-emerald-400/20 blur-3xl a-blob pointer-events-none"></div>
-          <div className="absolute -bottom-32 -left-24 w-96 h-96 bg-cyan-400/20 blur-3xl a-blob pointer-events-none"></div>
+          <div className="absolute -top-32 -right-32 w-96 h-96 bg-secondary/15 blur-3xl a-blob pointer-events-none"></div>
+          <div className="absolute -bottom-32 -left-24 w-96 h-96 bg-primary-container/50 blur-3xl a-blob pointer-events-none"></div>
 
           {/* Animated rising particles */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -180,12 +183,12 @@ export default function Login() {
           <div className="relative a-left space-y-5">
             <BackHomeButton variant="glass" />
             <div className="flex items-center gap-3">
-              <Link to="/" className="rounded-xl border border-white/25 logo-ring shadow-md block">
+              <Link to="/" className="rounded-xl border border-secondary/50 logo-ring shadow-md block">
                 <CollegeLogo className="w-12 h-12 rounded-xl" />
               </Link>
               <div>
-                <div className="font-bold text-lg leading-tight">Govt. Graduate College of Commerce</div>
-                <div className="text-xs text-emerald-200">
+                <div className="font-bold text-lg leading-tight font-headline">Govt. Graduate College of Commerce</div>
+                <div className="text-xs text-secondary font-medium">
                   <i className="fa-solid fa-location-dot mr-1"></i>Kamoke, Gujranwala
                 </div>
               </div>
@@ -193,91 +196,91 @@ export default function Login() {
           </div>
 
           <div className="relative a-up" style={{ animationDelay: '.2s' }}>
-            <span className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-xs font-semibold mb-4 border border-white/15">
+            <span className="inline-flex items-center gap-2 px-3 py-1 bg-primary-container/90 rounded-full text-xs font-semibold mb-4 border border-secondary/40 text-secondary">
               <i className="fa-solid fa-building-columns"></i>Higher Education Department Punjab
             </span>
-            <h2 className="text-4xl font-extrabold leading-tight">
-              Welcome to the College Academic Portal.
+            <h2 className="text-4xl font-extrabold leading-tight font-display">
+              Welcome to the College <span className="stitch-text-gold-shimmer">Academic Portal.</span>
             </h2>
-            <p className="mt-2 text-emerald-200 font-semibold h-6">
+            <p className="mt-2 text-secondary font-semibold h-6">
               <span className="swap-text inline-block">{SLOGANS[sloganIdx]}</span>
             </p>
-            <p className="mt-3 text-emerald-100 text-sm max-w-md leading-relaxed">
+            <p className="mt-3 text-on-primary/85 text-sm max-w-md leading-relaxed">
               Manage BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), and D.Com &amp; DIT (Punjab Board of Technical Education, Lahore) students, lecture attendance, timetable, and campus notices.
             </p>
 
             <div className="mt-8 grid grid-cols-2 gap-3 max-w-md">
-              <div className="bg-white/10 border border-white/15 rounded-xl p-3 hover:bg-white/20 transition a-zoom backdrop-blur-sm" style={{ animationDelay: '.4s' }}>
-                <i className="fa-solid fa-clipboard-check fa-beat mb-1 text-emerald-300"></i>
+              <div className="bg-white/10 border border-white/15 hover:border-secondary/60 rounded-xl p-3.5 hover:bg-white/15 transition a-zoom backdrop-blur-sm" style={{ animationDelay: '.4s' }}>
+                <i className="fa-solid fa-clipboard-check fa-beat mb-1.5 text-secondary"></i>
                 <div className="text-sm font-semibold">Attendance</div>
-                <div className="text-[11px] text-emerald-100">Lecture-wise records</div>
+                <div className="text-[11px] text-on-primary/80">Lecture-wise records</div>
               </div>
-              <div className="bg-white/10 border border-white/15 rounded-xl p-3 hover:bg-white/20 transition a-zoom backdrop-blur-sm" style={{ animationDelay: '.5s' }}>
-                <i className="fa-solid fa-calendar-days fa-bounce mb-1 text-emerald-300"></i>
+              <div className="bg-white/10 border border-white/15 hover:border-secondary/60 rounded-xl p-3.5 hover:bg-white/15 transition a-zoom backdrop-blur-sm" style={{ animationDelay: '.5s' }}>
+                <i className="fa-solid fa-calendar-days fa-bounce mb-1.5 text-secondary"></i>
                 <div className="text-sm font-semibold">Timetable</div>
-                <div className="text-[11px] text-emerald-100">Periods & rooms</div>
+                <div className="text-[11px] text-on-primary/80">Periods & rooms</div>
               </div>
-              <div className="bg-white/10 border border-white/15 rounded-xl p-3 hover:bg-white/20 transition a-zoom backdrop-blur-sm" style={{ animationDelay: '.6s' }}>
-                <i className="fa-solid fa-graduation-cap fa-fade mb-1 text-emerald-300"></i>
+              <div className="bg-white/10 border border-white/15 hover:border-secondary/60 rounded-xl p-3.5 hover:bg-white/15 transition a-zoom backdrop-blur-sm" style={{ animationDelay: '.6s' }}>
+                <i className="fa-solid fa-graduation-cap fa-fade mb-1.5 text-secondary"></i>
                 <div className="text-sm font-semibold">Enrollment</div>
-                <div className="text-[11px] text-emerald-100">BS & Intermediate</div>
+                <div className="text-[11px] text-on-primary/80">BS & Intermediate</div>
               </div>
-              <div className="bg-white/10 border border-white/15 rounded-xl p-3 hover:bg-white/20 transition a-zoom backdrop-blur-sm" style={{ animationDelay: '.7s' }}>
-                <i className="fa-solid fa-bullhorn fa-shake mb-1 text-emerald-300"></i>
+              <div className="bg-white/10 border border-white/15 hover:border-secondary/60 rounded-xl p-3.5 hover:bg-white/15 transition a-zoom backdrop-blur-sm" style={{ animationDelay: '.7s' }}>
+                <i className="fa-solid fa-bullhorn fa-shake mb-1.5 text-secondary"></i>
                 <div className="text-sm font-semibold">Notices</div>
-                <div className="text-[11px] text-emerald-100">Official announcements</div>
+                <div className="text-[11px] text-on-primary/80">Official announcements</div>
               </div>
             </div>
 
             <div className="mt-8 flex gap-8 text-center max-w-md">
               <div>
-                <div className="text-2xl font-extrabold">{counts.programs}</div>
-                <div className="text-[11px] text-emerald-200">Programs</div>
+                <div className="text-2xl font-extrabold text-secondary font-display">{counts.programs}</div>
+                <div className="text-[11px] text-on-primary/80">Programs</div>
               </div>
               <div>
-                <div className="text-2xl font-extrabold">{counts.semesters}</div>
-                <div className="text-[11px] text-emerald-200">Semesters</div>
+                <div className="text-2xl font-extrabold text-secondary font-display">{counts.semesters}</div>
+                <div className="text-[11px] text-on-primary/80">Semesters</div>
               </div>
               <div>
-                <div className="text-2xl font-extrabold">{counts.shifts}</div>
-                <div className="text-[11px] text-emerald-200">Shifts</div>
+                <div className="text-2xl font-extrabold text-secondary font-display">{counts.shifts}</div>
+                <div className="text-[11px] text-on-primary/80">Shifts</div>
               </div>
               <div>
-                <div className="text-2xl font-extrabold">{counts.roles}</div>
-                <div className="text-[11px] text-emerald-200">User Roles</div>
+                <div className="text-2xl font-extrabold text-secondary font-display">{counts.roles}</div>
+                <div className="text-[11px] text-on-primary/80">User Roles</div>
               </div>
             </div>
 
-            <div className="mt-7 max-w-md bg-white/10 border border-white/20 rounded-2xl p-3.5 flex items-center gap-3.5 backdrop-blur-sm">
-              <PrincipalPhoto className="w-14 h-14 rounded-xl border-2 border-white/40 shadow" />
+            <div className="mt-7 max-w-md bg-white/10 border border-secondary/35 rounded-2xl p-3.5 flex items-center gap-3.5 backdrop-blur-sm">
+              <PrincipalPhoto className="w-14 h-14 rounded-xl border-2 border-secondary/60 shadow" />
               <div className="min-w-0 flex-1">
-                <div className="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">
+                <div className="text-[11px] uppercase tracking-wider text-secondary font-semibold">
                   {PRINCIPAL_INFO.designation}
                 </div>
                 <div className="text-base font-bold text-white truncate">
                   {PRINCIPAL_INFO.name}
                 </div>
-                <div className="text-xs text-emerald-100/90 truncate">
+                <div className="text-xs text-on-primary/85 truncate">
                   {PRINCIPAL_INFO.college}
                 </div>
               </div>
-              <CollegeLogo className="w-10 h-10 rounded-lg border border-white/30" />
+              <CollegeLogo className="w-10 h-10 rounded-lg border border-secondary/40" />
             </div>
           </div>
 
-          <div className="relative text-xs text-emerald-200/80 flex items-center justify-between">
+          <div className="relative text-xs text-on-primary/75 flex items-center justify-between">
             <span>© 2026 Govt. Graduate College of Commerce, Kamoke — Student Information System</span>
-            <span><i className="fa-solid fa-shield-halved mr-1"></i>Secure</span>
+            <span className="text-secondary"><i className="fa-solid fa-shield-halved mr-1"></i>Secure</span>
           </div>
         </div>
 
         {/* ============ RIGHT: FORM ============ */}
-        <div className="flex items-center justify-center p-6 lg:p-12 bg-slate-50 relative overflow-hidden">
-          <div className="absolute -top-20 -right-20 w-72 h-72 bg-emerald-100 a-blob blur-2xl lg:hidden pointer-events-none"></div>
+        <div className="flex items-center justify-center p-6 lg:p-12 bg-surface-container-low relative overflow-hidden">
+          <div className="absolute -top-20 -right-20 w-72 h-72 bg-secondary/15 a-blob blur-2xl lg:hidden pointer-events-none"></div>
 
           <form
             onSubmit={handleSubmit}
-            className={`w-full max-w-md bg-white border border-slate-200 rounded-2xl p-8 shadow-lg relative a-zoom ${shake ? 'a-shake' : ''
+            className={`w-full max-w-md stitch-card p-8 relative a-zoom ${shake ? 'a-shake' : ''
               }`}
             noValidate
           >
@@ -285,23 +288,23 @@ export default function Login() {
               <BackHomeButton />
               <div className="flex items-center gap-2.5">
                 <Link to="/" className="block">
-                  <CollegeLogo className="w-10 h-10 rounded-lg border border-emerald-100 shadow-sm" />
+                  <CollegeLogo className="w-10 h-10 rounded-lg border border-primary/15 shadow-sm" />
                 </Link>
                 <div>
-                  <div className="font-bold text-sm text-slate-800">GGCC Kamoke</div>
-                  <div className="text-[11px] text-slate-500">Principal: {PRINCIPAL_INFO.name}</div>
+                  <div className="font-bold text-sm text-primary">GGCC Kamoke</div>
+                  <div className="text-[11px] text-on-surface-variant">Principal: {PRINCIPAL_INFO.name}</div>
                 </div>
               </div>
             </div>
 
-            <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 grid place-items-center text-2xl mb-4 a-float shadow-sm overflow-hidden border border-emerald-100">
-              <CollegeLogo className="w-14 h-14 rounded-2xl" />
+            <div className="w-14 h-14 rounded-xl bg-primary/5 text-primary grid place-items-center text-2xl mb-4 a-float shadow-sm overflow-hidden border border-secondary/50">
+              <CollegeLogo className="w-14 h-14 rounded-xl" />
             </div>
-            <h1 className="text-2xl font-bold text-slate-900">Sign in</h1>
-            <p className="text-sm text-slate-500 mt-1">Please enter your college email and password.</p>
+            <h1 className="text-2xl font-bold text-primary font-headline">Sign in</h1>
+            <p className="text-sm text-on-surface-variant mt-1">Please enter your college email and password.</p>
 
             {/* Role selector */}
-            <div className="mt-5 grid grid-cols-3 gap-2 p-1 bg-slate-100 rounded-xl" id="roles">
+            <div className="mt-5 grid grid-cols-3 gap-2 p-1 bg-surface-container rounded-xl border border-primary/10" id="roles">
               <button
                 type="button"
                 onClick={() => handleRoleSelect('admin')}
@@ -367,7 +370,7 @@ export default function Login() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute top-3 right-3 text-slate-400 hover:text-emerald-700"
+                    className="absolute top-3 right-3 text-slate-400 hover:text-primary"
                     title={showPassword ? 'Hide password' : 'Show password'}
                   >
                     <i className={`fa-solid ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
@@ -386,21 +389,21 @@ export default function Login() {
               </div>
 
               <div className="flex items-center justify-between text-sm">
-                <label className="flex items-center gap-2 text-slate-600 cursor-pointer">
+                <label className="flex items-center gap-2 text-on-surface-variant cursor-pointer">
                   <input
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="accent-emerald-700 w-4 h-4 rounded"
+                    className="accent-primary w-4 h-4 rounded"
                   />
                   Remember me
                 </label>
                 <button
                   type="button"
                   onClick={() => setForgotModalOpen(true)}
-                  className="text-emerald-700 font-semibold hover:underline"
+                  className="text-primary font-semibold hover:text-secondary transition"
                 >
-                  <i className="fa-solid fa-key mr-1"></i>Forgot password?
+                  <i className="fa-solid fa-key text-secondary mr-1"></i>Forgot password?
                 </button>
               </div>
 
@@ -415,42 +418,44 @@ export default function Login() {
                   </span>
                 ) : (
                   <span>
-                    <i className="fa-solid fa-right-to-bracket mr-2"></i>Sign In
+                    <i className="fa-solid fa-right-to-bracket text-secondary mr-2"></i>Sign In
                   </span>
                 )}
               </button>
             </div>
 
-            <div className="text-sm text-slate-500 mt-6 text-center">
+            <div className="text-sm text-on-surface-variant mt-6 text-center">
               New student?{' '}
-              <Link to="/register" className="text-emerald-700 font-semibold hover:underline">
-                <i className="fa-solid fa-user-plus mr-1"></i>Create an account
+              <Link to="/register" className="text-primary font-bold hover:text-secondary transition">
+                <i className="fa-solid fa-user-plus text-secondary mr-1"></i>Create an account
               </Link>
             </div>
 
             {/* Help / security */}
-            <div className="mt-5 pt-4 border-t border-slate-100 text-[11px] text-slate-500 space-y-1.5">
+            <div className="mt-5 pt-4 border-t border-outline-variant/40 text-[11px] text-on-surface-variant space-y-1.5">
               <div>
-                <i className="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>Access is role-based. Never share your password with anyone.
+                <i className="fa-solid fa-shield-halved text-secondary mr-1.5"></i>Access is role-based. Never share your password with anyone.
               </div>
               <div>
-                <i className="fa-solid fa-circle-question text-emerald-600 mr-1"></i>Trouble signing in? Contact the college office (Mon–Sat, 8:00 AM – 2:00 PM).
+                <i className="fa-solid fa-circle-question text-secondary mr-1.5"></i>Trouble signing in? Contact the college office (Mon–Sat, 8:00 AM – 2:00 PM).
               </div>
               <div className="flex flex-wrap gap-x-4 pt-1">
-                <Link to="/" className="hover:text-emerald-700 font-medium">
-                  <i className="fa-solid fa-house mr-1"></i>College Home
+                <Link to="/" className="hover:text-primary font-semibold">
+                  <i className="fa-solid fa-house text-secondary mr-1"></i>College Home
                 </Link>
-                <Link to="/privacy" className="hover:text-emerald-700">
-                  <i className="fa-solid fa-lock mr-1"></i>Privacy
+                <Link to="/privacy" className="hover:text-primary">
+                  <i className="fa-solid fa-lock text-secondary mr-1"></i>Privacy
                 </Link>
-                <Link to="/support" className="hover:text-emerald-700">
-                  <i className="fa-solid fa-headset mr-1"></i>Support
+                <Link to="/support" className="hover:text-primary">
+                  <i className="fa-solid fa-headset text-secondary mr-1"></i>Support
                 </Link>
               </div>
             </div>
           </form>
         </div>
       </div>
+
+      <PublicFooter />
 
       {/* Forgot password modal */}
       {forgotModalOpen && (
@@ -459,22 +464,22 @@ export default function Login() {
           onClick={() => setForgotModalOpen(false)}
         >
           <div
-            className="bg-white rounded-2xl p-6 w-full max-w-sm a-zoom shadow-2xl border border-slate-200"
+            className="bg-white rounded-xl p-6 w-full max-w-sm a-zoom shadow-2xl border border-primary/15"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-3">
-              <h3 className="font-bold text-lg text-slate-800">
-                <i className="fa-solid fa-key text-emerald-700 mr-2"></i>Reset password
+              <h3 className="font-bold text-lg text-primary font-headline">
+                <i className="fa-solid fa-key text-secondary mr-2"></i>Reset password
               </h3>
               <button
                 type="button"
                 onClick={() => setForgotModalOpen(false)}
-                className="text-slate-400 hover:text-slate-700 p-1"
+                className="text-slate-400 hover:text-primary p-1"
               >
                 <i className="fa-solid fa-xmark text-lg"></i>
               </button>
             </div>
-            <p className="text-sm text-slate-500 mb-3">
+            <p className="text-sm text-on-surface-variant mb-3">
               Enter your college email and the administration office will help you reset your password.
             </p>
             <form onSubmit={handleSendReset}>
@@ -490,7 +495,7 @@ export default function Login() {
                 />
               </div>
               <button type="submit" className="login-btn-primary w-full mt-4">
-                <i className="fa-solid fa-paper-plane mr-2"></i>Send reset request
+                <i className="fa-solid fa-paper-plane text-secondary mr-2"></i>Send reset request
               </button>
             </form>
           </div>
@@ -502,10 +507,10 @@ export default function Login() {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`toast-slide flex items-center gap-2 text-white text-sm px-4 py-3 rounded-xl shadow-lg pointer-events-auto ${t.color === 'rose' ? 'bg-rose-600' : 'bg-emerald-700'
+            className={`toast-slide flex items-center gap-2 text-white text-sm px-4 py-3 rounded-xl shadow-lg pointer-events-auto border ${t.color === 'rose' ? 'bg-rose-600 border-rose-400' : 'bg-primary border-secondary'
               }`}
           >
-            <i className={`fa-solid ${t.icon}`}></i>
+            <i className={`fa-solid ${t.icon} ${t.color === 'rose' ? '' : 'text-secondary'}`}></i>
             <span>{t.msg}</span>
           </div>
         ))}

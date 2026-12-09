@@ -2,25 +2,133 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
-html, body, #root { height: 100%; }
-body {
-  margin: 0; font-family: 'Outfit', system-ui, -apple-system, sans-serif;
-  background: linear-gradient(180deg, #f7f9fc 0%, #eef2f9 100%);
-  color: #0f172a;
+:root {
+  color-scheme: light;
+  --ggcc-primary: #061B35;
+  --ggcc-primary-container: #1E314C;
+  --ggcc-secondary: #E8B52D;
+  --ggcc-secondary-container: #FFDF9A;
+  --ggcc-surface: #FFFFFF;
+  --ggcc-surface-low: #F5F5F5;
+  --ggcc-ink: #1B1B1E;
+  --ggcc-muted: #44474D;
+  --ggcc-outline: #C4C6CE;
+  --ggcc-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
 }
-* { box-sizing: border-box; }
-.scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
-.scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  background: #F5F5F5;
+  color: #1B1B1E;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Red Hat Text', 'Instrument Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}
+
+/* Shared Stitch Header & Card Utilities across all pages */
+.stitch-header {
+  background: #061B35;
+  color: #FFFFFF;
+  box-shadow: 0 4px 20px rgba(6, 27, 53, 0.22);
+}
+
+.stitch-nav-link {
+  position: relative;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid transparent;
+  color: rgba(255, 255, 255, 0.9);
+  transition: color 0.2s var(--ggcc-ease), border-color 0.2s var(--ggcc-ease);
+}
+
+.stitch-nav-link:hover {
+  color: #E8B52D;
+}
+
+.stitch-nav-link.is-active {
+  color: #FFFFFF;
+  border-bottom-color: #E8B52D;
+}
+
+.stitch-grad-anim {
+  background: linear-gradient(115deg, #041326, #061B35, #1E314C, #061B35);
+  background-size: 250% 250%;
+  animation: ggcc-stitch-grad 14s ease infinite;
+}
+
+@keyframes ggcc-stitch-grad {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.stitch-card {
+  border: 1px solid rgba(6, 27, 53, 0.1);
+  border-radius: 0.75rem;
+  background: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(6, 27, 53, 0.05);
+  transition:
+    transform 0.25s var(--ggcc-ease),
+    box-shadow 0.25s var(--ggcc-ease),
+    border-color 0.25s ease;
+}
+
+.stitch-card:hover {
+  border-color: rgba(232, 181, 45, 0.65);
+  box-shadow: 0 14px 28px rgba(6, 27, 53, 0.09);
+}
+
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition disabled:opacity-50 disabled:cursor-not-allowed; }
-  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-sm; }
-  .btn-outline { @apply btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-50; }
-  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
-  .input { @apply w-full px-3 py-2 rounded-lg border border-slate-200 bg-white focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none text-sm; }
-  .card { @apply bg-white rounded-2xl border border-slate-200 shadow-sm; }
-  .label { @apply block text-xs font-medium text-slate-600 mb-1; }
-  .table th { @apply text-left text-xs uppercase tracking-wider text-slate-500 font-semibold py-3 px-3; }
-  .table td { @apply py-3 px-3 text-sm text-slate-700 border-t border-slate-100; }
-  .badge { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-on-primary hover:bg-primary-container shadow-sm;
+  }
+  .btn-gold {
+    @apply btn bg-secondary text-on-secondary hover:bg-secondary-container font-bold shadow-sm;
+  }
+  .btn-outline {
+    @apply btn bg-white text-primary border border-primary/25 hover:bg-primary hover:text-white;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  .input {
+    @apply w-full px-3 py-2 rounded-lg border border-outline-variant bg-white focus:border-primary focus:ring-2 focus:ring-secondary/40 outline-none text-sm;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-primary/10 shadow-sm;
+  }
+  .label {
+    @apply block text-xs font-medium text-on-surface-variant mb-1;
+  }
+  .table th {
+    @apply text-left text-xs uppercase tracking-wider text-on-primary font-semibold py-3 px-3 bg-primary;
+  }
+  .table td {
+    @apply py-3 px-3 text-sm text-on-surface border-t border-outline-variant/40;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
 }

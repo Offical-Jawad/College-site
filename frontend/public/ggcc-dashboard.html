@@ -144,7 +144,7 @@
               <div class="tile"><i class="fa-solid fa-graduation-cap"></i></div>
               <div>
                 <div class="label">Students Enrolled</div>
-                <div class="value" data-count="14">0</div>
+                <div class="value" data-count="0">0</div>
               </div>
             </div>
           </article>
@@ -153,7 +153,7 @@
               <div class="tile"><i class="fa-solid fa-users"></i></div>
               <div>
                 <div class="label">Faculty &amp; Teachers</div>
-                <div class="value" data-count="3">0</div>
+                <div class="value" data-count="0">0</div>
               </div>
             </div>
           </article>
@@ -162,7 +162,7 @@
               <div class="tile"><i class="fa-solid fa-school"></i></div>
               <div>
                 <div class="label">Programs &amp; Years</div>
-                <div class="value" data-count="8">0</div>
+                <div class="value" data-count="0">0</div>
               </div>
             </div>
           </article>
@@ -171,7 +171,7 @@
               <div class="tile"><i class="fa-solid fa-layer-group"></i></div>
               <div>
                 <div class="label">Active Sections</div>
-                <div class="value" data-count="12">0</div>
+                <div class="value" data-count="0">0</div>
               </div>
             </div>
           </article>
@@ -189,7 +189,7 @@
               <div class="tile"><i class="fa-solid fa-bullhorn"></i></div>
               <div>
                 <div class="label">College Notices</div>
-                <div class="value" data-count="3">0</div>
+                <div class="value" data-count="0">0</div>
               </div>
             </div>
           </article>
@@ -290,27 +290,7 @@
             <div class="panel reveal" style="--i:2">
               <div class="panel-title"><i class="fa-solid fa-bullhorn"></i>Recent Notices</div>
               <div class="notice-list">
-                <article class="notice" data-p="normal">
-                  <div class="n-ico"><i class="fa-solid fa-champagne-glasses"></i></div>
-                  <div><b>Orientation Ceremony for 1st Year Freshmen</b>
-                    <div class="meta"><i class="fa-regular fa-calendar"></i>Nov 18, 2026<span class="badge"
-                        data-s="normal">Normal</span></div>
-                  </div>
-                </article>
-                <article class="notice" data-p="high">
-                  <div class="n-ico"><i class="fa-solid fa-user-check"></i></div>
-                  <div><b>2nd Year Class Commencement &amp; Roll Call Schedule</b>
-                    <div class="meta"><i class="fa-regular fa-calendar"></i>Nov 18, 2026<span class="badge"
-                        data-s="high"><i class="fa-solid fa-triangle-exclamation"></i>High</span></div>
-                  </div>
-                </article>
-                <article class="notice" data-p="urgent">
-                  <div class="n-ico"><i class="fa-solid fa-door-open"></i></div>
-                  <div><b>Admissions Open: BSIT, ADP Commerce (UOG), I.Com (BISE), D.Com &amp; DIT (PBTE)</b>
-                    <div class="meta"><i class="fa-regular fa-calendar"></i>Nov 18, 2026<span class="badge"
-                        data-s="urgent"><i class="fa-solid fa-circle-exclamation"></i>Urgent</span></div>
-                  </div>
-                </article>
+                <p class="muted" style="padding:1rem;text-align:center">No notices posted yet.</p>
               </div>
               <div class="panel-foot"><a class="btn btn-outline btn-sm" href="/app/notices">View all notices <i
                     class="fa-solid fa-arrow-right"></i></a></div>
@@ -372,22 +352,7 @@
       (function step(t) { const p = Math.min((t - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
     }
 
-    /* =============== Attendance viewer (sample data) =============== */
-    const D = '2026-11-18', T = 'Prof. Muhammad Tariq', P = 'Principal / Admin';
-    const records = [
-      [D, 'ADP-2025-001', 'Zain Ul Abideen', 'ADP Commerce (Semester 1)', 'late', T],
-      [D, 'BSIT-2024-001', 'Fatima Noor', 'BSIT (Semester 3)', 'present', T],
-      [D, 'BSIT-2025-001', 'Muhammad Ali Ahmad', 'BSIT (Semester 1)', 'present', T],
-      [D, 'BSIT-2025-002', 'Hamza Khan', 'BSIT (Semester 1)', 'leave', T],
-      [D, 'DEMO-001', 'Alice Smith (Demo Student)', 'I.Com (1st Year)', 'leave', P],
-      [D, 'ICOM-1st-001', 'Muhammad Bilal Hassan', 'I.Com (1st Year)', 'present', P],
-      [D, 'ICOM-1st-002', 'Saad Ali Cheema', 'I.Com (1st Year)', 'late', P],
-      [D, 'ICOM-1st-003', 'Abdullah Tariq', 'I.Com (1st Year)', 'present', P],
-      [D, 'ICOM-2nd-001', 'Danish Malik', 'I.Com (2nd Year)', 'leave', T],
-      [D, 'ICOM-2nd-002', 'Faisal Ur Rehman', 'I.Com (2nd Year)', 'present', T],
-      [D, 'DCOM-P1-001', 'Ahmad Raza', 'D.Com (Part 1 (Annual))', 'late', T],
-      [D, 'DIT-2025-001', 'Shahid Mehmood', 'DIT (Semester 1)', 'present', T]
-    ];
+    const D = '', records = [];
     const STATUS = { present: ['fa-circle-check', 'Present'], absent: ['fa-circle-xmark', 'Absent'], late: ['fa-clock', 'Late'], leave: ['fa-circle-exclamation', 'Leave'] };
     $('fDate').value = TODAY;
     $('todayCount').dataset.count = records.filter(r => r[0] === TODAY).length;
@@ -414,11 +379,12 @@
     renderViewer();
 
     /* =============== Chart (animated SVG, colors from CSS variables) =============== */
-    const chartData = [{ d: 'Nov 16', p: 7, a: 2, l: 1 }, { d: 'Nov 17', p: 7, a: 2, l: 2 }, { d: 'Nov 18', p: 6, a: 0, l: 3 }];
+    const chartData = [];
     const series = [{ k: 'p', name: 'Present', c: 'var(--ok)' }, { k: 'a', name: 'Absent', c: 'var(--bad)' }, { k: 'l', name: 'Late', c: 'var(--warn)' }];
     const hidden = new Set();
     function drawChart() {
       const W = 640, H = 270, L = 40, R = 24, T = 14, B = 40, max = 8, n = chartData.length;
+      if (!n) { $('chart').innerHTML = ''; return; }
       const x = i => L + (W - L - R) * i / (n - 1), y = v => T + (H - T - B) * (1 - v / max);
       const smooth = k => chartData.map((p, i) => {
         if (!i) return `M${x(0)},${y(p[k])}`;

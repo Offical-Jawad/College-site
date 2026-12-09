@@ -1,0 +1,139 @@
+/* ==========================================================
+   GGCC Kamoke — Responsive Mobile Fixes (<= 640px)
+   Imported AFTER Landing.css and LandingEnhancement.css in Landing.jsx.
+   ========================================================== */
+
+@media (max-width: 640px) {
+  html,
+  body {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .landing-page {
+    overflow-x: hidden;
+  }
+
+  .landing-page img {
+    max-width: 100%;
+  }
+
+  /* Top info bar */
+  .landing-page .top-info-bar > div {
+    padding: 0.4rem 1rem !important;
+    gap: 0.2rem 0.9rem !important;
+    font-size: 11px;
+  }
+
+  /* Sticky Navy Header */
+  .landing-page header.stitch-header > div {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .landing-page header.stitch-header .brand-title {
+    font-size: 0.88rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .landing-page header.stitch-header .brand-subtitle {
+    font-size: 10px !important;
+  }
+
+  /* Marquee */
+  .landing-page .marquee-wrap .marquee-track {
+    font-size: 12px;
+  }
+
+  /* Hero section */
+  .landing-page section#home > .relative {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  .landing-page section#home h1 {
+    font-size: 1.95rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .landing-page section#home #hero-features {
+    gap: 0.75rem;
+  }
+
+  .landing-page section#home #hero-features > a:last-child {
+    grid-column: span 2;
+  }
+
+  .landing-page section#home .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .landing-page section#home .hero-actions a,
+  .landing-page section#home .hero-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Section headings */
+  .landing-page section h2 {
+    font-size: 1.55rem !important;
+    line-height: 1.28 !important;
+  }
+
+  /* Program tabs: horizontal scroll strip on small mobile */
+  .landing-page #programs .program-tabs-row {
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.35rem;
+    margin-left: -1rem;
+    margin-right: -1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .landing-page #programs .program-tabs-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .landing-page #programs .tab-btn {
+    white-space: nowrap;
+    flex: 0 0 auto;
+    font-size: 0.82rem !important;
+    padding: 0.5rem 0.9rem !important;
+  }
+
+  /* Principal */
+  .landing-page #principal .principal-contact-pills > * {
+    width: 100%;
+    justify-content: center;
+    word-break: break-word;
+  }
+
+  /* Contact form inputs: prevent iOS zoom */
+  .landing-page #contact input,
+  .landing-page #contact textarea {
+    font-size: 16px !important;
+  }
+
+  /* Back to top */
+  .landing-page #toTop {
+    width: 2.7rem !important;
+    height: 2.7rem !important;
+    bottom: 1rem !important;
+    right: 1rem !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .landing-page section#home h1 {
+    font-size: 1.65rem !important;
+  }
+
+  .landing-page header.stitch-header .brand-subtitle {
+    display: none;
+  }
+}

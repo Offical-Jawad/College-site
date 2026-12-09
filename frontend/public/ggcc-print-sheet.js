@@ -53,8 +53,6 @@
       : (o.date ? fmtDate(o.date) : '—');
     var program  = o.program  || uniq(rows.map(function (r) { return r.program;  })).join(', ') || 'All Programs';
     var semester = o.semester || uniq(rows.map(function (r) { return r.semester; })).join(', ') || '—';
-    var section  = o.section  || uniq(rows.map(function (r) { return r.section;  })).join(', ') || '—';
-    var pct = n ? Math.round(cnt('present') / n * 100) : 0;
     var printedOn = new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 
     var cols = 6 + (multiDate ? 1 : 0);
@@ -128,7 +126,7 @@
     var cleanup = function () { setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 300); };
     var go = function () {
       try { f.contentWindow.onafterprint = cleanup; f.contentWindow.focus(); f.contentWindow.print(); }
-      catch (e) { cleanup(); }
+      catch { cleanup(); }
       setTimeout(cleanup, 120000);      // safety net
     };
     if (d.readyState === 'complete') setTimeout(go, 200); else f.onload = function () { setTimeout(go, 200); };

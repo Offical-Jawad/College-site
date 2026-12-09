@@ -10,10 +10,15 @@ export default function Attendance() {
   const toast = useToast()
   const canMark = ['admin', 'teacher', 'staff'].includes(user.role)
   const [classes, setClasses] = useState([])
+  const [subjects, setSubjects] = useState([])
   const [classId, setClassId] = useState('')
+  const [sectionId, setSectionId] = useState('')
+  const [subjectId, setSubjectId] = useState('')
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10))
   const [students, setStudents] = useState([])
   const [marks, setMarks] = useState({})
+  const [alreadyMarkedCount, setAlreadyMarkedCount] = useState(0)
+  const [preventDuplicate, setPreventDuplicate] = useState(false)
   const [records, setRecords] = useState([])
   const [loading, setLoading] = useState(false)
 
@@ -22,9 +27,11 @@ export default function Attendance() {
   const [printType, setPrintType] = useState('marked') // 'marked' | 'blank'
   const [teacher, setTeacher] = useState(() => {
     try {
-      return localStorage.getItem('ggcc-teacher') || 'Prof. Muhammad Tariq'
+      const saved = localStorage.getItem('ggcc-teacher')
+      if (saved && saved !== 'Prof. Muhammad Tariq') return saved
+      return user?.name || 'Principal / Admin GGCC Kamoke'
     } catch {
-      return 'Prof. Muhammad Tariq'
+      return user?.name || 'Principal / Admin GGCC Kamoke'
     }
   })
   const [otherTeacher, setOtherTeacher] = useState('')
@@ -37,46 +44,77 @@ export default function Attendance() {
   const iframeRef = useRef(null)
 
   useEffect(() => {
-    if (canMark) api.get('/classes').then(r => setClasses(r.data))
-  }, [])
+    if (canMark) api.get('/classes').then((r) => setClasses(r.data || []))
+  }, [canMark])
 
-  async function loadStudents() {
+  useEffect(() => {
+    if (canMark && classId) {
+      api.get(`/classes/${classId}/subjects`).then((r) => setSubjects(r.data || [])).catch(() => setSubjects([]))
+    } else {
+      setSubjects([])
+    }
+  }, [canMark, classId])
+
+  const loadStudents = useCallback(async () => {
     if (!classId) return
     setLoading(true)
     try {
-      const { data: studs } = await api.get(`/students?class_id=${classId}`)
-      setStudents(studs)
-      const { data: att } = await api.get(`/attendance?class_id=${classId}&date=${date}`)
+      const sq = new URLSearchParams({ class_id: classId })
+      if (sectionId) sq.set('section_id', sectionId)
+      const { data: studs } = await api.get(`/students?${sq}`)
+      const list = Array.isArray(studs) ? studs : (studs.data || [])
+      setStudents(list)
+
+      const aq = new URLSearchParams({ class_id: classId, date, subject_id: subjectId || 'daily' })
+      if (sectionId) aq.set('section_id', sectionId)
+      const { data: att } = await api.get(`/attendance?${aq}`)
+      const attList = Array.isArray(att) ? att : (att.data || [])
+
       const m = {}
-      att.forEach(a => { m[a.student_id] = { status: a.status, remarks: a.remarks || '' } })
-      studs.forEach(s => { if (!m[s.id]) m[s.id] = { status: 'present', remarks: '' } })
+      let existingCnt = 0
+      attList.forEach((a) => {
+        existingCnt++
+        m[a.student_id] = { status: a.status, remarks: a.remarks || '' }
+      })
+      setAlreadyMarkedCount(existingCnt)
+      list.forEach((s) => {
+        if (!m[s.id]) m[s.id] = { status: 'present', remarks: '' }
+      })
       setMarks(m)
     } catch {
       toast.error('Failed to load class attendance')
     } finally {
       setLoading(false)
     }
-  }
+  }, [classId, sectionId, subjectId, date, toast])
 
   useEffect(() => {
     if (canMark && classId) loadStudents()
-  }, [classId, date])
+  }, [canMark, classId, loadStudents])
 
   useEffect(() => {
-    if (user.role === 'student') api.get('/attendance').then(r => setRecords(r.data))
-  }, [])
+    if (user.role === 'student') api.get('/attendance').then((r) => setRecords(Array.isArray(r.data) ? r.data : (r.data?.data || [])))
+  }, [user.role])
 
   async function submit() {
-    const recs = students.map(s => ({
+    const recs = students.map((s) => ({
       student_id: s.id,
       status: marks[s.id]?.status || 'present',
-      remarks: marks[s.id]?.remarks || ''
+      remarks: marks[s.id]?.remarks || '',
     }))
     try {
-      await api.post('/attendance/mark', { date, class_id: parseInt(classId), records: recs })
-      toast.success('Attendance saved successfully')
-    } catch {
-      toast.error('Failed to save attendance')
+      const { data } = await api.post('/attendance/mark', {
+        date,
+        class_id: parseInt(classId, 10),
+        section_id: sectionId ? parseInt(sectionId, 10) : null,
+        subject_id: subjectId ? parseInt(subjectId, 10) : null,
+        prevent_duplicate: preventDuplicate,
+        records: recs,
+      })
+      toast.success(`Attendance saved (${data.inserted || 0} new, ${data.updated || 0} updated)`)
+      loadStudents()
+    } catch (e) {
+      toast.error(e.response?.data?.error || 'Failed to save attendance')
     }
   }
 
@@ -103,12 +141,17 @@ export default function Attendance() {
   const stats = useMemo(() => {
     const total = records.length
     const present = records.filter(r => r.status === 'present').length
-    return { total, present, percent: total ? Math.round(present * 100 / total) : 0 }
+    const absent = records.filter(r => r.status === 'absent').length
+    const late = records.filter(r => r.status === 'late').length
+    const leave = records.filter(r => r.status === 'leave').length
+    return { total, present, absent, late, leave, percent: total ? Math.round(((present + late * 0.5) * 100) / total) : 0 }
   }, [records])
 
   const selectedClass = useMemo(() => {
     return classes.find(c => String(c.id) === String(classId))
   }, [classes, classId])
+
+  const classSections = selectedClass?.sections || []
 
   const effectiveTeacher = teacher === '__other' ? otherTeacher.trim() : teacher
 
@@ -193,7 +236,7 @@ export default function Attendance() {
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [students])
+  }, [students, toast])
 
   function handleOpenPrint() {
     if (!classId) {
@@ -240,20 +283,27 @@ export default function Attendance() {
         </div>
 
         {/* Stats Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '15px', marginBottom: '14px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '15px', marginBottom: '14px' }}>
           <div className="filter-card" style={{ padding: '16px' }}>
-            <div style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', fontWeight: 600 }}>Total Lectures</div>
+            <div style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', fontWeight: 600 }}>Total Marked</div>
             <div style={{ fontSize: '24px', fontWeight: 700, color: '#263238', marginTop: '6px' }}>{stats.total}</div>
           </div>
           <div className="filter-card" style={{ padding: '16px' }}>
-            <div style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', fontWeight: 600 }}>Present Days</div>
-            <div style={{ fontSize: '24px', fontWeight: 700, color: '#319b08', marginTop: '6px' }}>{stats.present}</div>
+            <div style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', fontWeight: 600 }}>Present / Absent</div>
+            <div style={{ fontSize: '22px', fontWeight: 700, color: '#15803d', marginTop: '6px' }}>{stats.present} <span style={{ color: '#dc2626', fontSize: '16px' }}>/ {stats.absent}</span></div>
           </div>
           <div className="filter-card" style={{ padding: '16px' }}>
             <div style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', fontWeight: 600 }}>Attendance Percentage</div>
-            <div style={{ fontSize: '24px', fontWeight: 700, color: '#1685c5', marginTop: '6px' }}>{stats.percent}%</div>
+            <div style={{ fontSize: '24px', fontWeight: 700, color: stats.percent < 75 && stats.total > 0 ? '#dc2626' : '#061B35', marginTop: '6px' }}>{stats.percent}%</div>
           </div>
         </div>
+
+        {stats.total > 0 && stats.percent < 75 && (
+          <div style={{ marginBottom: '14px', padding: '12px 16px', borderRadius: '8px', background: '#fef2f2', border: '1px solid #fca5a5', color: '#b91c1c', fontSize: '13px', fontWeight: 600 }}>
+            <i className="fa-solid fa-triangle-exclamation mr-2"></i>
+            Low Attendance Alert: Your attendance is currently {stats.percent}% (below the required 75% threshold).
+          </div>
+        )}
 
         {/* Table Card */}
         <div className="table-card">
@@ -267,6 +317,7 @@ export default function Attendance() {
               <thead>
                 <tr>
                   <th>Lecture Date</th>
+                  <th>Subject / Type</th>
                   <th>Attendance Status</th>
                   <th>Faculty Remarks</th>
                 </tr>
@@ -275,6 +326,7 @@ export default function Attendance() {
                 {records.map(r => (
                   <tr key={r.id}>
                     <td style={{ fontWeight: 600 }}>{new Date(r.date).toLocaleDateString()}</td>
+                    <td>{r.subject_name || 'Daily Class Attendance'}</td>
                     <td>
                       <span style={{
                         display: 'inline-block',
@@ -283,8 +335,8 @@ export default function Attendance() {
                         fontSize: '11px',
                         fontWeight: 600,
                         textTransform: 'capitalize',
-                        background: r.status === 'present' ? '#eaf8ea' : r.status === 'absent' ? '#fde8e8' : '#fef3c7',
-                        color: r.status === 'present' ? '#319b08' : r.status === 'absent' ? '#dc2626' : '#d97706'
+                        background: r.status === 'present' ? '#ecfdf5' : r.status === 'absent' ? '#fde8e8' : '#fef3c7',
+                        color: r.status === 'present' ? '#15803d' : r.status === 'absent' ? '#dc2626' : '#d97706'
                       }}>
                         {r.status}
                       </span>
@@ -320,20 +372,48 @@ export default function Attendance() {
 
       {/* Filter Card */}
       <div className="filter-card">
-        <h5>Select Program & Lecture Date</h5>
-        <div className="filter-grid">
+        <h5>Select Program, Section, Subject &amp; Lecture Date</h5>
+        <div className="filter-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
           <div className="form-group">
-            <label>Program & Semester *</label>
+            <label>Program &amp; Semester *</label>
             <select
               value={classId}
-              onChange={(e) => setClassId(e.target.value)}
+              onChange={(e) => { setClassId(e.target.value); setSectionId(''); setSubjectId('') }}
               data-testid="att-class"
             >
-              <option value="">- Select Program & Semester -</option>
+              <option value="">- Select Program &amp; Semester -</option>
               {classes.map(c => (
                 <option key={c.id} value={c.id}>
                   {c.name} ({c.semester || 'Semester 1'})
                 </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label>Section (Optional)</label>
+            <select value={sectionId} onChange={(e) => setSectionId(e.target.value)} disabled={!classId}>
+              <option value="">All Sections</option>
+              {classSections.map(s => (
+                <option key={s.id} value={s.id}>{s.name}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label>Subject (Daily or Subject-wise)</label>
+            <select
+              value={subjectId}
+              onChange={(e) => {
+                setSubjectId(e.target.value)
+                const sub = subjects.find(x => String(x.id) === String(e.target.value))
+                if (sub) setSubject(sub.name)
+              }}
+              disabled={!classId}
+            >
+              <option value="">Daily / General Class Attendance</option>
+              {subjects.map(s => (
+                <option key={s.id} value={s.id}>{s.name}{s.code ? ` (${s.code})` : ''}</option>
               ))}
             </select>
           </div>
@@ -347,54 +427,69 @@ export default function Attendance() {
               data-testid="att-date"
             />
           </div>
+        </div>
 
-          <div className="form-group" style={{ gridColumn: 'span 2' }}>
-            <div className="filter-actions">
-              <button
-                type="button"
-                className="btn-create"
-                onClick={submit}
-                disabled={!classId || loading || students.length === 0}
-                data-testid="att-save"
-              >
-                <i className="fa-solid fa-floppy-disk mr-1"></i> Save Attendance
-              </button>
-              {students.length > 0 && (
-                <>
-                  <button
-                    type="button"
-                    className="btn-show"
-                    onClick={() => markAll('present')}
-                    title="Mark all present"
-                  >
-                    <i className="fa-solid fa-check-double mr-1"></i> Mark all present
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-clear"
-                    onClick={() => markAll('')}
-                    title="Reset all marks"
-                  >
-                    <i className="fa-solid fa-rotate-left mr-1"></i> Reset
-                  </button>
-                </>
-              )}
-              <button
-                type="button"
-                className="btn-print"
-                onClick={handleOpenPrint}
-                title="Open official print preview sheet"
-              >
-                <i className="fa-solid fa-print mr-1"></i> Print Sheet
-              </button>
-            </div>
+        {alreadyMarkedCount > 0 && (
+          <div style={{ marginTop: '12px', padding: '10px 14px', borderRadius: '8px', background: '#fffbeb', border: '1px solid #fcd34d', color: '#92400e', fontSize: '12.5px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+            <span>
+              <i className="fa-solid fa-circle-info mr-1.5"></i>
+              <b>{alreadyMarkedCount}</b> existing attendance record(s) loaded for this {subjectId ? 'subject' : 'date'}. Saving updates them with audit history without creating duplicates.
+            </span>
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', margin: 0, cursor: 'pointer', fontSize: '12px' }}>
+              <input type="checkbox" checked={preventDuplicate} onChange={(e) => setPreventDuplicate(e.target.checked)} style={{ width: '15px', height: '15px' }} />
+              Strict duplicate block (409 if already marked)
+            </label>
           </div>
+        )}
+
+        <div className="filter-bar">
+          <div className="filter-actions">
+            <button
+              type="button"
+              className="btn-create"
+              onClick={submit}
+              disabled={!classId || loading || students.length === 0}
+              title="Save attendance"
+              data-testid="att-save"
+            >
+              <i className="fa-solid fa-floppy-disk mr-1"></i> Save Attendance
+            </button>
+            {students.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  className="btn-show"
+                  onClick={() => markAll('present')}
+                  title="Mark all present"
+                >
+                  <i className="fa-solid fa-check-double mr-1"></i> Mark all present
+                </button>
+                <button
+                  type="button"
+                  className="btn-clear"
+                  onClick={() => markAll('')}
+                  title="Reset all marks"
+                >
+                  <i className="fa-solid fa-rotate-left mr-1"></i> Reset
+                </button>
+              </>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className="btn-print"
+            onClick={handleOpenPrint}
+            title="Open official print preview sheet"
+          >
+            <i className="fa-solid fa-print mr-1"></i> Print Sheet
+          </button>
         </div>
 
         {students.length > 0 && (
-          <div style={{ display: 'flex', gap: '10px', marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #e2e5e9', flexWrap: 'wrap', fontSize: '12px' }}>
+          <div style={{ display: 'flex', gap: '12px', marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #e2e5e9', flexWrap: 'wrap', fontSize: '12px', alignItems: 'center' }}>
             <span>Total: <b>{summary.total}</b></span>
-            <span style={{ color: '#319b08' }}>Present: <b>{summary.present}</b></span>
+            <span style={{ color: '#15803d' }}>Present: <b>{summary.present}</b></span>
             <span style={{ color: '#dc2626' }}>Absent: <b>{summary.absent}</b></span>
             <span style={{ color: '#d97706' }}>Late: <b>{summary.late}</b></span>
             <span style={{ color: '#4b5563' }}>Leave: <b>{summary.leave}</b></span>
@@ -406,7 +501,7 @@ export default function Attendance() {
       <div className="table-card">
         {loading ? (
           <div style={{ padding: '40px', textAlign: 'center', color: '#888' }}>
-            <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-[#1685c5]" />
+            <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-[#061B35]" />
             <span>Loading class students...</span>
           </div>
         ) : !classId ? (
@@ -434,16 +529,14 @@ export default function Attendance() {
                 const currentStatus = marks[s.id]?.status || 'present'
                 return (
                   <tr key={s.id}>
-                    <td style={{ fontWeight: 600, color: '#1685c5', fontFamily: 'monospace' }}>
+                    <td style={{ fontWeight: 700, color: '#061B35', fontFamily: 'monospace' }}>
                       {s.roll_number || '—'}
                     </td>
-                    <td style={{ fontWeight: 600, color: '#202020' }}>
-                      {s.full_name}
-                    </td>
+                    <td style={{ fontWeight: 600, color: '#202020' }}>{s.full_name}</td>
                     <td>
                       <div style={{ display: 'flex', gap: '4px' }}>
                         {[
-                          { key: 'present', label: 'Present', activeBg: '#319b08' },
+                          { key: 'present', label: 'Present', activeBg: '#15803d' },
                           { key: 'absent', label: 'Absent', activeBg: '#dc2626' },
                           { key: 'late', label: 'Late', activeBg: '#d97706' },
                           { key: 'leave', label: 'Leave', activeBg: '#475569' }
@@ -543,7 +636,7 @@ export default function Attendance() {
                     value={teacher}
                     onChange={(e) => setTeacher(e.target.value)}
                   >
-                    <option value="Prof. Muhammad Tariq">Prof. Muhammad Tariq</option>
+                    {user?.name && <option value={user.name}>{user.name}</option>}
                     <option value="Principal / Admin GGCC Kamoke">Principal / Admin GGCC Kamoke</option>
                     <option value="__other">Other (type custom name)...</option>
                   </select>

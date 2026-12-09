@@ -84,8 +84,6 @@ export function buildAttendanceSheetHTML(opts) {
 
   const program = o.program || uniq(rows.map((r) => r.program)).join(', ') || 'All Programs'
   const semester = o.semester || uniq(rows.map((r) => r.semester)).join(', ') || '—'
-  const section = o.section || uniq(rows.map((r) => r.section)).join(', ') || '—'
-  const pct = n ? Math.round((cnt('present') / n) * 100) : 0
   const printedOn = new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
 
   const cols = 6 + (multiDate ? 1 : 0)

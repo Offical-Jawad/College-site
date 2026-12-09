@@ -467,7 +467,6 @@
           </div>
           <div class="field"><label for="pTeacher">Teacher</label>
             <select id="pTeacher" class="control">
-              <option>Prof. Muhammad Tariq</option>
               <option>Principal / Admin GGCC Kamoke</option>
               <option value="__other">Other (type name)…</option>
             </select>
@@ -512,20 +511,8 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    /* ---------- classes + enrolled students ---------- */
-    const CLASSES = {
-      1: 'I.Com (1st Year)', 2: 'I.Com (2nd Year)', 3: 'D.Com (Part 1 (Annual))', 4: 'D.Com (Part 2 (Annual))',
-      5: 'DIT (Semester 1)', 6: 'DIT (Semester 2)', 7: 'BSIT (Semester 1)', 8: 'BSIT (Semester 3)', 9: 'ADP Commerce (Semester 1)'
-    };
-    const A = 'Section A (Morning)';
-    const STUDENTS = {
-      1: [['ICOM-1st-001', 'Muhammad Bilal Hassan', A], ['ICOM-1st-002', 'Saad Ali Cheema', A], ['ICOM-1st-003', 'Abdullah Tariq', 'Section B (Morning)'], ['DEMO-001', 'Alice Smith (Demo Student)', A]],
-      2: [['ICOM-2nd-001', 'Danish Malik', A], ['ICOM-2nd-002', 'Faisal Ur Rehman', A]],
-      3: [['DCOM-P1-001', 'Ahmad Raza', A]], 4: [],
-      5: [['DIT-2025-001', 'Shahid Mehmood', A]], 6: [],
-      7: [['BSIT-2025-001', 'Muhammad Ali Ahmad', A], ['BSIT-2025-002', 'Hamza Khan', A]],
-      8: [['BSIT-2024-001', 'Fatima Noor', A]], 9: [['ADP-2025-001', 'Zain Ul Abideen', A]]
-    };
+    const CLASSES = {};
+    const STUDENTS = {};
     Object.entries(CLASSES).forEach(([k, v]) => $('fClass').add(new Option(v, k)));
 
     const STATUS = { present: ['fa-circle-check', 'Present'], absent: ['fa-circle-xmark', 'Absent'], late: ['fa-clock', 'Late'], leave: ['fa-circle-exclamation', 'Leave'] };

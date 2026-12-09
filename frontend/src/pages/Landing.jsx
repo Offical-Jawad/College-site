@@ -1,8 +1,315 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { CollegeLogo, PrincipalPhoto, PRINCIPAL_INFO, COLLEGE_CONTACT } from '../components/CollegeBrand'
+import { useLandingEnhance } from '../lib/useLandingEnhance'
 import './Landing.css'
 import './LandingEnhancement.css'
+import './LandingMobile.css'
+import './LandingDeepEnhancement.css'
+
+const CAMPUS_PHOTO_URL = '/images/WhatsApp%20Image%202026-12-02%20at%2008.31.52.jpeg'
+
+const HERO_FEATURES = [
+  { to: '#programs', icon: 'menu_book', label: 'Academic Programs', isRoute: false },
+  { to: '#modules', icon: 'co_present', label: 'Core Modules', isRoute: false },
+  { to: '/login', icon: 'edit_document', label: 'Lecture Attendance', isRoute: true },
+  { to: '#notices', icon: 'bar_chart', label: 'College Notices', isRoute: false },
+  { to: '/support', icon: 'headset_mic', label: 'Student Support', isRoute: true },
+]
+
+const PROGRAMS_DATA = [
+  {
+    id: 't1',
+    shortTitle: 'BSIT',
+    title: 'BS Information Technology',
+    subtitle: '4 Years • 8 Semesters',
+    boardShort: 'UOG Affiliated',
+    icon: 'fa-laptop-code',
+    materialIcon: 'computer',
+    duration: '4 Years',
+    structure: '8 Semesters',
+    affiliation: 'Affiliated with University of Gujrat (UOG)',
+    description:
+      'A comprehensive four-year BS in Information Technology (BSIT) degree affiliated with University of Gujrat (UOG), covering programming fundamentals, data structures, databases, web engineering, computer networks, and IT project management.',
+    tags: [
+      { icon: 'fa-code', label: 'Programming' },
+      { icon: 'fa-database', label: 'Databases' },
+      { icon: 'fa-network-wired', label: 'Networking' },
+      { icon: 'fa-globe', label: 'Web Systems' },
+      { icon: 'fa-gears', label: 'Software Engineering' },
+    ],
+  },
+  {
+    id: 't2',
+    shortTitle: 'ADP Commerce',
+    title: 'ADP Commerce',
+    subtitle: '2 Years • 4 Semesters',
+    boardShort: 'UOG Affiliated',
+    icon: 'fa-scroll',
+    materialIcon: 'account_balance',
+    duration: '2 Years',
+    structure: '4 Semesters',
+    affiliation: 'Affiliated with University of Gujrat (UOG)',
+    description:
+      'A two-year Associate Degree Program in Commerce (ADP Commerce) affiliated with University of Gujrat (UOG), giving a solid foundation in financial accounting, economics, business laws, and IT, with a direct pathway to continue into the 5th semester of BS programs.',
+    tags: [
+      { icon: 'fa-briefcase', label: 'Accounting Principles' },
+      { icon: 'fa-calculator', label: 'Business Math' },
+      { icon: 'fa-scale-balanced', label: 'Business Law' },
+      { icon: 'fa-arrow-trend-up', label: 'BS Pathway' },
+    ],
+  },
+  {
+    id: 't3',
+    shortTitle: 'I.Com',
+    title: 'Intermediate (I.Com)',
+    subtitle: '2 Years • Part 1 & 2',
+    boardShort: 'BISE Gujranwala',
+    icon: 'fa-book-open-reader',
+    materialIcon: 'menu_book',
+    duration: '2 Years',
+    structure: '1st Year & 2nd Year',
+    affiliation: 'BISE Gujranwala',
+    description:
+      'Intermediate in Commerce (I.Com) with annual examinations conducted by BISE Gujranwala, covering principles of accounting, principles of commerce, banking, commercial geography, economics, and business mathematics & statistics.',
+    tags: [
+      { icon: 'fa-book', label: 'I.Com Part 1 & 2' },
+      { icon: 'fa-coins', label: 'Accounting & Banking' },
+      { icon: 'fa-chart-line', label: 'Economics' },
+    ],
+  },
+  {
+    id: 't4',
+    shortTitle: 'D.Com',
+    title: 'Diploma in Commerce',
+    subtitle: '2 Years • Part 1 & 2',
+    boardShort: 'PBTE Lahore',
+    icon: 'fa-briefcase',
+    materialIcon: 'business_center',
+    duration: '2 Years',
+    structure: 'Part 1 & Part 2',
+    affiliation: 'Punjab Board of Technical Education, Lahore',
+    description:
+      'Diploma in Commerce (D.Com) affiliated with the Punjab Board of Technical Education (PBTE), Lahore, combining commercial accounting, office practice, shorthand/typing, business communication, and computer applications for practical careers.',
+    tags: [
+      { icon: 'fa-book', label: 'D.Com Part 1 & 2' },
+      { icon: 'fa-calculator', label: 'Book-Keeping & Accounting' },
+      { icon: 'fa-keyboard', label: 'Office Practice & Typing' },
+    ],
+  },
+  {
+    id: 't5',
+    shortTitle: 'DIT',
+    title: 'Diploma in IT (DIT)',
+    subtitle: '1 Year • 2 Semesters',
+    boardShort: 'PBTE Lahore',
+    icon: 'fa-microchip',
+    materialIcon: 'memory',
+    duration: '1 Year',
+    structure: '2 Semesters / Annual',
+    affiliation: 'Punjab Board of Technical Education, Lahore',
+    description:
+      'Diploma in Information Technology (DIT) affiliated with the Punjab Board of Technical Education (PBTE), Lahore, offering hands-on training in computer applications, office automation, database management, networking, and web & programming fundamentals.',
+    tags: [
+      { icon: 'fa-desktop', label: 'Office Automation' },
+      { icon: 'fa-database', label: 'Database & SQL' },
+      { icon: 'fa-network-wired', label: 'Networking & Web' },
+    ],
+  },
+]
+
+const CORE_MODULES = [
+  {
+    icon: 'fa-user-graduate',
+    title: 'Student Enrollment',
+    desc: 'Manage BSIT, ADP Commerce, I.Com, D.Com and DIT student records, roll numbers, sections and student files.',
+  },
+  {
+    icon: 'fa-school',
+    title: 'Programs & Semesters',
+    desc: 'Organised by programs (BSIT, ADP Commerce, I.Com, D.Com, DIT), semesters 1 to 8 / annual parts, and morning/evening sections.',
+  },
+  {
+    icon: 'fa-clipboard-check',
+    title: 'Lecture Attendance',
+    desc: 'Daily lecture-wise attendance marking with date filtering and real-time student percentage reports.',
+  },
+  {
+    icon: 'fa-calendar-days',
+    title: 'Academic Timetable',
+    desc: 'Complete period schedules, lecture timings, faculty allocation and classroom management.',
+  },
+  {
+    icon: 'fa-file-pen',
+    title: 'Coursework & Study Material',
+    desc: 'Professors share lecture outlines, reference slides and syllabus progress for every enrolled class.',
+  },
+  {
+    icon: 'fa-bullhorn',
+    title: 'College Notice Board',
+    desc: 'Official administrative notifications, schedules, holidays and departmental announcements.',
+  },
+  {
+    icon: 'fa-clock-rotate-left',
+    title: 'Attendance History & Search',
+    desc: 'Dedicated historical register to filter attendance records by date, semester, class, and roll number.',
+  },
+  {
+    icon: 'fa-shield-halved',
+    title: 'Secure Access Control',
+    desc: 'Role-based authentication protecting student data, staff records and administrative logs.',
+  },
+  {
+    icon: 'fa-chalkboard-user',
+    title: 'Faculty & Staff',
+    desc: 'Professor profiles, subject allocation, department management and faculty directory.',
+  },
+]
+
+const CAMPUS_STRENGTHS = [
+  { icon: 'account_balance', label: 'Public Sector HED' },
+  { icon: 'school', label: 'UOG Affiliated' },
+  { icon: 'verified', label: 'BISE & PBTE' },
+  { icon: 'desktop_windows', label: 'Computer Labs' },
+  { icon: 'menu_book', label: 'Commerce Library' },
+  { icon: 'wb_sunny', label: 'Morning & Evening' },
+  { icon: 'language', label: 'Online Portal' },
+]
+
+const ROLE_CARDS = [
+  {
+    icon: 'fa-user-tie',
+    title: 'Principal / Admin',
+    desc: 'Full oversight, analytics, user management and college-wide notices.',
+  },
+  {
+    icon: 'fa-chalkboard-user',
+    title: 'Faculty / Teachers',
+    desc: 'Lecture attendance marking, timetable schedules and class student lists.',
+  },
+  {
+    icon: 'fa-id-badge',
+    title: 'College Staff',
+    desc: 'Student enrollment, sections allocation, timetable management and office tasks.',
+  },
+  {
+    icon: 'fa-user-graduate',
+    title: 'Students',
+    desc: 'Check personal attendance percentage, timetable, profile, and campus notices.',
+  },
+]
+
+const FACILITIES = [
+  {
+    icon: 'fa-book-bookmark',
+    title: 'Library',
+    desc: 'Extensive commerce textbooks, reference volumes, journals and reading hall.',
+  },
+  {
+    icon: 'fa-computer',
+    title: 'Computer Lab',
+    desc: 'Modern PCs for practical IT lectures, accounting packages and research.',
+  },
+  {
+    icon: 'fa-chalkboard',
+    title: 'Classrooms',
+    desc: 'Spacious, airy lecture rooms equipped for morning and evening sessions.',
+  },
+  {
+    icon: 'fa-futbol',
+    title: 'Sports & Grounds',
+    desc: 'Cricket, badminton and athletic activities encouraging physical fitness.',
+  },
+  {
+    icon: 'fa-mosque',
+    title: 'Prayer Area',
+    desc: 'Dedicated, serene prayer hall on campus for faculty and students.',
+  },
+  {
+    icon: 'fa-utensils',
+    title: 'Cafeteria',
+    desc: 'Hygienic and affordable refreshments during break hours.',
+  },
+  {
+    icon: 'fa-wifi',
+    title: 'Internet & Wi-Fi',
+    desc: 'High-speed connectivity across computer labs and academic blocks.',
+  },
+  {
+    icon: 'fa-people-group',
+    title: 'Societies',
+    desc: 'Commerce club, debate teams, and annual literary & sports events.',
+  },
+]
+
+const NOTICES = [
+  {
+    month: 'NOV',
+    day: '18',
+    title: 'Admissions Open — BSIT, ADP Commerce, I.Com, D.Com & DIT',
+    desc: 'Eligible candidates can apply online or visit the admission office in person.',
+    badge: 'New',
+    badgeClass: 'bg-emerald-100 text-emerald-800',
+    badgeIcon: 'fa-circle fa-fade text-[8px]',
+  },
+  {
+    month: 'NOV',
+    day: '20',
+    title: 'Attendance Minimum 75% Requirement',
+    desc: 'Students below 75% lecture attendance must immediately contact their class advisor.',
+    badge: 'Important',
+    badgeClass: 'bg-secondary-container text-on-secondary-container',
+    badgeIcon: 'fa-triangle-exclamation',
+  },
+  {
+    month: 'DEC',
+    day: '01',
+    title: 'Mid-Term Academic Review',
+    desc: 'Departmental review meeting for UOG (BSIT & ADP Commerce), BISE Gujranwala (I.Com) and PBTE Lahore (D.Com & DIT) classes.',
+    badge: 'Schedule',
+    badgeClass: 'bg-primary/10 text-primary',
+    badgeIcon: 'fa-clock',
+  },
+]
+
+const ADMISSION_STEPS = [
+  { icon: 'fa-user-plus', title: '1. Register', desc: 'Create your student account on the portal.' },
+  { icon: 'fa-file-lines', title: '2. Apply', desc: 'Fill the admission form and select your program.' },
+  { icon: 'fa-folder-open', title: '3. Documents', desc: 'Submit previous result card, CNIC/B-Form and photos.' },
+  { icon: 'fa-circle-check', title: '4. Confirm', desc: 'Fee confirmation and issuance of college roll number.' },
+]
+
+const REQUIRED_DOCUMENTS = [
+  'Attested copy of Matric / Intermediate result card',
+  'Copy of Student CNIC or B-Form',
+  "Father's / Guardian's CNIC copy",
+  'Recent passport-size photographs (blue background)',
+  'Character certificate from last attended institution',
+  'Domicile certificate (where required)',
+]
+
+const FAQS = [
+  {
+    icon: 'fa-key',
+    q: 'How do I get my portal login?',
+    a: "Register as a new student through the registration page, or contact the administration office. Faculty and staff accounts are set up and managed by the Principal's administration office.",
+  },
+  {
+    icon: 'fa-percent',
+    q: 'What is the minimum attendance required?',
+    a: 'Students must maintain at least 75% attendance in each course subject according to Punjab Higher Education / UOG / BISE / PBTE regulations. You can check your live lecture-wise percentage directly in the student dashboard.',
+  },
+  {
+    icon: 'fa-book-open',
+    q: 'Which programs are currently offered?',
+    a: 'We offer BSIT (4-Year) and ADP Commerce (2-Year) affiliated with University of Gujrat (UOG), I.Com (1st Year & 2nd Year) affiliated with BISE Gujranwala, and D.Com (2-Year) & DIT (1-Year) affiliated with Punjab Board of Technical Education (PBTE), Lahore.',
+  },
+  {
+    icon: 'fa-sun',
+    q: 'Are there morning and evening shifts?',
+    a: 'Yes, academic classes are organized into Morning and Evening shifts. You can select your preferred shift during enrollment subject to merit and seat availability.',
+  },
+]
 
 export default function Landing() {
   const [activeTab, setActiveTab] = useState('t1')
@@ -11,9 +318,10 @@ export default function Landing() {
   const [scrollProgress, setScrollProgress] = useState(0)
   const [showToTop, setShowToTop] = useState(false)
   const [toastMsg, setToastMsg] = useState('')
-  const [counts, setCounts] = useState({ programs: 0, semesters: 0, shifts: 0, roles: 0 })
+  const counts = { programs: 5, semesters: 8, shifts: 2, roles: 4 }
 
-  // Scroll observer for animations
+  useLandingEnhance()
+
   useEffect(() => {
     const handleScroll = () => {
       const h = document.documentElement
@@ -24,7 +332,7 @@ export default function Landing() {
       setShowToTop(winScroll > 400)
     }
 
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -35,30 +343,16 @@ export default function Landing() {
           }
         })
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     )
 
     document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el) => {
       observer.observe(el)
     })
 
-    // Counters animation
-    let step = 0
-    const timer = setInterval(() => {
-      step += 1
-      setCounts({
-        programs: Math.min(5, step),
-        semesters: Math.min(8, step * 2),
-        shifts: Math.min(2, Math.ceil(step / 2)),
-        roles: Math.min(4, step),
-      })
-      if (step >= 5) clearInterval(timer)
-    }, 150)
-
     return () => {
       window.removeEventListener('scroll', handleScroll)
       observer.disconnect()
-      clearInterval(timer)
     }
   }, [])
 
@@ -77,1031 +371,1095 @@ export default function Landing() {
     showToast('Thank you! Your message has been sent successfully.')
   }
 
+  const selectedProgram = PROGRAMS_DATA.find((p) => p.id === activeTab) || PROGRAMS_DATA[0]
+
   return (
-    <div className="landing-page bg-slate-50 text-slate-800 min-h-screen">
+    <div className="landing-page min-h-screen flex flex-col bg-surface text-on-surface">
       {/* Scroll progress bar */}
       <div
         id="progress"
-        className="fixed top-0 left-0 h-1 bg-emerald-600 z-[70] transition-all duration-75"
+        className="fixed top-0 left-0 h-1 bg-secondary z-[70] transition-all duration-75"
         style={{ width: `${scrollProgress}%` }}
       />
 
       {/* Top info bar */}
-      <div className="bg-emerald-900 text-emerald-50 text-xs">
-        <div className="max-w-7xl mx-auto px-6 py-2 flex flex-wrap gap-x-6 gap-y-1 items-center">
+      <div className="top-info-bar bg-[#041326] text-on-primary/90 text-xs border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 py-2 flex flex-wrap gap-x-6 gap-y-1 items-center">
           <span>
-            <i className="fa-solid fa-location-dot fa-beat-fade mr-1.5 text-emerald-400"></i>
+            <i className="fa-solid fa-location-dot mr-1.5 text-secondary"></i>
             Kamoke, District Gujranwala, Punjab
           </span>
           <span>
-            <i className="fa-solid fa-clock mr-1.5 text-emerald-400"></i>
+            <i className="fa-solid fa-clock mr-1.5 text-secondary"></i>
             Mon – Sat • 8:00 AM – 2:00 PM
           </span>
           <span className="ml-auto hidden sm:inline-flex items-center">
-            <i className="fa-solid fa-building-columns mr-1.5 text-emerald-400"></i>
+            <i className="fa-solid fa-building-columns mr-1.5 text-secondary"></i>
             Higher Education Department, Govt. of the Punjab
           </span>
         </div>
       </div>
 
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
-          <a href="#home" className="flex items-center gap-3">
-            <CollegeLogo className="w-12 h-12 rounded-xl shadow-md border border-emerald-100 a-ripple" />
-            <div>
-              <div className="font-bold leading-tight text-slate-900">Govt. Graduate College of Commerce</div>
-              <div className="text-xs text-slate-500">Kamoke, Gujranwala • Student Portal</div>
+      {/* Stitch Sticky Dark Navy Header */}
+      <header className="stitch-header sticky top-0 z-50 bg-primary text-on-primary">
+        <div className="max-w-7xl mx-auto px-4 md:px-6">
+          <div className="flex items-center justify-between min-h-[76px] gap-4">
+            {/* College Crest & Title */}
+            <a
+              href="#home"
+              className="stitch-brand flex items-center gap-3 shrink-0 rounded-lg py-1 focus-visible:ring-2 focus-visible:ring-secondary"
+            >
+              <CollegeLogo className="w-11 h-11 rounded-lg shadow-md border-2 border-secondary/60" />
+              <div className="flex flex-col min-w-0">
+                <span className="brand-title font-headline text-sm sm:text-base md:text-lg font-bold text-on-primary tracking-wide leading-tight">
+                  Govt. Graduate College of Commerce
+                </span>
+                <span className="brand-subtitle font-label text-[11px] text-secondary tracking-wider font-semibold mt-1 leading-none">
+                  KAMOKE, GUJRANWALA • STUDENT PORTAL
+                </span>
+              </div>
+            </a>
+
+            {/* Portal Actions */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <Link
+                to="/login"
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs xl:text-sm font-semibold text-on-primary/95 hover:text-secondary px-3.5 py-2 rounded-md border border-white/25 hover:border-secondary transition whitespace-nowrap"
+              >
+                <i className="fa-solid fa-right-to-bracket"></i>
+                <span>Sign In</span>
+              </Link>
+              <Link
+                to="/register"
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs xl:text-sm font-bold bg-secondary text-on-secondary hover:bg-secondary-container px-4 py-2 rounded-md shadow-sm transition whitespace-nowrap"
+              >
+                <i className="fa-solid fa-user-graduate"></i>
+                <span>Student Portal</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label={mobileMenuOpen ? 'Close portal menu' : 'Open portal menu'}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-nav-drawer"
+                className="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-white/25 text-on-primary hover:bg-primary-container hover:border-secondary transition"
+              >
+                <i className={`fa-solid ${mobileMenuOpen ? 'fa-xmark' : 'fa-bars'} text-lg`}></i>
+              </button>
             </div>
-          </a>
-
-          <div className="flex items-center gap-2">
-            <Link
-              to="/login"
-              className="text-sm font-medium text-slate-600 hover:text-emerald-700 px-3 py-2 rounded-lg transition"
-            >
-              <i className="fa-solid fa-right-to-bracket mr-1.5"></i>Sign In
-            </Link>
-            <Link
-              to="/register"
-              className="landing-btn-primary text-sm hidden sm:inline-flex"
-            >
-              <i className="fa-solid fa-user-graduate mr-1.5"></i>Student Portal
-            </Link>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden text-xl text-slate-700 p-2"
-              aria-label="Toggle menu"
-            >
-              <i className={`fa-solid ${mobileMenuOpen ? 'fa-xmark' : 'fa-bars'}`}></i>
-            </button>
           </div>
+
+          {/* Mobile Drawer */}
+          {mobileMenuOpen && (
+            <nav
+              id="mobile-nav-drawer"
+              aria-label="Mobile navigation"
+              className="sm:hidden pb-4 pt-3 border-t border-white/15"
+            >
+              <div className="flex flex-col gap-2">
+                <Link
+                  to="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-white/25 text-on-primary text-sm font-semibold hover:bg-primary-container transition"
+                >
+                  <i className="fa-solid fa-right-to-bracket text-secondary"></i>Sign In
+                </Link>
+                <Link
+                  to="/register"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-secondary text-on-secondary text-sm font-bold hover:bg-secondary-container transition"
+                >
+                  <i className="fa-solid fa-user-graduate"></i>Open Student Portal
+                </Link>
+              </div>
+            </nav>
+          )}
         </div>
-
-        {/* Mobile dropdown */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t px-6 py-4 flex flex-col gap-3 text-sm bg-white shadow-lg animate-fadeIn">
-            <a onClick={() => setMobileMenuOpen(false)} href="#about" className="py-1 text-slate-700 hover:text-emerald-700">About</a>
-            <a onClick={() => setMobileMenuOpen(false)} href="#programs" className="py-1 text-slate-700 hover:text-emerald-700">Programs</a>
-            <a onClick={() => setMobileMenuOpen(false)} href="#modules" className="py-1 text-slate-700 hover:text-emerald-700">Modules</a>
-            <a onClick={() => setMobileMenuOpen(false)} href="#facilities" className="py-1 text-slate-700 hover:text-emerald-700">Facilities</a>
-            <a onClick={() => setMobileMenuOpen(false)} href="#notices" className="py-1 text-slate-700 hover:text-emerald-700">Notices</a>
-            <a onClick={() => setMobileMenuOpen(false)} href="#admission" className="py-1 text-slate-700 hover:text-emerald-700">Admissions</a>
-            <a onClick={() => setMobileMenuOpen(false)} href="#faq" className="py-1 text-slate-700 hover:text-emerald-700">FAQ</a>
-            <a onClick={() => setMobileMenuOpen(false)} href="#contact" className="py-1 text-slate-700 hover:text-emerald-700">Contact</a>
-            <Link
-              to="/register"
-              className="landing-btn-primary text-sm mt-2 text-center"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <i className="fa-solid fa-user-graduate mr-1.5"></i>Open Student Portal
-            </Link>
-          </div>
-        )}
       </header>
 
-      {/* Notice marquee */}
-      <div className="bg-amber-50 border-b border-amber-200 overflow-hidden marquee-wrap">
+      {/* Notice Marquee */}
+      <div className="overflow-hidden marquee-wrap">
         <div className="max-w-7xl mx-auto flex items-center">
-          <span className="bg-amber-500 text-white text-xs font-bold px-3 py-2 shrink-0 flex items-center">
+          <span className="bg-primary text-secondary text-xs font-bold px-3.5 py-2 shrink-0 flex items-center border-r border-secondary/40">
             <i className="fa-solid fa-bullhorn fa-shake mr-1.5"></i> LATEST
           </span>
           <div className="overflow-hidden flex-1">
-            <div className="marquee-track text-sm text-amber-900 py-2">
+            <div className="marquee-track text-sm text-primary font-medium py-2">
               <span className="mx-8">
-                <i className="fa-solid fa-circle-info mr-1.5"></i> Admissions open for BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), D.Com &amp; DIT (PBTE Lahore)
+                <i className="fa-solid fa-circle-info mr-1.5 text-secondary"></i> Admissions open for BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), D.Com &amp; DIT (PBTE Lahore)
               </span>
               <span className="mx-8">
-                <i className="fa-solid fa-calendar-check mr-1.5"></i> Attendance minimum requirement: 75%
+                <i className="fa-solid fa-calendar-check mr-1.5 text-secondary"></i> Attendance minimum requirement: 75%
               </span>
               <span className="mx-8">
-                <i className="fa-solid fa-file-pen mr-1.5"></i> Daily lecture attendance tracked live on the portal
+                <i className="fa-solid fa-file-pen mr-1.5 text-secondary"></i> Daily lecture attendance tracked live on the portal
               </span>
               <span className="mx-8">
-                <i className="fa-solid fa-id-card mr-1.5"></i> Students must carry their college ID card on campus
+                <i className="fa-solid fa-id-card mr-1.5 text-secondary"></i> Students must carry their college ID card on campus
               </span>
               <span className="mx-8">
-                <i className="fa-solid fa-circle-info mr-1.5"></i> Admissions open for BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), D.Com &amp; DIT (PBTE Lahore)
+                <i className="fa-solid fa-circle-info mr-1.5 text-secondary"></i> Admissions open for BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), D.Com &amp; DIT (PBTE Lahore)
               </span>
               <span className="mx-8">
-                <i className="fa-solid fa-calendar-check mr-1.5"></i> Attendance minimum requirement: 75%
+                <i className="fa-solid fa-calendar-check mr-1.5 text-secondary"></i> Attendance minimum requirement: 75%
               </span>
               <span className="mx-8">
-                <i className="fa-solid fa-file-pen mr-1.5"></i> Daily lecture attendance tracked live on the portal
+                <i className="fa-solid fa-file-pen mr-1.5 text-secondary"></i> Daily lecture attendance tracked live on the portal
               </span>
               <span className="mx-8">
-                <i className="fa-solid fa-id-card mr-1.5"></i> Students must carry their college ID card on campus
+                <i className="fa-solid fa-id-card mr-1.5 text-secondary"></i> Students must carry their college ID card on campus
               </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Hero */}
-      <section id="home" className="relative overflow-hidden px-6 lg:px-12 pt-14 lg:pt-24 pb-20 max-w-7xl mx-auto">
-        <div className="absolute -top-10 -right-10 w-72 h-72 bg-emerald-200/50 a-blob blur-2xl -z-10 pointer-events-none"></div>
-        <div className="absolute bottom-0 -left-10 w-64 h-64 bg-teal-200/40 a-blob blur-2xl -z-10 pointer-events-none"></div>
-        <i className="fa-solid fa-graduation-cap text-emerald-200 text-8xl absolute top-10 right-1/3 a-float -z-10 pointer-events-none"></i>
-        <i className="fa-solid fa-book-open text-emerald-100 text-7xl absolute bottom-10 right-10 a-tilt -z-10 pointer-events-none"></i>
-        <i className="fa-solid fa-calculator text-teal-100 text-6xl absolute top-1/2 left-4 a-float -z-10 pointer-events-none"></i>
+      <main className="flex-1">
+        {/* Stitch Hero Section */}
+        <section id="home" className="relative bg-primary overflow-hidden">
+          <img
+            src={CAMPUS_PHOTO_URL}
+            alt="Govt. Graduate College of Commerce, Kamoke campus building"
+            className="absolute inset-0 w-full h-full object-cover object-center stitch-kenburns"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-[#061B35] via-[#061B35]/90 to-[#061B35]/55"
+            aria-hidden="true"
+          />
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="a-fadeleft">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-full text-xs font-semibold">
-              <i className="fa-solid fa-wand-magic-sparkles fa-beat"></i> Higher Education Department Punjab
+          <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20">
+            <div className="max-w-3xl flex flex-col gap-3 a-fadeleft">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-container/90 border border-secondary/50 text-secondary rounded-full text-xs font-semibold w-fit stitch-breathe">
+                <i className="fa-solid fa-building-columns"></i> Higher Education Department Punjab
+              </div>
+              <p className="font-headline text-lg md:text-xl font-semibold text-on-primary/90 mt-1">Welcome to</p>
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-on-primary tracking-tight leading-[1.12]">
+                Govt. Graduate College of Commerce{' '}
+                <span className="stitch-text-gold-shimmer">Kamoke</span>
+              </h1>
+              <p className="font-title text-base sm:text-lg font-semibold text-secondary">
+                Learn • Account • Lead — Commerce &amp; IT Education
+              </p>
+              <p className="font-body text-sm sm:text-base text-on-primary/90 max-w-2xl leading-relaxed">
+                Official student and academic management portal for BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), and D.Com &amp; DIT (Punjab Board of Technical Education, Lahore). Admissions, attendance, timetable, and campus notices.
+              </p>
             </div>
-            <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-slate-900">
-              Govt. Graduate College of Commerce <span className="text-emerald-700">Kamoke</span>
-            </h1>
-            <p className="mt-4 text-lg font-semibold text-emerald-800">
-              <span className="typewriter">Learn • Account • Lead — Commerce Education</span>
-            </p>
-            <p className="mt-4 text-slate-600 text-lg max-w-xl leading-relaxed">
-              Official student and academic management portal for BSIT &amp; ADP Commerce (UOG), I.Com (BISE Gujranwala), and D.Com &amp; DIT (Punjab Board of Technical Education, Lahore). Admissions, attendance, timetable, and campus notices.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link to="/login" className="landing-btn-primary">
-                <i className="fa-solid fa-right-to-bracket mr-2"></i>Sign In to Portal{' '}
-                <i className="fa-solid fa-arrow-right fa-fade ml-2"></i>
+
+            {/* 5 White Feature Cards (Stitch Reference Layout) */}
+            <div
+              id="hero-features"
+              className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 md:gap-4 max-w-4xl mt-8 items-stretch a-faderight"
+            >
+              {HERO_FEATURES.map((feat) =>
+                feat.isRoute ? (
+                  <Link
+                    key={feat.label}
+                    to={feat.to}
+                    className="stitch-hero-card p-4 flex flex-col items-center justify-center text-center gap-2 min-h-[114px]"
+                  >
+                    <span
+                      className="material-symbols-outlined hero-card-icon text-3xl text-primary"
+                      aria-hidden="true"
+                      style={{ fontVariationSettings: "'FILL' 1" }}
+                    >
+                      {feat.icon}
+                    </span>
+                    <span className="font-title text-sm font-semibold text-primary leading-tight">
+                      {feat.label}
+                    </span>
+                  </Link>
+                ) : (
+                  <a
+                    key={feat.label}
+                    href={feat.to}
+                    className="stitch-hero-card p-4 flex flex-col items-center justify-center text-center gap-2 min-h-[114px]"
+                  >
+                    <span
+                      className="material-symbols-outlined hero-card-icon text-3xl text-primary"
+                      aria-hidden="true"
+                      style={{ fontVariationSettings: "'FILL' 1" }}
+                    >
+                      {feat.icon}
+                    </span>
+                    <span className="font-title text-sm font-semibold text-primary leading-tight">
+                      {feat.label}
+                    </span>
+                  </a>
+                )
+              )}
+            </div>
+
+            {/* Action Buttons (Stitch Reference Layout + Preserved Routes) */}
+            <div className="hero-actions flex flex-wrap items-center gap-3 mt-7">
+              <Link
+                to="/login"
+                className="stitch-shimmer inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary-container border border-white/25 text-on-primary font-label text-sm font-semibold transition hover:-translate-y-0.5 hover:border-secondary"
+              >
+                <i className="fa-solid fa-right-to-bracket text-secondary"></i>
+                <span>Sign In to Portal</span>
               </Link>
-              <Link to="/register" className="landing-btn-outline">
-                <i className="fa-solid fa-user-plus mr-2"></i>New Student Registration
+
+              <Link
+                to="/register"
+                className="stitch-shimmer inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-secondary text-on-secondary font-label text-sm font-bold shadow-md transition hover:-translate-y-0.5 hover:bg-secondary-container"
+              >
+                <i className="fa-solid fa-user-plus"></i>
+                <span>New Student Registration</span>
               </Link>
             </div>
-            <div className="mt-8 flex items-center gap-3 text-xs text-slate-500">
-              <i className="fa-solid fa-shield-halved text-emerald-600 text-base"></i>
-              Role-based access control for Principal, Faculty, Staff and Students
+
+            <div className="mt-6 flex items-center gap-2.5 text-xs text-on-primary/80">
+              <i className="fa-solid fa-shield-halved text-secondary text-sm"></i>
+              <span>Role-based access control for Principal, Faculty, Staff and Students</span>
             </div>
           </div>
+        </section>
 
-          <div className="a-faderight">
-            <div className="card p-6 lg:p-8 shadow-lg bg-white">
-              <div className="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
-                <div>
-                  <div className="text-xs text-slate-400 uppercase font-semibold">Campus Overview</div>
-                  <div className="font-bold text-slate-900 text-lg">Academic Programs</div>
+        {/* Academic Statistics Band */}
+        <section className="grad-anim text-white border-y border-secondary/30">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
+            <div className="reveal">
+              <i className="fa-solid fa-user-graduate text-2xl sm:text-3xl mb-2 text-secondary"></i>
+              <div className="text-3xl sm:text-4xl font-bold font-display">{counts.programs}</div>
+              <div className="text-xs sm:text-sm text-on-primary/85 mt-1">Academic Programs</div>
+            </div>
+            <div className="reveal">
+              <i className="fa-solid fa-layer-group text-2xl sm:text-3xl mb-2 text-secondary"></i>
+              <div className="text-3xl sm:text-4xl font-bold font-display">{counts.semesters}</div>
+              <div className="text-xs sm:text-sm text-on-primary/85 mt-1">Semesters (BS)</div>
+            </div>
+            <div className="reveal">
+              <i className="fa-solid fa-sun text-2xl sm:text-3xl mb-2 text-secondary"></i>
+              <div className="text-3xl sm:text-4xl font-bold font-display">{counts.shifts}</div>
+              <div className="text-xs sm:text-sm text-on-primary/85 mt-1">Shifts: Morning / Evening</div>
+            </div>
+            <div className="reveal">
+              <i className="fa-solid fa-user-shield text-2xl sm:text-3xl mb-2 text-secondary"></i>
+              <div className="text-3xl sm:text-4xl font-bold font-display">{counts.roles}</div>
+              <div className="text-xs sm:text-sm text-on-primary/85 mt-1">Portal Roles</div>
+            </div>
+          </div>
+        </section>
+
+        {/* About the College (Stitch Layout + Existing Affiliation Highlights) */}
+        <section id="about" className="bg-surface-container-low py-16 md:py-20">
+          <div className="max-w-7xl mx-auto px-4 md:px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left: Real Campus Building Photo + Affiliations */}
+              <div className="lg:col-span-5 reveal-left space-y-4">
+                <div className="rounded-xl overflow-hidden shadow-md bg-surface border border-primary/10">
+                  <img
+                    src={CAMPUS_PHOTO_URL}
+                    alt="Govt. Graduate College of Commerce, Kamoke building and campus lawn"
+                    className="w-full aspect-[4/3] object-cover"
+                  />
                 </div>
-                <span className="text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full font-medium shrink-0">
-                  <i className="fa-solid fa-link mr-1"></i>UOG • BISE • PBTE
-                </span>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="card p-3.5 text-center">
+                    <i className="fa-solid fa-landmark text-xl text-primary"></i>
+                    <div className="font-semibold text-sm mt-1.5 text-primary">Public Sector</div>
+                    <div className="text-xs text-on-surface-variant">Govt. of the Punjab</div>
+                  </div>
+                  <div className="card p-3.5 text-center">
+                    <i className="fa-solid fa-award text-xl text-primary"></i>
+                    <div className="font-semibold text-sm mt-1.5 text-primary">UOG Affiliated</div>
+                    <div className="text-xs text-on-surface-variant">BSIT &amp; ADP Commerce</div>
+                  </div>
+                  <div className="card p-3.5 text-center">
+                    <i className="fa-solid fa-school text-xl text-primary"></i>
+                    <div className="font-semibold text-sm mt-1.5 text-primary">BISE Gujranwala</div>
+                    <div className="text-xs text-on-surface-variant">I.Com (Intermediate)</div>
+                  </div>
+                  <div className="card p-3.5 text-center">
+                    <i className="fa-solid fa-microchip text-xl text-primary"></i>
+                    <div className="font-semibold text-sm mt-1.5 text-primary">PBTE Lahore</div>
+                    <div className="text-xs text-on-surface-variant">D.Com &amp; DIT Programs</div>
+                  </div>
+                </div>
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/70 transition">
-                  <i className="fa-solid fa-laptop-code text-emerald-700 fa-bounce mb-1"></i>
-                  <div className="font-bold text-emerald-800 text-sm">BSIT</div>
-                  <div className="text-xs text-slate-500 mt-0.5">4-Year Degree • 8 Semesters • UOG</div>
+
+              {/* Right: Introduction, Vision & Mission */}
+              <div className="lg:col-span-7 reveal-right flex flex-col gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center gap-2">
+                    <span className="w-6 h-0.5 bg-secondary inline-block" aria-hidden="true"></span>
+                    <span className="font-label text-xs font-bold text-primary tracking-wider uppercase">
+                      ABOUT THE COLLEGE
+                    </span>
+                  </div>
+                  <h2 className="font-headline text-2xl sm:text-3xl font-bold text-primary leading-tight">
+                    A premier public-sector college for commerce &amp; business education
+                  </h2>
                 </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/70 transition">
-                  <i className="fa-solid fa-scroll text-emerald-700 fa-beat mb-1"></i>
-                  <div className="font-bold text-emerald-800 text-sm">ADP Commerce</div>
-                  <div className="text-xs text-slate-500 mt-0.5">2-Year Associate • 4 Semesters • UOG</div>
-                </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/70 transition">
-                  <i className="fa-solid fa-book-open-reader text-emerald-700 fa-flip mb-1"></i>
-                  <div className="font-bold text-emerald-800 text-sm">I.Com</div>
-                  <div className="text-xs text-slate-500 mt-0.5">1st &amp; 2nd Year • BISE Gujranwala</div>
-                </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/70 transition">
-                  <i className="fa-solid fa-briefcase text-emerald-700 fa-shake mb-1"></i>
-                  <div className="font-bold text-emerald-800 text-sm">D.Com</div>
-                  <div className="text-xs text-slate-500 mt-0.5">Part 1 &amp; 2 • PBTE Lahore</div>
-                </div>
-                <div className="col-span-2 p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/70 transition flex items-center justify-between gap-3">
-                  <div>
-                    <div className="font-bold text-emerald-800 text-sm">
-                      <i className="fa-solid fa-microchip text-emerald-700 mr-1.5"></i>DIT (Diploma in Information Technology)
+
+                <p className="font-body text-on-surface-variant leading-relaxed">
+                  Govt. Graduate College of Commerce, Kamoke is a public-sector institution in Kamoke, Gujranwala District, operating under the Higher Education Department, Government of the Punjab. The college offers BSIT and ADP Commerce affiliated with the University of Gujrat (UOG), Intermediate in Commerce (I.Com) affiliated with BISE Gujranwala, and technical/commerce diplomas (DIT &amp; D.Com) affiliated with the Punjab Board of Technical Education (PBTE), Lahore.
+                </p>
+                <p className="font-body text-on-surface-variant leading-relaxed">
+                  This portal digitises daily academic operations: student records, lecture attendance, timetables, coursework and official notices, all in one secure place.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                  <div className="card p-4 flex flex-col gap-2">
+                    <div className="flex items-center gap-3">
+                      <span className="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 shadow-sm">
+                        <i className="fa-solid fa-eye"></i>
+                      </span>
+                      <h3 className="font-title text-base font-bold text-primary">Vision</h3>
                     </div>
-                    <div className="text-xs text-slate-500 mt-0.5">1-Year Technical Diploma • Punjab Board of Technical Education, Lahore</div>
+                    <p className="text-sm text-on-surface-variant leading-relaxed">
+                      Produce skilled, ethical commerce graduates ready for industry and higher study.
+                    </p>
                   </div>
-                  <span className="text-[11px] font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full shrink-0">PBTE Lahore</span>
+
+                  <div className="card p-4 flex flex-col gap-2">
+                    <div className="flex items-center gap-3">
+                      <span className="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 shadow-sm">
+                        <i className="fa-solid fa-bullseye"></i>
+                      </span>
+                      <h3 className="font-title text-base font-bold text-primary">Mission</h3>
+                    </div>
+                    <p className="text-sm text-on-surface-variant leading-relaxed">
+                      Quality, affordable and accessible education with modern, transparent administration.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Stats */}
-      <section className="grad-anim text-white shadow-inner">
-        <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          <div className="reveal">
-            <i className="fa-solid fa-user-graduate text-3xl mb-2 fa-bounce"></i>
-            <div className="text-4xl font-extrabold">{counts.programs}</div>
-            <div className="text-sm opacity-90 mt-1">Academic Programs</div>
-          </div>
-          <div className="reveal">
-            <i className="fa-solid fa-layer-group text-3xl mb-2 fa-beat"></i>
-            <div className="text-4xl font-extrabold">{counts.semesters}</div>
-            <div className="text-sm opacity-90 mt-1">Semesters (BS)</div>
-          </div>
-          <div className="reveal">
-            <i className="fa-solid fa-sun text-3xl mb-2 fa-spin" style={{ animationDuration: '6s' }}></i>
-            <div className="text-4xl font-extrabold">{counts.shifts}</div>
-            <div className="text-sm opacity-90 mt-1">Shifts: Morning / Evening</div>
-          </div>
-          <div className="reveal">
-            <i className="fa-solid fa-user-shield text-3xl mb-2 fa-fade"></i>
-            <div className="text-4xl font-extrabold">{counts.roles}</div>
-            <div className="text-sm opacity-90 mt-1">Portal Roles</div>
-          </div>
-        </div>
-      </section>
+        {/* Principal's Information & Message */}
+        <section id="principal" className="bg-surface py-16 md:py-20 border-b border-outline-variant/40">
+          <div className="max-w-7xl mx-auto px-4 md:px-6">
+            <div className="card p-6 sm:p-10 bg-surface border border-primary/15 shadow-lg relative overflow-hidden reveal">
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary via-secondary to-primary" aria-hidden="true" />
+              <div className="flex flex-col md:flex-row items-center gap-8">
+                <div className="relative shrink-0">
+                  <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-4 border-secondary/70 shadow-md bg-surface-container-low">
+                    <PrincipalPhoto className="w-full h-full" />
+                  </div>
+                  <div className="absolute -bottom-3 -right-3 rounded-xl shadow-lg border-2 border-secondary bg-white">
+                    <CollegeLogo className="w-14 h-14 rounded-xl" />
+                  </div>
+                </div>
 
-      {/* About */}
-      <section id="about" className="px-6 lg:px-12 py-20 max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="reveal-left">
-            <span className="text-emerald-700 font-semibold text-sm tracking-wide">
-              <i className="fa-solid fa-circle-info mr-1.5"></i>ABOUT THE COLLEGE
-            </span>
-            <h2 className="text-3xl font-bold mt-2 text-slate-900 leading-tight">
-              A premier public-sector college for commerce & business education
-            </h2>
-            <p className="mt-4 text-slate-600 leading-relaxed">
-              Govt. Graduate College of Commerce, Kamoke is a public-sector institution in Kamoke, Gujranwala District, operating under the Higher Education Department, Government of the Punjab. The college offers BSIT and ADP Commerce affiliated with the University of Gujrat (UOG), Intermediate in Commerce (I.Com) affiliated with BISE Gujranwala, and technical/commerce diplomas (DIT &amp; D.Com) affiliated with the Punjab Board of Technical Education (PBTE), Lahore.
-            </p>
-            <p className="mt-3 text-slate-600 leading-relaxed">
-              This portal digitises daily academic operations: student records, lecture attendance, timetables, coursework and official notices, all in one secure place.
-            </p>
-            <div className="mt-6 grid sm:grid-cols-2 gap-4">
-              <div className="flex gap-3 items-start">
-                <span className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-700 grid place-items-center shrink-0 shadow-sm">
-                  <i className="fa-solid fa-eye"></i>
-                </span>
-                <div>
-                  <div className="font-semibold text-slate-900">Vision</div>
-                  <p className="text-sm text-slate-500 mt-0.5">
-                    Produce skilled, ethical commerce graduates ready for industry and higher study.
+                <div className="flex-1 text-center md:text-left">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary text-secondary text-xs font-semibold">
+                    <i className="fa-solid fa-user-tie"></i> College Leadership
+                  </div>
+                  <h2 className="mt-3 text-2xl sm:text-3xl font-bold text-primary font-headline">
+                    {PRINCIPAL_INFO.name}
+                  </h2>
+                  <p className="text-sm font-semibold text-on-surface-variant mt-1">
+                    {PRINCIPAL_INFO.designation} • {PRINCIPAL_INFO.college}
                   </p>
-                </div>
-              </div>
-              <div className="flex gap-3 items-start">
-                <span className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-700 grid place-items-center shrink-0 shadow-sm">
-                  <i className="fa-solid fa-bullseye"></i>
-                </span>
-                <div>
-                  <div className="font-semibold text-slate-900">Mission</div>
-                  <p className="text-sm text-slate-500 mt-0.5">
-                    Quality, affordable and accessible education with modern, transparent administration.
+                  <p className="mt-4 text-on-surface-variant leading-relaxed max-w-2xl">
+                    “Our mission at Govt. Graduate College of Commerce, Kamoke is to cultivate disciplined, knowledgeable, and ethical commerce graduates equipped for modern industry and higher education. Through this digital portal, students, faculty, and administration stay seamlessly connected.”
                   </p>
+                  <div className="principal-contact-pills mt-5 flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs text-primary">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/60 font-medium">
+                      <i className="fa-solid fa-building-columns text-secondary"></i> Higher Education Department, Punjab
+                    </span>
+                    <a
+                      href={`mailto:${COLLEGE_CONTACT.email}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/60 font-medium hover:border-secondary hover:bg-primary hover:text-white transition"
+                    >
+                      <i className="fa-solid fa-envelope text-secondary"></i> {COLLEGE_CONTACT.email}
+                    </a>
+                    <a
+                      href={COLLEGE_CONTACT.phoneHref}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/60 font-medium hover:border-secondary hover:bg-primary hover:text-white transition"
+                    >
+                      <i className="fa-solid fa-phone text-secondary"></i> {COLLEGE_CONTACT.phone}
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        </section>
 
-          <div className="reveal-right grid grid-cols-2 gap-4">
-            <div className="card p-5 text-center">
-              <i className="fa-solid fa-landmark text-3xl text-emerald-700 a-float"></i>
-              <div className="font-semibold mt-3 text-slate-900">Public Sector</div>
-              <div className="text-xs text-slate-500">Govt. of the Punjab • Kamoke</div>
-            </div>
-            <div className="card p-5 text-center mt-6">
-              <i className="fa-solid fa-award text-3xl text-emerald-700 a-tilt"></i>
-              <div className="font-semibold mt-3 text-slate-900">UOG Affiliated</div>
-              <div className="text-xs text-slate-500">BSIT &amp; ADP Commerce</div>
-            </div>
-            <div className="card p-5 text-center">
-              <i className="fa-solid fa-school text-3xl text-emerald-700 a-float"></i>
-              <div className="font-semibold mt-3 text-slate-900">BISE Gujranwala</div>
-              <div className="text-xs text-slate-500">I.Com (Intermediate)</div>
-            </div>
-            <div className="card p-5 text-center mt-6">
-              <i className="fa-solid fa-microchip text-3xl text-emerald-700 a-tilt"></i>
-              <div className="font-semibold mt-3 text-slate-900">PBTE Lahore</div>
-              <div className="text-xs text-slate-500">D.Com &amp; DIT Programs</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Principal's Message */}
-      <section id="principal" className="px-6 lg:px-12 pb-20 max-w-7xl mx-auto">
-        <div className="card p-6 sm:p-10 bg-white border border-emerald-100 shadow-lg relative overflow-hidden reveal">
-          <div className="flex flex-col md:flex-row items-center gap-8">
-            <div className="relative shrink-0">
-              <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-4 border-emerald-100 shadow-md bg-slate-100">
-                <PrincipalPhoto className="w-full h-full" />
-              </div>
-              <div className="absolute -bottom-3 -right-3 rounded-xl shadow-lg border-2 border-white">
-                <CollegeLogo className="w-14 h-14 rounded-xl" />
-              </div>
-            </div>
-
-            <div className="flex-1 text-center md:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-                <i className="fa-solid fa-user-tie"></i> College Leadership
-              </div>
-              <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900">
-                {PRINCIPAL_INFO.name}
+        {/* Academic Programs (Stitch Navy Cards + Preserved Detailed Tabs) */}
+        <section id="programs" className="bg-surface-container-low py-16 md:py-20">
+          <div className="max-w-7xl mx-auto px-4 md:px-6">
+            <div className="text-center flex flex-col items-center gap-2 reveal">
+              <span className="text-primary font-semibold text-xs tracking-wider uppercase">
+                <i className="fa-solid fa-graduation-cap text-secondary mr-1.5"></i>PROGRAMS
+              </span>
+              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-primary uppercase tracking-wide">
+                Degrees &amp; Programs Offered
               </h2>
-              <p className="text-sm font-semibold text-emerald-700 mt-1">
-                {PRINCIPAL_INFO.designation} • {PRINCIPAL_INFO.college}
-              </p>
-              <p className="mt-4 text-slate-600 leading-relaxed max-w-2xl">
-                “Our mission at Govt. Graduate College of Commerce, Kamoke is to cultivate disciplined, knowledgeable, and ethical commerce graduates equipped for modern industry and higher education. Through this digital portal, students, faculty, and administration stay seamlessly connected.”
-              </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs text-slate-600">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-medium">
-                  <i className="fa-solid fa-building-columns text-emerald-700"></i> Higher Education Department, Punjab
-                </span>
-                <a
-                  href={`mailto:${COLLEGE_CONTACT.email}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-medium hover:border-emerald-300 hover:text-emerald-700 transition"
+              <div className="w-14 h-0.5 bg-secondary mt-1" aria-hidden="true"></div>
+            </div>
+
+            {/* 5 Program Cards Grid (Stitch Visual Style) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-10 items-stretch reveal">
+              {PROGRAMS_DATA.map((prog) => {
+                const isSelected = activeTab === prog.id
+                return (
+                  <button
+                    key={prog.id}
+                    type="button"
+                    onClick={() => setActiveTab(prog.id)}
+                    className={`stitch-program-card text-left flex flex-col h-full ${
+                      isSelected ? 'is-selected' : ''
+                    }`}
+                  >
+                    <div className="px-4 py-4 bg-primary-container/80 border-b border-white/10 flex items-center justify-between">
+                      <span className="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shadow-sm">
+                        <i className={`fa-solid ${prog.icon} text-lg`}></i>
+                      </span>
+                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-secondary border border-secondary/30">
+                        {prog.boardShort}
+                      </span>
+                    </div>
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                      <div>
+                        <h3 className="font-title text-base font-bold text-on-primary">{prog.title}</h3>
+                        <p className="text-xs text-on-primary/75 mt-1">{prog.subtitle}</p>
+                      </div>
+                      <div className="pt-2 text-xs font-semibold text-secondary flex items-center gap-1">
+                        <span>{isSelected ? 'Selected Details Below' : 'View Details'}</span>
+                        <i className="fa-solid fa-arrow-right text-[10px]"></i>
+                      </div>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Interactive Program Tabs */}
+            <div className="program-tabs-row mt-10 flex flex-wrap justify-center gap-3 reveal">
+              {PROGRAMS_DATA.map((prog) => (
+                <button
+                  key={prog.id}
+                  type="button"
+                  onClick={() => setActiveTab(prog.id)}
+                  className={`tab-btn px-5 py-2.5 rounded-full border text-sm font-semibold transition ${
+                    activeTab === prog.id ? 'active' : 'bg-surface hover:bg-surface-container'
+                  }`}
                 >
-                  <i className="fa-solid fa-envelope text-emerald-700"></i> {COLLEGE_CONTACT.email}
-                </a>
-                <a
-                  href={COLLEGE_CONTACT.phoneHref}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-medium hover:border-emerald-300 hover:text-emerald-700 transition"
+                  <i className={`fa-solid ${prog.icon} mr-2`}></i>
+                  {prog.shortTitle}
+                </button>
+              ))}
+            </div>
+
+            {/* Selected Program Details Card */}
+            <div className="mt-14 max-w-4xl mx-auto">
+              <div key={selectedProgram.id} className="tab-pane a-zoom">
+                <div className="card p-7 sm:p-9 min-h-[300px] flex flex-col justify-between shadow-sm border border-primary/15">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b border-outline-variant/40">
+                      <div>
+                        <h3 className="text-xl font-bold text-primary font-headline">
+                          {selectedProgram.title}
+                        </h3>
+                        <div className="flex flex-wrap gap-x-6 gap-y-2.5 text-sm mt-3 text-on-surface-variant font-medium">
+                          <span>
+                            <i className="fa-solid fa-hourglass-half text-secondary mr-1.5"></i>
+                            {selectedProgram.duration}
+                          </span>
+                          <span>
+                            <i className="fa-solid fa-layer-group text-secondary mr-1.5"></i>
+                            {selectedProgram.structure}
+                          </span>
+                          <span>
+                            <i className="fa-solid fa-building-columns text-secondary mr-1.5"></i>
+                            {selectedProgram.affiliation}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-on-surface-variant leading-7">
+                      {selectedProgram.description}
+                    </p>
+                  </div>
+                  <div className="mt-7 pt-2 flex flex-wrap gap-2.5 text-xs font-semibold">
+                    {selectedProgram.tags.map((tag) => (
+                      <span
+                        key={tag.label}
+                        className="bg-primary/5 border border-primary/15 text-primary px-3.5 py-2 rounded-full"
+                      >
+                        <i className={`fa-solid ${tag.icon} text-secondary mr-1.5`}></i>
+                        {tag.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Core Academic Modules */}
+        <section id="modules" className="bg-surface py-16 md:py-20">
+          <div className="max-w-7xl mx-auto px-4 md:px-6">
+            <div className="text-center flex flex-col items-center gap-2 reveal">
+              <span className="text-primary font-semibold text-xs tracking-wider uppercase">
+                <i className="fa-solid fa-cubes text-secondary mr-1.5"></i>PORTAL MODULES
+              </span>
+              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-primary uppercase tracking-wide">
+                Core Academic Modules
+              </h2>
+              <div className="w-14 h-0.5 bg-secondary mt-1" aria-hidden="true"></div>
+              <p className="text-sm text-on-surface-variant mt-2 max-w-xl">
+                Designed specifically for college operations and intermediate/semester workflows.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+              {CORE_MODULES.map((mod) => (
+                <div key={mod.title} className="card p-6 reveal">
+                  <div className="ico w-12 h-12 rounded-xl grid place-items-center mb-4 text-lg">
+                    <i className={`fa-solid ${mod.icon}`}></i>
+                  </div>
+                  <h3 className="font-title font-bold text-base text-primary">{mod.title}</h3>
+                  <p className="text-sm text-on-surface-variant mt-1.5 leading-relaxed">{mod.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Role-Based Access & Institutional Strengths (Stitch Dark Navy Section) */}
+        <section id="roles" className="relative bg-primary text-on-primary py-16 md:py-20 overflow-hidden">
+          <img
+            src={CAMPUS_PHOTO_URL}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none"
+          />
+          <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6">
+            <div className="text-center flex flex-col items-center gap-2 reveal">
+              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-on-primary tracking-wide uppercase">
+                <i className="fa-solid fa-user-lock text-secondary mr-2"></i>Role-Based Access
+              </h2>
+              <div className="w-14 h-0.5 bg-secondary" aria-hidden="true"></div>
+              <p className="text-on-primary/80 text-sm mt-1">
+                Everyone sees only what they need with clear role permissions.
+              </p>
+            </div>
+
+            {/* 4 Role Cards */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+              {ROLE_CARDS.map((rc) => (
+                <div
+                  key={rc.title}
+                  className="reveal bg-primary-container/90 border border-white/15 rounded-xl p-6 hover:border-secondary hover:-translate-y-1 transition text-center backdrop-blur-sm shadow-md"
                 >
-                  <i className="fa-solid fa-phone text-emerald-700"></i> {COLLEGE_CONTACT.phone}
-                </a>
-              </div>
+                  <div className="w-14 h-14 mx-auto rounded-full bg-white/10 border border-secondary/40 flex items-center justify-center mb-3">
+                    <i className={`fa-solid ${rc.icon} text-2xl text-secondary`}></i>
+                  </div>
+                  <h3 className="font-title font-bold text-base text-on-primary">{rc.title}</h3>
+                  <p className="text-xs text-on-primary/80 mt-2 leading-relaxed">{rc.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* 7-Pillar Highlights Strip (Stitch Why-Choose-Us Visual Motif) */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-y-6 mt-12 pt-10 border-t border-white/15 reveal">
+              {CAMPUS_STRENGTHS.map((item, idx) => (
+                <div
+                  key={item.label}
+                  className={`flex flex-col items-center text-center gap-2 px-3 ${
+                    idx < CAMPUS_STRENGTHS.length - 1 ? 'lg:border-r lg:border-white/15' : ''
+                  }`}
+                >
+                  <span
+                    className="material-symbols-outlined text-3xl text-secondary"
+                    aria-hidden="true"
+                    style={{ fontVariationSettings: "'FILL' 0, 'wght' 300" }}
+                  >
+                    {item.icon}
+                  </span>
+                  <span className="font-title text-xs sm:text-sm font-semibold text-on-primary leading-snug">
+                    {item.label}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Programs tabs */}
-      <section id="programs" className="bg-white border-y border-slate-200">
-        <div className="px-6 lg:px-12 py-20 max-w-7xl mx-auto">
-          <div className="text-center reveal">
-            <span className="text-emerald-700 font-semibold text-sm">
-              <i className="fa-solid fa-graduation-cap mr-1.5"></i>PROGRAMS
-            </span>
-            <h2 className="text-3xl font-bold mt-2 text-slate-900">Degrees & Programs Offered</h2>
-          </div>
+        {/* Campus Facilities */}
+        <section id="facilities" className="bg-surface-container-low py-16 md:py-20">
+          <div className="max-w-7xl mx-auto px-4 md:px-6">
+            <div className="text-center flex flex-col items-center gap-2 reveal">
+              <span className="text-primary font-semibold text-xs tracking-wider uppercase">
+                <i className="fa-solid fa-building text-secondary mr-1.5"></i>CAMPUS
+              </span>
+              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-primary uppercase tracking-wide">
+                Campus Facilities
+              </h2>
+              <div className="w-14 h-0.5 bg-secondary mt-1" aria-hidden="true"></div>
+            </div>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-2 reveal">
-            <button
-              onClick={() => setActiveTab('t1')}
-              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${activeTab === 't1' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
-                }`}
-            >
-              <i className="fa-solid fa-laptop-code mr-1.5"></i>BSIT
-            </button>
-            <button
-              onClick={() => setActiveTab('t2')}
-              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${activeTab === 't2' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
-                }`}
-            >
-              <i className="fa-solid fa-scroll mr-1.5"></i>ADP Commerce
-            </button>
-            <button
-              onClick={() => setActiveTab('t3')}
-              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${activeTab === 't3' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
-                }`}
-            >
-              <i className="fa-solid fa-book-open-reader mr-1.5"></i>I.Com
-            </button>
-            <button
-              onClick={() => setActiveTab('t4')}
-              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${activeTab === 't4' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
-                }`}
-            >
-              <i className="fa-solid fa-briefcase mr-1.5"></i>D.Com
-            </button>
-            <button
-              onClick={() => setActiveTab('t5')}
-              className={`tab-btn px-4 py-2 rounded-full border text-sm font-medium transition ${activeTab === 't5' ? 'active' : 'bg-white text-slate-700 hover:bg-slate-50 border-slate-200'
-                }`}
-            >
-              <i className="fa-solid fa-microchip mr-1.5"></i>DIT
-            </button>
-          </div>
-
-          <div className="mt-8 max-w-4xl mx-auto">
-            {activeTab === 't1' && (
-              <div className="tab-pane a-zoom">
-                <div className="card p-6 shadow-sm">
-                  <div className="flex flex-wrap gap-4 text-sm mb-4 text-slate-700 font-medium">
-                    <span><i className="fa-solid fa-hourglass-half text-emerald-700 mr-1.5"></i>4 Years</span>
-                    <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>8 Semesters</span>
-                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>Affiliated with University of Gujrat (UOG)</span>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-10">
+              {FACILITIES.map((fac) => (
+                <div key={fac.title} className="card p-5 text-center reveal">
+                  <div className="ico w-12 h-12 mx-auto rounded-xl grid place-items-center text-xl">
+                    <i className={`fa-solid ${fac.icon}`}></i>
                   </div>
-                  <p className="text-slate-600 leading-relaxed">
-                    A comprehensive four-year BS in Information Technology (BSIT) degree affiliated with University of Gujrat (UOG), covering programming fundamentals, data structures, databases, web engineering, computer networks, and IT project management.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-code mr-1"></i>Programming</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-database mr-1"></i>Databases</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-network-wired mr-1"></i>Networking</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-globe mr-1"></i>Web Systems</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-gears mr-1"></i>Software Engineering</span>
+                  <h3 className="font-title font-bold text-primary mt-3 text-sm sm:text-base">
+                    {fac.title}
+                  </h3>
+                  <p className="text-xs text-on-surface-variant mt-1.5 leading-relaxed">{fac.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Latest College Notices */}
+        <section id="notices" className="bg-surface py-16 md:py-20 border-y border-outline-variant/40">
+          <div className="max-w-5xl mx-auto px-4 md:px-6">
+            <div className="text-center flex flex-col items-center gap-2 reveal">
+              <span className="text-primary font-semibold text-xs tracking-wider uppercase">
+                <i className="fa-solid fa-bell text-secondary mr-1.5"></i>NOTICE BOARD
+              </span>
+              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-primary uppercase tracking-wide">
+                Latest College Notices
+              </h2>
+              <div className="w-14 h-0.5 bg-secondary mt-1" aria-hidden="true"></div>
+            </div>
+
+            <div className="mt-10 space-y-3.5">
+              {NOTICES.map((n) => (
+                <div
+                  key={n.title}
+                  className="notice-item reveal-left flex flex-wrap sm:flex-nowrap gap-4 items-start p-4 sm:p-5 rounded-xl border border-outline-variant/60 bg-surface-container-low/60"
+                >
+                  <div className="w-14 shrink-0 text-center bg-primary text-on-primary rounded-lg py-1.5 border border-secondary/40">
+                    <div className="text-[11px] text-secondary font-bold tracking-wider">{n.month}</div>
+                    <div className="font-bold text-lg leading-tight">{n.day}</div>
+                  </div>
+                  <div className="flex-1 min-w-[200px]">
+                    <div className="font-bold text-primary">{n.title}</div>
+                    <p className="text-sm text-on-surface-variant mt-0.5">{n.desc}</p>
+                  </div>
+                  <span className={`text-xs px-2.5 py-1 rounded-full font-semibold shrink-0 ${n.badgeClass}`}>
+                    <i className={`fa-solid ${n.badgeIcon} mr-1`}></i>
+                    {n.badge}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Admissions & Required Documents */}
+        <section id="admission" className="bg-surface-container-low py-16 md:py-20">
+          <div className="max-w-7xl mx-auto px-4 md:px-6">
+            <div className="text-center flex flex-col items-center gap-2 reveal">
+              <span className="text-primary font-semibold text-xs tracking-wider uppercase">
+                <i className="fa-solid fa-door-open text-secondary mr-1.5"></i>ADMISSIONS
+              </span>
+              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-primary uppercase tracking-wide">
+                How to Get Admission
+              </h2>
+              <div className="w-14 h-0.5 bg-secondary mt-1" aria-hidden="true"></div>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+              {ADMISSION_STEPS.map((st) => (
+                <div key={st.title} className="reveal text-center">
+                  <div className="w-16 h-16 mx-auto rounded-full bg-primary text-secondary border-2 border-secondary grid place-items-center text-2xl shadow-md">
+                    <i className={`fa-solid ${st.icon}`}></i>
+                  </div>
+                  <div className="font-title font-bold mt-3 text-primary">{st.title}</div>
+                  <p className="text-xs sm:text-sm text-on-surface-variant mt-1">{st.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 card p-6 sm:p-7 reveal bg-surface">
+              <div className="font-title font-bold text-primary mb-4 flex items-center text-base sm:text-lg">
+                <i className="fa-solid fa-list-check text-secondary mr-2.5 text-xl"></i>
+                Documents Required for Admission
+              </div>
+              <ul className="grid sm:grid-cols-2 gap-3 text-sm text-on-surface-variant">
+                {REQUIRED_DOCUMENTS.map((doc) => (
+                  <li key={doc} className="flex items-start gap-2.5">
+                    <i className="fa-solid fa-circle-check text-secondary mt-0.5 shrink-0"></i>
+                    <span>{doc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Frequently Asked Questions */}
+        <section id="faq" className="bg-surface py-16 md:py-20 border-y border-outline-variant/40">
+          <div className="max-w-3xl mx-auto px-4 md:px-6">
+            <div className="text-center flex flex-col items-center gap-2 reveal">
+              <span className="text-primary font-semibold text-xs tracking-wider uppercase">
+                <i className="fa-solid fa-circle-question text-secondary mr-1.5"></i>FAQ
+              </span>
+              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-primary uppercase tracking-wide">
+                Frequently Asked Questions
+              </h2>
+              <div className="w-14 h-0.5 bg-secondary mt-1" aria-hidden="true"></div>
+            </div>
+
+            <div className="mt-10 space-y-3">
+              {FAQS.map((item, idx) => (
+                <div key={item.q} className={`acc card reveal ${openFaqs[idx] ? 'open' : ''}`}>
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(idx)}
+                    className="w-full flex justify-between items-center p-4 sm:p-5 text-left font-semibold text-primary"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <i className={`fa-solid ${item.icon} text-secondary`}></i>
+                      <span>{item.q}</span>
+                    </span>
+                    <i className="fa-solid fa-chevron-down acc-arrow text-on-surface-variant shrink-0 ml-2"></i>
+                  </button>
+                  <div className="acc-body px-4 sm:px-5 pb-4 text-sm text-on-surface-variant leading-relaxed">
+                    {item.a}
                   </div>
                 </div>
-              </div>
-            )}
+              ))}
+            </div>
+          </div>
+        </section>
 
-            {activeTab === 't2' && (
-              <div className="tab-pane a-zoom">
-                <div className="card p-6 shadow-sm">
-                  <div className="flex flex-wrap gap-4 text-sm mb-4 text-slate-700 font-medium">
-                    <span><i className="fa-solid fa-hourglass-half text-emerald-700 mr-1.5"></i>2 Years</span>
-                    <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>4 Semesters</span>
-                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>Affiliated with University of Gujrat (UOG)</span>
-                  </div>
-                  <p className="text-slate-600 leading-relaxed">
-                    A two-year Associate Degree Program in Commerce (ADP Commerce) affiliated with University of Gujrat (UOG), giving a solid foundation in financial accounting, economics, business laws, and IT, with a direct pathway to continue into the 5th semester of BS programs.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-briefcase mr-1"></i>Accounting Principles</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-calculator mr-1"></i>Business Math</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-scale-balanced mr-1"></i>Business Law</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-arrow-trend-up mr-1"></i>BS Pathway</span>
+        {/* Contact Information & Inquiry Form */}
+        <section id="contact" className="bg-surface-container-low py-16 md:py-20">
+          <div className="max-w-7xl mx-auto px-4 md:px-6">
+            <div className="text-center flex flex-col items-center gap-2 reveal">
+              <span className="text-primary font-semibold text-xs tracking-wider uppercase">
+                <i className="fa-solid fa-envelope text-secondary mr-1.5"></i>CONTACT
+              </span>
+              <h2 className="font-headline text-2xl sm:text-3xl font-bold text-primary uppercase tracking-wide">
+                Get in Touch
+              </h2>
+              <div className="w-14 h-0.5 bg-secondary mt-1" aria-hidden="true"></div>
+            </div>
+
+            <div className="grid lg:grid-cols-2 gap-8 mt-10">
+              <div className="space-y-4 reveal-left">
+                <div className="card p-5 flex gap-4 items-center">
+                  <span className="w-12 h-12 rounded-full bg-primary text-secondary grid place-items-center shrink-0">
+                    <i className="fa-solid fa-location-dot"></i>
+                  </span>
+                  <div>
+                    <div className="font-bold text-primary">Address</div>
+                    <div className="text-sm text-on-surface-variant">
+                      Govt. Graduate College of Commerce, Kamoke, District Gujranwala, Punjab, Pakistan
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
 
-            {activeTab === 't3' && (
-              <div className="tab-pane a-zoom">
-                <div className="card p-6 shadow-sm">
-                  <div className="flex flex-wrap gap-4 text-sm mb-4 text-slate-700 font-medium">
-                    <span><i className="fa-solid fa-hourglass-half text-emerald-700 mr-1.5"></i>2 Years</span>
-                    <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>1st Year &amp; 2nd Year</span>
-                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>BISE Gujranwala</span>
-                  </div>
-                  <p className="text-slate-600 leading-relaxed">
-                    Intermediate in Commerce (I.Com) with annual examinations conducted by BISE Gujranwala, covering principles of accounting, principles of commerce, banking, commercial geography, economics, and business mathematics &amp; statistics.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-book mr-1"></i>I.Com Part 1 &amp; 2</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-coins mr-1"></i>Accounting &amp; Banking</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-chart-line mr-1"></i>Economics</span>
+                <div className="card p-5 flex gap-4 items-center">
+                  <span className="w-12 h-12 rounded-full bg-primary text-secondary grid place-items-center shrink-0">
+                    <i className="fa-solid fa-phone"></i>
+                  </span>
+                  <div>
+                    <div className="font-bold text-primary">Phone</div>
+                    <div className="text-sm text-on-surface-variant">
+                      <a href={COLLEGE_CONTACT.phoneHref} className="hover:text-primary font-semibold transition">
+                        {COLLEGE_CONTACT.phone}
+                      </a>{' '}
+                      / Official Admission Desk
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
 
-            {activeTab === 't4' && (
-              <div className="tab-pane a-zoom">
-                <div className="card p-6 shadow-sm">
-                  <div className="flex flex-wrap gap-4 text-sm mb-4 text-slate-700 font-medium">
-                    <span><i className="fa-solid fa-hourglass-half text-emerald-700 mr-1.5"></i>2 Years</span>
-                    <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>Part 1 &amp; Part 2</span>
-                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>Punjab Board of Technical Education, Lahore</span>
-                  </div>
-                  <p className="text-slate-600 leading-relaxed">
-                    Diploma in Commerce (D.Com) affiliated with the Punjab Board of Technical Education (PBTE), Lahore, combining commercial accounting, office practice, shorthand/typing, business communication, and computer applications for practical careers.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-book mr-1"></i>D.Com Part 1 &amp; 2</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-calculator mr-1"></i>Book-Keeping &amp; Accounting</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-keyboard mr-1"></i>Office Practice &amp; Typing</span>
+                <div className="card p-5 flex gap-4 items-center">
+                  <span className="w-12 h-12 rounded-full bg-primary text-secondary grid place-items-center shrink-0">
+                    <i className="fa-solid fa-envelope"></i>
+                  </span>
+                  <div>
+                    <div className="font-bold text-primary">Email</div>
+                    <div className="text-sm text-on-surface-variant">
+                      <a href={`mailto:${COLLEGE_CONTACT.email}`} className="hover:text-primary font-semibold transition">
+                        {COLLEGE_CONTACT.email}
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
 
-            {activeTab === 't5' && (
-              <div className="tab-pane a-zoom">
-                <div className="card p-6 shadow-sm">
-                  <div className="flex flex-wrap gap-4 text-sm mb-4 text-slate-700 font-medium">
-                    <span><i className="fa-solid fa-hourglass-half text-emerald-700 mr-1.5"></i>1 Year</span>
-                    <span><i className="fa-solid fa-layer-group text-emerald-700 mr-1.5"></i>2 Semesters / Annual</span>
-                    <span><i className="fa-solid fa-building-columns text-emerald-700 mr-1.5"></i>Punjab Board of Technical Education, Lahore</span>
-                  </div>
-                  <p className="text-slate-600 leading-relaxed">
-                    Diploma in Information Technology (DIT) affiliated with the Punjab Board of Technical Education (PBTE), Lahore, offering hands-on training in computer applications, office automation, database management, networking, and web &amp; programming fundamentals.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-desktop mr-1"></i>Office Automation</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-database mr-1"></i>Database &amp; SQL</span>
-                    <span className="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full"><i className="fa-solid fa-network-wired mr-1"></i>Networking &amp; Web</span>
+                <div className="card p-5 flex gap-4 items-center">
+                  <span className="w-12 h-12 rounded-full bg-primary text-secondary grid place-items-center shrink-0">
+                    <i className="fa-solid fa-clock"></i>
+                  </span>
+                  <div>
+                    <div className="font-bold text-primary">Office Hours</div>
+                    <div className="text-sm text-on-surface-variant">Monday – Saturday, 8:00 AM – 2:00 PM</div>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
 
-      {/* Modules */}
-      <section id="modules" className="px-6 lg:px-12 py-20 max-w-7xl mx-auto">
-        <div className="text-center reveal">
-          <span className="text-emerald-700 font-semibold text-sm">
-            <i className="fa-solid fa-cubes mr-1.5"></i>PORTAL MODULES
-          </span>
-          <h2 className="text-3xl font-bold mt-2 text-slate-900">Core Academic Modules</h2>
-          <p className="text-sm text-slate-500 mt-1">Designed specifically for college operations and intermediate/semester workflows.</p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
-          <div className="card p-5 reveal">
-            <div className="ico w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center mb-3">
-              <i className="fa-solid fa-user-graduate"></i>
-            </div>
-            <div className="font-semibold text-slate-900">Student Enrollment</div>
-            <p className="text-sm text-slate-500 mt-1">Manage BSIT, ADP Commerce, I.Com, D.Com and DIT student records, roll numbers, sections and student files.</p>
-          </div>
-
-          <div className="card p-5 reveal">
-            <div className="ico w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center mb-3">
-              <i className="fa-solid fa-school"></i>
-            </div>
-            <div className="font-semibold text-slate-900">Programs & Semesters</div>
-            <p className="text-sm text-slate-500 mt-1">Organised by programs (BSIT, ADP Commerce, I.Com, D.Com, DIT), semesters 1 to 8 / annual parts, and morning/evening sections.</p>
-          </div>
-
-          <div className="card p-5 reveal">
-            <div className="ico w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center mb-3">
-              <i className="fa-solid fa-clipboard-check"></i>
-            </div>
-            <div className="font-semibold text-slate-900">Lecture Attendance</div>
-            <p className="text-sm text-slate-500 mt-1">Daily lecture-wise attendance marking with date filtering and real-time student percentage reports.</p>
-          </div>
-
-          <div className="card p-5 reveal">
-            <div className="ico w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center mb-3">
-              <i className="fa-solid fa-calendar-days"></i>
-            </div>
-            <div className="font-semibold text-slate-900">Academic Timetable</div>
-            <p className="text-sm text-slate-500 mt-1">Complete period schedules, lecture timings, faculty allocation and classroom management.</p>
-          </div>
-
-          <div className="card p-5 reveal">
-            <div className="ico w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center mb-3">
-              <i className="fa-solid fa-file-pen"></i>
-            </div>
-            <div className="font-semibold text-slate-900">Coursework & Study Material</div>
-            <p className="text-sm text-slate-500 mt-1">Professors share lecture outlines, reference slides and syllabus progress for every enrolled class.</p>
-          </div>
-
-          <div className="card p-5 reveal">
-            <div className="ico w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center mb-3">
-              <i className="fa-solid fa-bullhorn"></i>
-            </div>
-            <div className="font-semibold text-slate-900">College Notice Board</div>
-            <p className="text-sm text-slate-500 mt-1">Official administrative notifications, schedules, holidays and departmental announcements.</p>
-          </div>
-
-          <div className="card p-5 reveal">
-            <div className="ico w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center mb-3">
-              <i className="fa-solid fa-clock-rotate-left"></i>
-            </div>
-            <div className="font-semibold text-slate-900">Attendance History & Search</div>
-            <p className="text-sm text-slate-500 mt-1">Dedicated historical register to filter attendance records by date, semester, class, and roll number.</p>
-          </div>
-
-          <div className="card p-5 reveal">
-            <div className="ico w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center mb-3">
-              <i className="fa-solid fa-shield-halved"></i>
-            </div>
-            <div className="font-semibold text-slate-900">Secure Access Control</div>
-            <p className="text-sm text-slate-500 mt-1">Role-based authentication protecting student data, staff records and administrative logs.</p>
-          </div>
-
-          <div className="card p-5 reveal">
-            <div className="ico w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center mb-3">
-              <i className="fa-solid fa-chalkboard-user"></i>
-            </div>
-            <div className="font-semibold text-slate-900">Faculty & Staff</div>
-            <p className="text-sm text-slate-500 mt-1">Professor profiles, subject allocation, department management and faculty directory.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Roles */}
-      <section className="bg-emerald-900 text-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16">
-          <div className="text-center reveal">
-            <h2 className="text-3xl font-bold">
-              <i className="fa-solid fa-user-lock mr-2"></i>Role-Based Access
-            </h2>
-            <p className="text-emerald-200 text-sm mt-1">Everyone sees only what they need with clear role permissions.</p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
-            <div className="reveal bg-white/10 rounded-2xl p-5 hover:bg-white/20 transition text-center backdrop-blur-sm">
-              <i className="fa-solid fa-user-tie text-3xl fa-beat mb-2 text-emerald-300"></i>
-              <div className="font-semibold text-base">Principal / Admin</div>
-              <p className="text-xs text-emerald-100 mt-1">Full oversight, analytics, user management and college-wide notices.</p>
-            </div>
-            <div className="reveal bg-white/10 rounded-2xl p-5 hover:bg-white/20 transition text-center backdrop-blur-sm">
-              <i className="fa-solid fa-chalkboard-user text-3xl fa-bounce mb-2 text-emerald-300"></i>
-              <div className="font-semibold text-base">Faculty / Teachers</div>
-              <p className="text-xs text-emerald-100 mt-1">Lecture attendance marking, timetable schedules and class student lists.</p>
-            </div>
-            <div className="reveal bg-white/10 rounded-2xl p-5 hover:bg-white/20 transition text-center backdrop-blur-sm">
-              <i className="fa-solid fa-id-badge text-3xl fa-shake mb-2 text-emerald-300"></i>
-              <div className="font-semibold text-base">College Staff</div>
-              <p className="text-xs text-emerald-100 mt-1">Student enrollment, sections allocation, timetable management and office tasks.</p>
-            </div>
-            <div className="reveal bg-white/10 rounded-2xl p-5 hover:bg-white/20 transition text-center backdrop-blur-sm">
-              <i className="fa-solid fa-user-graduate text-3xl fa-flip mb-2 text-emerald-300"></i>
-              <div className="font-semibold text-base">Students</div>
-              <p className="text-xs text-emerald-100 mt-1">Check personal attendance percentage, timetable, profile, and campus notices.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Facilities */}
-      <section id="facilities" className="px-6 lg:px-12 py-20 max-w-7xl mx-auto">
-        <div className="text-center reveal">
-          <span className="text-emerald-700 font-semibold text-sm">
-            <i className="fa-solid fa-building mr-1.5"></i>CAMPUS
-          </span>
-          <h2 className="text-3xl font-bold mt-2 text-slate-900">Campus Facilities</h2>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
-          <div className="card p-5 text-center reveal">
-            <i className="fa-solid fa-book-bookmark text-3xl text-emerald-700 a-float"></i>
-            <div className="font-semibold mt-3 text-slate-900">Library</div>
-            <p className="text-xs text-slate-500 mt-1">Extensive commerce textbooks, reference volumes, journals and reading hall.</p>
-          </div>
-          <div className="card p-5 text-center reveal">
-            <i className="fa-solid fa-computer text-3xl text-emerald-700 a-float"></i>
-            <div className="font-semibold mt-3 text-slate-900">Computer Lab</div>
-            <p className="text-xs text-slate-500 mt-1">Modern PCs for practical IT lectures, accounting packages and research.</p>
-          </div>
-          <div className="card p-5 text-center reveal">
-            <i className="fa-solid fa-chalkboard text-3xl text-emerald-700 a-float"></i>
-            <div className="font-semibold mt-3 text-slate-900">Classrooms</div>
-            <p className="text-xs text-slate-500 mt-1">Spacious, airy lecture rooms equipped for morning and evening sessions.</p>
-          </div>
-          <div className="card p-5 text-center reveal">
-            <i className="fa-solid fa-futbol text-3xl text-emerald-700 a-float"></i>
-            <div className="font-semibold mt-3 text-slate-900">Sports & Grounds</div>
-            <p className="text-xs text-slate-500 mt-1">Cricket, badminton and athletic activities encouraging physical fitness.</p>
-          </div>
-          <div className="card p-5 text-center reveal">
-            <i className="fa-solid fa-mosque text-3xl text-emerald-700 a-float"></i>
-            <div className="font-semibold mt-3 text-slate-900">Prayer Area</div>
-            <p className="text-xs text-slate-500 mt-1">Dedicated, serene prayer hall on campus for faculty and students.</p>
-          </div>
-          <div className="card p-5 text-center reveal">
-            <i className="fa-solid fa-utensils text-3xl text-emerald-700 a-float"></i>
-            <div className="font-semibold mt-3 text-slate-900">Cafeteria</div>
-            <p className="text-xs text-slate-500 mt-1">Hygienic and affordable refreshments during break hours.</p>
-          </div>
-          <div className="card p-5 text-center reveal">
-            <i className="fa-solid fa-wifi text-3xl text-emerald-700 a-float"></i>
-            <div className="font-semibold mt-3 text-slate-900">Internet & Wi-Fi</div>
-            <p className="text-xs text-slate-500 mt-1">High-speed connectivity across computer labs and academic blocks.</p>
-          </div>
-          <div className="card p-5 text-center reveal">
-            <i className="fa-solid fa-people-group text-3xl text-emerald-700 a-float"></i>
-            <div className="font-semibold mt-3 text-slate-900">Societies</div>
-            <p className="text-xs text-slate-500 mt-1">Commerce club, debate teams, and annual literary & sports events.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Notices */}
-      <section id="notices" className="bg-white border-y border-slate-200">
-        <div className="px-6 lg:px-12 py-20 max-w-5xl mx-auto">
-          <div className="text-center reveal">
-            <span className="text-emerald-700 font-semibold text-sm">
-              <i className="fa-solid fa-bell mr-1.5"></i>NOTICE BOARD
-            </span>
-            <h2 className="text-3xl font-bold mt-2 text-slate-900">Latest College Notices</h2>
-          </div>
-          <div className="mt-8 space-y-3">
-            <div className="reveal-left flex gap-4 items-start p-4 rounded-xl border border-slate-200 hover:border-emerald-400 hover:shadow transition bg-slate-50/50">
-              <div className="w-12 shrink-0 text-center bg-emerald-50 rounded-lg py-1 border border-emerald-100">
-                <div className="text-xs text-emerald-700 font-semibold">NOV</div>
-                <div className="font-bold text-lg text-emerald-950">18</div>
-              </div>
-              <div className="flex-1">
-                <div className="font-semibold text-slate-900">Admissions Open — BSIT, ADP Commerce, I.Com, D.Com &amp; DIT</div>
-                <p className="text-sm text-slate-500">Eligible candidates can apply online or visit the admission office in person.</p>
-              </div>
-              <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full font-medium">
-                <i className="fa-solid fa-circle fa-fade text-[8px] mr-1"></i>New
-              </span>
-            </div>
-
-            <div className="reveal-left flex gap-4 items-start p-4 rounded-xl border border-slate-200 hover:border-emerald-400 hover:shadow transition bg-slate-50/50">
-              <div className="w-12 shrink-0 text-center bg-amber-50 rounded-lg py-1 border border-amber-100">
-                <div className="text-xs text-amber-700 font-semibold">NOV</div>
-                <div className="font-bold text-lg text-amber-950">20</div>
-              </div>
-              <div className="flex-1">
-                <div className="font-semibold text-slate-900">Attendance Minimum 75% Requirement</div>
-                <p className="text-sm text-slate-500">Students below 75% lecture attendance must immediately contact their class advisor.</p>
-              </div>
-              <span className="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full font-medium">
-                <i className="fa-solid fa-triangle-exclamation mr-1"></i>Important
-              </span>
-            </div>
-
-            <div className="reveal-left flex gap-4 items-start p-4 rounded-xl border border-slate-200 hover:border-emerald-400 hover:shadow transition bg-slate-50/50">
-              <div className="w-12 shrink-0 text-center bg-sky-50 rounded-lg py-1 border border-sky-100">
-                <div className="text-xs text-sky-700 font-semibold">DEC</div>
-                <div className="font-bold text-lg text-sky-950">01</div>
-              </div>
-              <div className="flex-1">
-                <div className="font-semibold text-slate-900">Mid-Term Academic Review</div>
-                <p className="text-sm text-slate-500">Departmental review meeting for UOG (BSIT &amp; ADP Commerce), BISE Gujranwala (I.Com) and PBTE Lahore (D.Com &amp; DIT) classes.</p>
-              </div>
-              <span className="text-xs bg-sky-100 text-sky-700 px-2 py-1 rounded-full font-medium">
-                <i className="fa-solid fa-clock mr-1"></i>Schedule
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Admission steps */}
-      <section id="admission" className="px-6 lg:px-12 py-20 max-w-7xl mx-auto">
-        <div className="text-center reveal">
-          <span className="text-emerald-700 font-semibold text-sm">
-            <i className="fa-solid fa-door-open mr-1.5"></i>ADMISSIONS
-          </span>
-          <h2 className="text-3xl font-bold mt-2 text-slate-900">How to Get Admission</h2>
-        </div>
-        <div className="grid md:grid-cols-4 gap-6 mt-12 relative">
-          <div className="reveal text-center">
-            <div className="w-16 h-16 mx-auto rounded-full bg-emerald-700 text-white grid place-items-center text-2xl a-ripple shadow-md">
-              <i className="fa-solid fa-user-plus"></i>
-            </div>
-            <div className="font-semibold mt-3 text-slate-900">1. Register</div>
-            <p className="text-sm text-slate-500 mt-1">Create your student account on the portal.</p>
-          </div>
-          <div className="reveal text-center">
-            <div className="w-16 h-16 mx-auto rounded-full bg-emerald-700 text-white grid place-items-center text-2xl a-ripple shadow-md">
-              <i className="fa-solid fa-file-lines"></i>
-            </div>
-            <div className="font-semibold mt-3 text-slate-900">2. Apply</div>
-            <p className="text-sm text-slate-500 mt-1">Fill the admission form and select your program.</p>
-          </div>
-          <div className="reveal text-center">
-            <div className="w-16 h-16 mx-auto rounded-full bg-emerald-700 text-white grid place-items-center text-2xl a-ripple shadow-md">
-              <i className="fa-solid fa-folder-open"></i>
-            </div>
-            <div className="font-semibold mt-3 text-slate-900">3. Documents</div>
-            <p className="text-sm text-slate-500 mt-1">Submit previous result card, CNIC/B-Form and photos.</p>
-          </div>
-          <div className="reveal text-center">
-            <div className="w-16 h-16 mx-auto rounded-full bg-emerald-700 text-white grid place-items-center text-2xl a-ripple shadow-md">
-              <i className="fa-solid fa-circle-check"></i>
-            </div>
-            <div className="font-semibold mt-3 text-slate-900">4. Confirm</div>
-            <p className="text-sm text-slate-500 mt-1">Fee confirmation and issuance of college roll number.</p>
-          </div>
-        </div>
-
-        <div className="mt-10 card p-6 reveal bg-white">
-          <div className="font-semibold text-slate-900 mb-3 flex items-center">
-            <i className="fa-solid fa-list-check text-emerald-700 mr-2 text-lg"></i>Documents Required for Admission
-          </div>
-          <ul className="grid sm:grid-cols-2 gap-2.5 text-sm text-slate-600">
-            <li className="flex items-center"><i className="fa-solid fa-check text-emerald-600 mr-2"></i>Attested copy of Matric / Intermediate result card</li>
-            <li className="flex items-center"><i className="fa-solid fa-check text-emerald-600 mr-2"></i>Copy of Student CNIC or B-Form</li>
-            <li className="flex items-center"><i className="fa-solid fa-check text-emerald-600 mr-2"></i>Father's / Guardian's CNIC copy</li>
-            <li className="flex items-center"><i className="fa-solid fa-check text-emerald-600 mr-2"></i>Recent passport-size photographs (blue background)</li>
-            <li className="flex items-center"><i className="fa-solid fa-check text-emerald-600 mr-2"></i>Character certificate from last attended institution</li>
-            <li className="flex items-center"><i className="fa-solid fa-check text-emerald-600 mr-2"></i>Domicile certificate (where required)</li>
-          </ul>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section id="faq" className="bg-white border-y border-slate-200">
-        <div className="px-6 lg:px-12 py-20 max-w-3xl mx-auto">
-          <div className="text-center reveal">
-            <span className="text-emerald-700 font-semibold text-sm">
-              <i className="fa-solid fa-circle-question mr-1.5"></i>FAQ
-            </span>
-            <h2 className="text-3xl font-bold mt-2 text-slate-900">Frequently Asked Questions</h2>
-          </div>
-          <div className="mt-8 space-y-3">
-            <div className={`acc card reveal ${openFaqs[0] ? 'open' : ''}`}>
-              <button
-                onClick={() => toggleFaq(0)}
-                className="w-full flex justify-between items-center p-4 text-left font-semibold text-slate-800"
-              >
-                <span><i className="fa-solid fa-key text-emerald-700 mr-2"></i>How do I get my portal login?</span>
-                <i className="fa-solid fa-chevron-down acc-arrow text-slate-400"></i>
-              </button>
-              <div className="acc-body px-4 pb-4 text-sm text-slate-600">
-                Register as a new student through the registration page, or contact the administration office. Faculty and staff accounts are set up and managed by the Principal's administration office.
-              </div>
-            </div>
-
-            <div className={`acc card reveal ${openFaqs[1] ? 'open' : ''}`}>
-              <button
-                onClick={() => toggleFaq(1)}
-                className="w-full flex justify-between items-center p-4 text-left font-semibold text-slate-800"
-              >
-                <span><i className="fa-solid fa-percent text-emerald-700 mr-2"></i>What is the minimum attendance required?</span>
-                <i className="fa-solid fa-chevron-down acc-arrow text-slate-400"></i>
-              </button>
-              <div className="acc-body px-4 pb-4 text-sm text-slate-600">
-                Students must maintain at least 75% attendance in each course subject according to Punjab Higher Education / UOG / BISE / PBTE regulations. You can check your live lecture-wise percentage directly in the student dashboard.
-              </div>
-            </div>
-
-            <div className={`acc card reveal ${openFaqs[2] ? 'open' : ''}`}>
-              <button
-                onClick={() => toggleFaq(2)}
-                className="w-full flex justify-between items-center p-4 text-left font-semibold text-slate-800"
-              >
-                <span><i className="fa-solid fa-book-open text-emerald-700 mr-2"></i>Which programs are currently offered?</span>
-                <i className="fa-solid fa-chevron-down acc-arrow text-slate-400"></i>
-              </button>
-              <div className="acc-body px-4 pb-4 text-sm text-slate-600">
-                We offer BSIT (4-Year) and ADP Commerce (2-Year) affiliated with University of Gujrat (UOG), I.Com (1st Year &amp; 2nd Year) affiliated with BISE Gujranwala, and D.Com (2-Year) &amp; DIT (1-Year) affiliated with Punjab Board of Technical Education (PBTE), Lahore.
-              </div>
-            </div>
-
-            <div className={`acc card reveal ${openFaqs[3] ? 'open' : ''}`}>
-              <button
-                onClick={() => toggleFaq(3)}
-                className="w-full flex justify-between items-center p-4 text-left font-semibold text-slate-800"
-              >
-                <span><i className="fa-solid fa-sun text-emerald-700 mr-2"></i>Are there morning and evening shifts?</span>
-                <i className="fa-solid fa-chevron-down acc-arrow text-slate-400"></i>
-              </button>
-              <div className="acc-body px-4 pb-4 text-sm text-slate-600">
-                Yes, academic classes are organized into Morning and Evening shifts. You can select your preferred shift during enrollment subject to merit and seat availability.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="px-6 lg:px-12 py-20 max-w-7xl mx-auto">
-        <div className="text-center reveal">
-          <span className="text-emerald-700 font-semibold text-sm">
-            <i className="fa-solid fa-envelope mr-1.5"></i>CONTACT
-          </span>
-          <h2 className="text-3xl font-bold mt-2 text-slate-900">Get in Touch</h2>
-        </div>
-        <div className="grid lg:grid-cols-2 gap-8 mt-10">
-          <div className="space-y-4 reveal-left">
-            <div className="card p-5 flex gap-4 items-center">
-              <span className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 grid place-items-center shrink-0">
-                <i className="fa-solid fa-location-dot fa-bounce"></i>
-              </span>
-              <div>
-                <div className="font-semibold text-slate-900">Address</div>
-                <div className="text-sm text-slate-500">Govt. Graduate College of Commerce, Kamoke, District Gujranwala, Punjab, Pakistan</div>
-              </div>
-            </div>
-            <div className="card p-5 flex gap-4 items-center">
-              <span className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 grid place-items-center shrink-0">
-                <i className="fa-solid fa-phone fa-shake"></i>
-              </span>
-              <div>
-                <div className="font-semibold text-slate-900">Phone</div>
-                <div className="text-sm text-slate-500">
-                  <a href={COLLEGE_CONTACT.phoneHref} className="hover:text-emerald-700 font-medium transition">
-                    {COLLEGE_CONTACT.phone}
-                  </a>{' '}
-                  / Official Admission Desk
-                </div>
-              </div>
-            </div>
-            <div className="card p-5 flex gap-4 items-center">
-              <span className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 grid place-items-center shrink-0">
-                <i className="fa-solid fa-envelope fa-beat"></i>
-              </span>
-              <div>
-                <div className="font-semibold text-slate-900">Email</div>
-                <div className="text-sm text-slate-500">
-                  <a href={`mailto:${COLLEGE_CONTACT.email}`} className="hover:text-emerald-700 font-medium transition">
-                    {COLLEGE_CONTACT.email}
+                <div className="flex gap-3 pt-2">
+                  <a
+                    href={COLLEGE_CONTACT.facebookUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Facebook"
+                    className="w-11 h-11 rounded-full bg-primary text-on-primary border border-secondary/50 grid place-items-center hover:bg-secondary hover:text-primary transition shadow"
+                  >
+                    <i className="fa-brands fa-facebook-f"></i>
+                  </a>
+                  <a
+                    href={COLLEGE_CONTACT.whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="WhatsApp"
+                    className="w-11 h-11 rounded-full bg-primary text-on-primary border border-secondary/50 grid place-items-center hover:bg-secondary hover:text-primary transition shadow"
+                  >
+                    <i className="fa-brands fa-whatsapp"></i>
+                  </a>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="YouTube"
+                    className="w-11 h-11 rounded-full bg-primary text-on-primary border border-secondary/50 grid place-items-center hover:bg-secondary hover:text-primary transition shadow"
+                  >
+                    <i className="fa-brands fa-youtube"></i>
+                  </a>
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Instagram"
+                    className="w-11 h-11 rounded-full bg-primary text-on-primary border border-secondary/50 grid place-items-center hover:bg-secondary hover:text-primary transition shadow"
+                  >
+                    <i className="fa-brands fa-instagram"></i>
                   </a>
                 </div>
               </div>
+
+              <form className="card p-6 sm:p-7 reveal-right space-y-4" onSubmit={handleContactSubmit}>
+                <div className="font-title font-bold text-lg text-primary flex items-center">
+                  <i className="fa-solid fa-paper-plane text-secondary mr-2"></i>Send us a message
+                </div>
+                <div className="relative">
+                  <i className="fa-solid fa-user absolute left-3.5 top-3.5 text-on-surface-variant"></i>
+                  <input
+                    required
+                    placeholder="Your name"
+                    className="w-full border rounded-lg pl-10 pr-3 py-3 text-sm border-outline-variant bg-surface"
+                  />
+                </div>
+                <div className="relative">
+                  <i className="fa-solid fa-envelope absolute left-3.5 top-3.5 text-on-surface-variant"></i>
+                  <input
+                    required
+                    type="email"
+                    placeholder="Email address"
+                    className="w-full border rounded-lg pl-10 pr-3 py-3 text-sm border-outline-variant bg-surface"
+                  />
+                </div>
+                <div className="relative">
+                  <i className="fa-solid fa-message absolute left-3.5 top-3.5 text-on-surface-variant"></i>
+                  <textarea
+                    required
+                    rows={4}
+                    placeholder="Your message or inquiry..."
+                    className="w-full border rounded-lg pl-10 pr-3 py-3 text-sm border-outline-variant bg-surface"
+                  ></textarea>
+                </div>
+                <button type="submit" className="landing-btn-primary w-full">
+                  <i className="fa-solid fa-paper-plane"></i>
+                  <span>Send Message</span>
+                </button>
+              </form>
             </div>
-            <div className="card p-5 flex gap-4 items-center">
-              <span className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 grid place-items-center shrink-0">
-                <i className="fa-solid fa-clock fa-spin" style={{ animationDuration: '8s' }}></i>
-              </span>
-              <div>
-                <div className="font-semibold text-slate-900">Office Hours</div>
-                <div className="text-sm text-slate-500">Monday – Saturday, 8:00 AM – 2:00 PM</div>
+          </div>
+        </section>
+      </main>
+
+      {/* Stitch Navy & Gold Footer */}
+      <footer className="bg-primary text-on-primary pt-14 pb-6 border-t-4 border-secondary">
+        <div className="max-w-7xl mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+            {/* College Identity & Contact */}
+            <div className="lg:col-span-4 flex flex-col gap-3">
+              <div className="flex items-center gap-3">
+                <CollegeLogo className="w-11 h-11 rounded-lg border-2 border-secondary/60" />
+                <div>
+                  <div className="font-headline font-bold text-base text-on-primary leading-tight">
+                    GGCC Kamoke
+                  </div>
+                  <div className="text-[11px] text-secondary font-semibold">
+                    Govt. Graduate College of Commerce
+                  </div>
+                </div>
+              </div>
+              <p className="text-xs sm:text-sm text-on-primary/80 leading-relaxed mt-1">
+                Official student and academic management portal of Govt. Graduate College of Commerce, Kamoke (Gujranwala). Higher Education Department, Punjab.
+              </p>
+              <ul className="flex flex-col gap-2 text-xs sm:text-sm text-on-primary/90 mt-1">
+                <li className="flex items-center gap-2">
+                  <i className="fa-solid fa-location-dot text-secondary shrink-0"></i>
+                  <span>Kamoke, District Gujranwala, Punjab</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <i className="fa-solid fa-phone text-secondary shrink-0"></i>
+                  <a href={COLLEGE_CONTACT.phoneHref} className="hover:text-secondary transition">
+                    {COLLEGE_CONTACT.phone}
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <i className="fa-solid fa-envelope text-secondary shrink-0"></i>
+                  <a href={`mailto:${COLLEGE_CONTACT.email}`} className="hover:text-secondary transition break-all">
+                    {COLLEGE_CONTACT.email}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Quick Navigation */}
+            <div className="lg:col-span-3 flex flex-col gap-3">
+              <h3 className="font-title text-sm font-bold text-secondary uppercase tracking-wider">
+                QUICK LINKS
+              </h3>
+              <ul className="grid grid-cols-2 sm:grid-cols-1 gap-y-2 gap-x-4 text-sm text-on-primary/85">
+                <li>
+                  <a className="hover:text-secondary transition inline-flex items-center gap-1.5" href="#home">
+                    <i className="fa-solid fa-chevron-right text-[10px] text-secondary"></i>Home
+                  </a>
+                </li>
+                <li>
+                  <a className="hover:text-secondary transition inline-flex items-center gap-1.5" href="#about">
+                    <i className="fa-solid fa-chevron-right text-[10px] text-secondary"></i>About College
+                  </a>
+                </li>
+                <li>
+                  <a className="hover:text-secondary transition inline-flex items-center gap-1.5" href="#programs">
+                    <i className="fa-solid fa-chevron-right text-[10px] text-secondary"></i>Academic Programs
+                  </a>
+                </li>
+                <li>
+                  <a className="hover:text-secondary transition inline-flex items-center gap-1.5" href="#modules">
+                    <i className="fa-solid fa-chevron-right text-[10px] text-secondary"></i>Portal Modules
+                  </a>
+                </li>
+                <li>
+                  <a className="hover:text-secondary transition inline-flex items-center gap-1.5" href="#notices">
+                    <i className="fa-solid fa-chevron-right text-[10px] text-secondary"></i>Notice Board
+                  </a>
+                </li>
+                <li>
+                  <a className="hover:text-secondary transition inline-flex items-center gap-1.5" href="#admission">
+                    <i className="fa-solid fa-chevron-right text-[10px] text-secondary"></i>Admissions
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Student & Staff Portal */}
+            <div className="lg:col-span-3 flex flex-col gap-3">
+              <h3 className="font-title text-sm font-bold text-secondary uppercase tracking-wider">
+                STUDENT &amp; STAFF PORTAL
+              </h3>
+              <ul className="space-y-2.5 text-sm text-on-primary/85">
+                <li>
+                  <Link to="/login" className="hover:text-secondary transition inline-flex items-center gap-2">
+                    <i className="fa-solid fa-right-to-bracket text-secondary"></i>Sign In to Portal
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/register" className="hover:text-secondary transition inline-flex items-center gap-2">
+                    <i className="fa-solid fa-user-plus text-secondary"></i>New Student Registration
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/privacy" className="hover:text-secondary transition inline-flex items-center gap-2">
+                    <i className="fa-solid fa-lock text-secondary"></i>Privacy &amp; Data Security
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/support" className="hover:text-secondary transition inline-flex items-center gap-2">
+                    <i className="fa-solid fa-headset text-secondary"></i>Help &amp; Support
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Follow Us & Watermark Crest */}
+            <div className="lg:col-span-2 flex flex-col justify-between gap-4">
+              <div className="flex flex-col gap-3">
+                <h3 className="font-title text-sm font-bold text-secondary uppercase tracking-wider">
+                  FOLLOW US
+                </h3>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={COLLEGE_CONTACT.facebookUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GGCC Kamoke on Facebook"
+                    className="w-9 h-9 rounded-full border border-white/35 flex items-center justify-center text-on-primary hover:border-secondary hover:text-secondary transition"
+                  >
+                    <i className="fa-brands fa-facebook-f text-sm"></i>
+                  </a>
+                  <a
+                    href={COLLEGE_CONTACT.whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GGCC Kamoke on WhatsApp"
+                    className="w-9 h-9 rounded-full border border-white/35 flex items-center justify-center text-on-primary hover:border-secondary hover:text-secondary transition"
+                  >
+                    <i className="fa-brands fa-whatsapp text-sm"></i>
+                  </a>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GGCC Kamoke on YouTube"
+                    className="w-9 h-9 rounded-full border border-white/35 flex items-center justify-center text-on-primary hover:border-secondary hover:text-secondary transition"
+                  >
+                    <i className="fa-brands fa-youtube text-sm"></i>
+                  </a>
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GGCC Kamoke on Instagram"
+                    className="w-9 h-9 rounded-full border border-white/35 flex items-center justify-center text-on-primary hover:border-secondary hover:text-secondary transition"
+                  >
+                    <i className="fa-brands fa-instagram text-sm"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div className="hidden lg:flex items-center justify-end opacity-20" aria-hidden="true">
+                <CollegeLogo className="w-20 h-20 rounded-xl" />
               </div>
             </div>
-            <div className="flex gap-3 pt-2">
-              <a href={COLLEGE_CONTACT.facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook" className="w-11 h-11 rounded-full bg-blue-600 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
-                <i className="fa-brands fa-facebook-f"></i>
-              </a>
-              <a href={COLLEGE_CONTACT.whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="w-11 h-11 rounded-full bg-green-500 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
-                <i className="fa-brands fa-whatsapp"></i>
-              </a>
-              <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube" className="w-11 h-11 rounded-full bg-red-600 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
-                <i className="fa-brands fa-youtube"></i>
-              </a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="w-11 h-11 rounded-full bg-pink-600 text-white grid place-items-center hover:-translate-y-1 hover:rotate-12 transition shadow">
-                <i className="fa-brands fa-instagram"></i>
-              </a>
-            </div>
           </div>
 
-          <form className="card p-6 reveal-right space-y-4" onSubmit={handleContactSubmit}>
-            <div className="font-semibold text-lg text-slate-900 flex items-center">
-              <i className="fa-solid fa-paper-plane text-emerald-700 mr-2"></i>Send us a message
-            </div>
-            <div className="relative">
-              <i className="fa-solid fa-user absolute left-3 top-3.5 text-slate-400"></i>
-              <input
-                required
-                placeholder="Your name"
-                className="w-full border rounded-xl pl-10 pr-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 border-slate-200"
-              />
-            </div>
-            <div className="relative">
-              <i className="fa-solid fa-envelope absolute left-3 top-3.5 text-slate-400"></i>
-              <input
-                required
-                type="email"
-                placeholder="Email address"
-                className="w-full border rounded-xl pl-10 pr-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 border-slate-200"
-              />
-            </div>
-            <div className="relative">
-              <i className="fa-solid fa-message absolute left-3 top-3.5 text-slate-400"></i>
-              <textarea
-                required
-                rows={4}
-                placeholder="Your message or inquiry..."
-                className="w-full border rounded-xl pl-10 pr-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 border-slate-200"
-              ></textarea>
-            </div>
-            <button type="submit" className="landing-btn-primary w-full">
-              <i className="fa-solid fa-paper-plane mr-2"></i>Send Message
-            </button>
-          </form>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-slate-900 text-slate-300">
-        <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8">
-          <div>
-            <div className="flex items-center gap-3 text-white font-bold text-lg">
-              <CollegeLogo className="w-10 h-10 rounded-lg border border-slate-700" />
-              <span>GGCC Kamoke</span>
-            </div>
-            <p className="text-sm mt-3 text-slate-400 leading-relaxed">
-              Official student and academic management portal of Govt. Graduate College of Commerce, Kamoke (Gujranwala). Higher Education Department, Punjab.
-            </p>
+          <div className="pt-5 text-center text-xs text-on-primary/75 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3">
+            <span>© 2026 Govt. Graduate College of Commerce, Kamoke (Gujranwala). All rights reserved.</span>
+            <span className="hidden sm:inline text-white/30">•</span>
+            <span className="text-on-primary/90">
+              Founder: <strong className="text-secondary font-semibold">Muhammad Jawad</strong>
+            </span>
           </div>
-          <div>
-            <div className="text-white font-semibold mb-3">Quick Navigation</div>
-            <ul className="text-sm space-y-2">
-              <li><a className="hover:text-emerald-400 transition" href="#about"><i className="fa-solid fa-angle-right mr-1.5 text-emerald-500"></i>About College</a></li>
-              <li><a className="hover:text-emerald-400 transition" href="#programs"><i className="fa-solid fa-angle-right mr-1.5 text-emerald-500"></i>Academic Programs</a></li>
-              <li><a className="hover:text-emerald-400 transition" href="#modules"><i className="fa-solid fa-angle-right mr-1.5 text-emerald-500"></i>Portal Modules</a></li>
-              <li><a className="hover:text-emerald-400 transition" href="#notices"><i className="fa-solid fa-angle-right mr-1.5 text-emerald-500"></i>Notice Board</a></li>
-              <li><a className="hover:text-emerald-400 transition" href="#admission"><i className="fa-solid fa-angle-right mr-1.5 text-emerald-500"></i>Admissions</a></li>
-            </ul>
-          </div>
-          <div>
-            <div className="text-white font-semibold mb-3">Student & Staff Portal</div>
-            <ul className="text-sm space-y-2.5">
-              <li>
-                <Link to="/login" className="hover:text-emerald-400 transition flex items-center">
-                  <i className="fa-solid fa-right-to-bracket mr-2 text-emerald-500"></i>Sign In to Portal
-                </Link>
-              </li>
-              <li>
-                <Link to="/register" className="hover:text-emerald-400 transition flex items-center">
-                  <i className="fa-solid fa-user-plus mr-2 text-emerald-500"></i>New Student Registration
-                </Link>
-              </li>
-              <li>
-                <Link to="/privacy" className="hover:text-emerald-400 transition flex items-center">
-                  <i className="fa-solid fa-lock mr-2 text-emerald-500"></i>Privacy & Data Security
-                </Link>
-              </li>
-              <li>
-                <Link to="/support" className="hover:text-emerald-400 transition flex items-center">
-                  <i className="fa-solid fa-headset mr-2 text-emerald-500"></i>Help & Support
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t border-slate-800 py-4 px-6 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3">
-          <span>© 2026 Govt. Graduate College of Commerce, Kamoke (Gujranwala). All rights reserved.</span>
-          <span className="hidden sm:inline text-slate-700">•</span>
-          <span className="text-slate-400">
-            Founder: <strong className="text-emerald-400 font-semibold">Muhammad Jawad</strong>
-          </span>
         </div>
       </footer>
 
       {/* Back to top */}
       <button
         id="toTop"
-        className={`fixed bottom-6 right-6 w-12 h-12 rounded-full bg-emerald-700 text-white shadow-xl z-50 a-ripple grid place-items-center transition-all duration-300 ${showToTop ? 'show opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-          }`}
+        type="button"
+        className={`fixed bottom-6 right-6 w-12 h-12 rounded-full shadow-xl z-50 grid place-items-center transition-all duration-300 ${
+          showToTop ? 'show opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
       >
-        <i className="fa-solid fa-arrow-up fa-bounce"></i>
+        <i className="fa-solid fa-arrow-up"></i>
       </button>
 
       {/* Toast alert */}
       {toastMsg && (
-        <div className="fixed top-5 right-5 z-[100] bg-emerald-700 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 animate-bounce">
-          <i className="fa-solid fa-circle-check text-emerald-200"></i>
+        <div className="fixed top-5 right-5 z-[100] bg-primary text-on-primary border border-secondary px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5">
+          <i className="fa-solid fa-circle-check text-secondary"></i>
           <span className="text-sm font-medium">{toastMsg}</span>
         </div>
       )}

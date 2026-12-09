@@ -1,9 +1,4 @@
 -- Govt. Graduate College of Commerce Kamoke - MySQL Schema
-CREATE DATABASE IF NOT EXISTS ggcc_portal
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE ggcc_portal;
 
 CREATE TABLE IF NOT EXISTS users (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -13,6 +8,8 @@ CREATE TABLE IF NOT EXISTS users (
   full_name VARCHAR(150) NOT NULL,
   phone VARCHAR(30) NULL,
   is_active TINYINT(1) DEFAULT 1,
+  token_version INT UNSIGNED NOT NULL DEFAULT 1,
+  last_login_at TIMESTAMP NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
@@ -22,6 +19,11 @@ CREATE TABLE IF NOT EXISTS classes (
   name VARCHAR(100) NOT NULL,
   semester VARCHAR(50) DEFAULT 'Semester 1',
   academic_year VARCHAR(20) NOT NULL,
+  program_type ENUM('degree','diploma','intermediate','certificate') NOT NULL DEFAULT 'degree',
+  shift ENUM('Morning','Evening','Both') NOT NULL DEFAULT 'Morning',
+  capacity INT UNSIGNED NOT NULL DEFAULT 60,
+  room VARCHAR(50) NULL,
+  status ENUM('active','archived') NOT NULL DEFAULT 'active',
   class_teacher_id INT UNSIGNED NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uq_class_sem_year (name, semester, academic_year),
@@ -32,6 +34,9 @@ CREATE TABLE IF NOT EXISTS sections (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   class_id INT UNSIGNED NOT NULL,
   name VARCHAR(50) NOT NULL,
+  capacity INT UNSIGNED NOT NULL DEFAULT 50,
+  room VARCHAR(50) NULL,
+  shift ENUM('Morning','Evening') NOT NULL DEFAULT 'Morning',
   UNIQUE KEY uq_class_section (class_id, name),
   CONSTRAINT fk_sections_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
@@ -40,39 +45,111 @@ CREATE TABLE IF NOT EXISTS subjects (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
   code VARCHAR(30) NULL,
+  credit_hours TINYINT UNSIGNED NOT NULL DEFAULT 3,
+  subject_type ENUM('core','elective','practical') NOT NULL DEFAULT 'core',
+  teacher_id INT UNSIGNED NULL,
   class_id INT UNSIGNED NULL,
-  CONSTRAINT fk_subjects_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE
+  CONSTRAINT fk_subjects_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE,
+  CONSTRAINT fk_subjects_teacher FOREIGN KEY (teacher_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS students (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   user_id INT UNSIGNED UNIQUE NOT NULL,
+  admission_number VARCHAR(50) UNIQUE NULL,
   roll_number VARCHAR(50) UNIQUE NOT NULL,
+  full_name VARCHAR(150) NULL,
+  father_name VARCHAR(150) NULL,
+  program VARCHAR(100) NULL,
+  email VARCHAR(255) NULL,
+  photo_url VARCHAR(500) NULL,
+  cnic VARCHAR(25) NULL,
   class_id INT UNSIGNED NULL,
   section_id INT UNSIGNED NULL,
   semester VARCHAR(50) NULL,
+  shift ENUM('Morning','Evening') DEFAULT 'Morning',
+  scholarship VARCHAR(100) NULL,
   dob DATE NULL,
   gender VARCHAR(10) NULL,
   blood_group VARCHAR(10) NULL,
   address TEXT NULL,
+  city VARCHAR(80) NULL,
   guardian_name VARCHAR(150) NULL,
+  guardian_relation VARCHAR(50) NULL,
   guardian_phone VARCHAR(30) NULL,
   guardian_email VARCHAR(150) NULL,
+  previous_school VARCHAR(180) NULL,
+  previous_qualification VARCHAR(150) NULL,
+  previous_marks VARCHAR(60) NULL,
   admission_date DATE NULL,
+  student_status ENUM('active','inactive','graduated','suspended','transferred') NOT NULL DEFAULT 'active',
   CONSTRAINT fk_students_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   CONSTRAINT fk_students_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE SET NULL,
   CONSTRAINT fk_students_section FOREIGN KEY (section_id) REFERENCES sections(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS student_academic_history (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  student_id INT UNSIGNED NOT NULL,
+  academic_year VARCHAR(20) NOT NULL,
+  program_name VARCHAR(100) NOT NULL,
+  semester VARCHAR(50) NOT NULL,
+  section_name VARCHAR(50) NULL,
+  institution VARCHAR(180) DEFAULT 'Govt. Graduate College of Commerce, Kamoke',
+  gpa_or_percentage VARCHAR(30) NULL,
+  status ENUM('enrolled','promoted','completed','withdrawn') NOT NULL DEFAULT 'enrolled',
+  remarks VARCHAR(255) NULL,
+  recorded_by INT UNSIGNED NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_sah_student (student_id),
+  CONSTRAINT fk_sah_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+  CONSTRAINT fk_sah_recorder FOREIGN KEY (recorded_by) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS teachers (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   user_id INT UNSIGNED UNIQUE NOT NULL,
   employee_id VARCHAR(50) UNIQUE NOT NULL,
+  full_name VARCHAR(150) NULL,
+  email VARCHAR(255) NULL,
+  photo_url VARCHAR(500) NULL,
+  designation VARCHAR(120) DEFAULT 'Lecturer',
+  department VARCHAR(120) DEFAULT 'Commerce & IT',
   qualification VARCHAR(150) NULL,
-  specialization VARCHAR(150) NULL,
+  specialization VARCHAR(255) NULL,
+  cnic VARCHAR(25) NULL,
+  dob DATE NULL,
+  gender VARCHAR(15) NULL,
+  address TEXT NULL,
+  city VARCHAR(80) NULL,
   joining_date DATE NULL,
   salary DECIMAL(12,2) NULL,
+  employment_type ENUM('regular','visiting','contract') NOT NULL DEFAULT 'regular',
+  employment_status ENUM('active','on_leave','resigned','retired','inactive') NOT NULL DEFAULT 'active',
   CONSTRAINT fk_teachers_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS staff_profiles (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED UNIQUE NOT NULL,
+  employee_id VARCHAR(50) UNIQUE NOT NULL,
+  photo_url VARCHAR(500) NULL,
+  designation VARCHAR(120) DEFAULT 'Office Staff',
+  department VARCHAR(120) DEFAULT 'Administration',
+  qualification VARCHAR(150) NULL,
+  specialization VARCHAR(255) NULL,
+  cnic VARCHAR(25) NULL,
+  dob DATE NULL,
+  gender VARCHAR(15) NULL,
+  address TEXT NULL,
+  city VARCHAR(80) NULL,
+  joining_date DATE NULL,
+  salary DECIMAL(12,2) NULL,
+  employment_type ENUM('regular','visiting','contract') NOT NULL DEFAULT 'regular',
+  employment_status ENUM('active','on_leave','resigned','retired','inactive') NOT NULL DEFAULT 'active',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_staff_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS attendance (
@@ -80,28 +157,66 @@ CREATE TABLE IF NOT EXISTS attendance (
   student_id INT UNSIGNED NOT NULL,
   class_id INT UNSIGNED NULL,
   section_id INT UNSIGNED NULL,
+  subject_id INT UNSIGNED NULL,
+  subject_key INT UNSIGNED NOT NULL DEFAULT 0,
   date DATE NOT NULL,
   status ENUM('present','absent','late','leave') NOT NULL,
   remarks TEXT NULL,
   marked_by INT UNSIGNED NULL,
+  updated_by INT UNSIGNED NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE KEY uq_att_student_date (student_id, date),
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_att_student_date_sub (student_id, date, subject_key),
+  KEY idx_att_date (date),
   CONSTRAINT fk_att_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
   CONSTRAINT fk_att_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE SET NULL,
   CONSTRAINT fk_att_section FOREIGN KEY (section_id) REFERENCES sections(id) ON DELETE SET NULL,
-  CONSTRAINT fk_att_marker FOREIGN KEY (marked_by) REFERENCES users(id) ON DELETE SET NULL
+  CONSTRAINT fk_att_subject FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE SET NULL,
+  CONSTRAINT fk_att_marker FOREIGN KEY (marked_by) REFERENCES users(id) ON DELETE SET NULL,
+  CONSTRAINT fk_att_updater FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS attendance_audit_logs (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  attendance_id INT UNSIGNED NOT NULL,
+  student_id INT UNSIGNED NOT NULL,
+  changed_by INT UNSIGNED NULL,
+  old_status VARCHAR(20) NULL,
+  new_status VARCHAR(20) NOT NULL,
+  old_remarks TEXT NULL,
+  new_remarks TEXT NULL,
+  old_date DATE NULL,
+  new_date DATE NULL,
+  reason VARCHAR(255) NULL,
+  changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_aal_att (attendance_id),
+  CONSTRAINT fk_aal_att FOREIGN KEY (attendance_id) REFERENCES attendance(id) ON DELETE CASCADE,
+  CONSTRAINT fk_aal_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+  CONSTRAINT fk_aal_user FOREIGN KEY (changed_by) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS notices (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(255) NOT NULL,
   description TEXT NOT NULL,
+  category ENUM('general','academic','examination','fee','assignment','event','holiday','urgent') NOT NULL DEFAULT 'general',
   priority ENUM('low','normal','high','urgent') DEFAULT 'normal',
   target_role VARCHAR(20) DEFAULT 'all',
   target_class_id INT UNSIGNED NULL,
+  target_user_id INT UNSIGNED NULL,
+  publish_date DATE NULL,
+  expiry_date DATE NULL,
+  is_pinned TINYINT(1) NOT NULL DEFAULT 0,
+  attachment_original_name VARCHAR(255) NULL,
+  attachment_stored_name VARCHAR(255) NULL,
+  attachment_file_path VARCHAR(500) NULL,
+  attachment_mime_type VARCHAR(120) NULL,
+  attachment_file_size INT UNSIGNED NULL,
   created_by INT UNSIGNED NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_notices_class FOREIGN KEY (target_class_id) REFERENCES classes(id) ON DELETE SET NULL,
+  CONSTRAINT fk_notices_target_user FOREIGN KEY (target_user_id) REFERENCES users(id) ON DELETE CASCADE,
   CONSTRAINT fk_notices_user FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
@@ -116,8 +231,394 @@ CREATE TABLE IF NOT EXISTS timetable (
   start_time TIME NULL,
   end_time TIME NULL,
   room VARCHAR(50) NULL,
+  is_break TINYINT(1) NOT NULL DEFAULT 0,
+  break_label VARCHAR(80) NULL,
+  duration_minutes SMALLINT UNSIGNED NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_tt_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE,
   CONSTRAINT fk_tt_section FOREIGN KEY (section_id) REFERENCES sections(id) ON DELETE SET NULL,
   CONSTRAINT fk_tt_subject FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE SET NULL,
   CONSTRAINT fk_tt_teacher FOREIGN KEY (teacher_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS admissions (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  application_number VARCHAR(50) UNIQUE NULL,
+  applicant_name VARCHAR(150) NOT NULL,
+  father_name VARCHAR(150) NULL,
+  cnic VARCHAR(25) NULL,
+  email VARCHAR(255) NOT NULL,
+  phone VARCHAR(30) NULL,
+  dob DATE NULL,
+  gender VARCHAR(15) NULL,
+  address TEXT NULL,
+  city VARCHAR(80) NULL,
+  guardian_name VARCHAR(150) NULL,
+  guardian_relation VARCHAR(50) NULL,
+  guardian_phone VARCHAR(30) NULL,
+  program_applied VARCHAR(100) NOT NULL,
+  semester_applied VARCHAR(50) DEFAULT 'Semester 1',
+  shift VARCHAR(20) DEFAULT 'Morning',
+  previous_qualification VARCHAR(150) NULL,
+  previous_institution VARCHAR(180) NULL,
+  board_name VARCHAR(100) NULL,
+  passing_year VARCHAR(10) NULL,
+  obtained_marks DECIMAL(8,2) NULL,
+  total_marks DECIMAL(8,2) NULL,
+  percentage DECIMAL(5,2) NULL,
+  merit_rank INT UNSIGNED NULL,
+  merit_list_published TINYINT(1) NOT NULL DEFAULT 0,
+  status ENUM('pending','under_review','approved','rejected') NOT NULL DEFAULT 'pending',
+  remarks TEXT NULL,
+  reviewed_by INT UNSIGNED NULL,
+  reviewed_at TIMESTAMP NULL,
+  enrolled_student_id INT UNSIGNED NULL,
+  enrolled_at TIMESTAMP NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_admissions_status (status),
+  KEY idx_admissions_created (created_at),
+  KEY idx_admissions_program (program_applied),
+  CONSTRAINT fk_adm_reviewer FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE SET NULL,
+  CONSTRAINT fk_adm_student FOREIGN KEY (enrolled_student_id) REFERENCES students(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS admission_documents (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  admission_id INT UNSIGNED NOT NULL,
+  doc_type ENUM('photo','cnic','matric_certificate','inter_certificate','character_certificate','domicile','other') NOT NULL DEFAULT 'other',
+  original_name VARCHAR(255) NOT NULL,
+  stored_name VARCHAR(255) NOT NULL,
+  file_path VARCHAR(500) NOT NULL,
+  mime_type VARCHAR(120) NOT NULL,
+  file_size INT UNSIGNED NOT NULL,
+  uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_admdoc_admission (admission_id),
+  CONSTRAINT fk_admdoc_admission FOREIGN KEY (admission_id) REFERENCES admissions(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS exams (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(180) NOT NULL,
+  exam_type ENUM('midterm','final','quiz','practical','annual','supplementary') NOT NULL DEFAULT 'midterm',
+  academic_year VARCHAR(20) NOT NULL,
+  class_id INT UNSIGNED NULL,
+  semester VARCHAR(50) NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NULL,
+  status ENUM('upcoming','ongoing','completed','published','cancelled') NOT NULL DEFAULT 'upcoming',
+  instructions TEXT NULL,
+  created_by INT UNSIGNED NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_exams_start_date (start_date),
+  KEY idx_exams_status (status),
+  CONSTRAINT fk_exams_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE SET NULL,
+  CONSTRAINT fk_exams_creator FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS exam_schedules (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  exam_id INT UNSIGNED NOT NULL,
+  class_id INT UNSIGNED NOT NULL,
+  section_id INT UNSIGNED NULL,
+  subject_id INT UNSIGNED NOT NULL,
+  exam_date DATE NOT NULL,
+  start_time TIME NULL,
+  end_time TIME NULL,
+  duration_minutes SMALLINT UNSIGNED NULL,
+  room VARCHAR(50) NULL,
+  max_marks DECIMAL(6,2) NOT NULL DEFAULT 100.00,
+  passing_marks DECIMAL(6,2) NOT NULL DEFAULT 40.00,
+  invigilator_id INT UNSIGNED NULL,
+  instructions VARCHAR(500) NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_exam_cls_sub (exam_id, class_id, subject_id),
+  KEY idx_es_date (exam_date),
+  CONSTRAINT fk_es_exam FOREIGN KEY (exam_id) REFERENCES exams(id) ON DELETE CASCADE,
+  CONSTRAINT fk_es_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE,
+  CONSTRAINT fk_es_section FOREIGN KEY (section_id) REFERENCES sections(id) ON DELETE SET NULL,
+  CONSTRAINT fk_es_subject FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE,
+  CONSTRAINT fk_es_invigilator FOREIGN KEY (invigilator_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS fee_structures (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  class_id INT UNSIGNED NULL,
+  semester VARCHAR(50) NULL,
+  academic_year VARCHAR(20) NOT NULL DEFAULT '2025-2026',
+  fee_category ENUM('admission','tuition','semester','fine','other','combined') NOT NULL DEFAULT 'combined',
+  admission_fee DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  tuition_fee DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  semester_fee DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  fine_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  additional_charges DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  total_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  default_due_days SMALLINT UNSIGNED NOT NULL DEFAULT 15,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_by INT UNSIGNED NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_fs_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE SET NULL,
+  CONSTRAINT fk_fs_creator FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS fee_invoices (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  invoice_no VARCHAR(50) UNIQUE NOT NULL,
+  student_id INT UNSIGNED NOT NULL,
+  class_id INT UNSIGNED NULL,
+  fee_structure_id INT UNSIGNED NULL,
+  fee_category ENUM('admission','tuition','semester','fine','other','combined') NOT NULL DEFAULT 'combined',
+  title VARCHAR(180) NOT NULL,
+  fee_month VARCHAR(30) NULL,
+  due_date DATE NOT NULL,
+  admission_fee DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  tuition_fee DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  semester_fee DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  fine_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  additional_charges DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  total_amount DECIMAL(12,2) NOT NULL,
+  discount_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  paid_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  status ENUM('unpaid','partial','paid','overdue') NOT NULL DEFAULT 'unpaid',
+  remarks TEXT NULL,
+  created_by INT UNSIGNED NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_fee_inv_status (status),
+  KEY idx_fee_inv_due (due_date),
+  CONSTRAINT fk_fi_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+  CONSTRAINT fk_fi_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE SET NULL,
+  CONSTRAINT fk_fi_structure FOREIGN KEY (fee_structure_id) REFERENCES fee_structures(id) ON DELETE SET NULL,
+  CONSTRAINT fk_fi_creator FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS fee_payments (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  invoice_id INT UNSIGNED NOT NULL,
+  student_id INT UNSIGNED NOT NULL,
+  receipt_no VARCHAR(50) UNIQUE NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  payment_method ENUM('cash','bank_challan','online','cheque') NOT NULL DEFAULT 'cash',
+  payment_date DATE NOT NULL,
+  reference_no VARCHAR(100) NULL,
+  collected_by INT UNSIGNED NULL,
+  remarks TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_fee_pay_date (payment_date),
+  CONSTRAINT fk_fp_invoice FOREIGN KEY (invoice_id) REFERENCES fee_invoices(id) ON DELETE CASCADE,
+  CONSTRAINT fk_fp_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+  CONSTRAINT fk_fp_collector FOREIGN KEY (collected_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NULL,
+  user_name VARCHAR(150) NULL,
+  user_role VARCHAR(30) NULL,
+  action VARCHAR(60) NOT NULL,
+  module VARCHAR(60) NOT NULL,
+  entity_type VARCHAR(60) NULL,
+  entity_id VARCHAR(60) NULL,
+  description TEXT NOT NULL,
+  ip_address VARCHAR(64) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_audit_created (created_at),
+  KEY idx_audit_module (module),
+  CONSTRAINT fk_audit_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS notice_reads (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  notice_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  read_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_notice_read (notice_id, user_id),
+  CONSTRAINT fk_nr_notice FOREIGN KEY (notice_id) REFERENCES notices(id) ON DELETE CASCADE,
+  CONSTRAINT fk_nr_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  message TEXT NOT NULL,
+  notification_type ENUM('notice','exam','fee','assignment','system') NOT NULL DEFAULT 'notice',
+  priority ENUM('low','normal','high','urgent') NOT NULL DEFAULT 'normal',
+  source_key VARCHAR(120) NULL,
+  link_path VARCHAR(255) NULL,
+  notice_id INT UNSIGNED NULL,
+  is_read TINYINT(1) NOT NULL DEFAULT 0,
+  read_at TIMESTAMP NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_notif_user_source (user_id, source_key),
+  KEY idx_notif_user_read (user_id, is_read, created_at),
+  CONSTRAINT fk_notif_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_notif_notice FOREIGN KEY (notice_id) REFERENCES notices(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS exam_marks (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  exam_id INT UNSIGNED NOT NULL,
+  exam_schedule_id INT UNSIGNED NULL,
+  class_id INT UNSIGNED NOT NULL,
+  section_id INT UNSIGNED NULL,
+  subject_id INT UNSIGNED NOT NULL,
+  student_id INT UNSIGNED NOT NULL,
+  total_marks DECIMAL(6,2) NOT NULL DEFAULT 100.00,
+  passing_marks DECIMAL(6,2) NOT NULL DEFAULT 40.00,
+  obtained_marks DECIMAL(6,2) NULL,
+  is_absent TINYINT(1) NOT NULL DEFAULT 0,
+  percentage DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+  grade VARCHAR(5) NOT NULL DEFAULT 'F',
+  pass_status ENUM('pass','fail','absent') NOT NULL DEFAULT 'fail',
+  remarks VARCHAR(255) NULL,
+  is_published TINYINT(1) NOT NULL DEFAULT 0,
+  published_at TIMESTAMP NULL,
+  published_by INT UNSIGNED NULL,
+  entered_by INT UNSIGNED NULL,
+  updated_by INT UNSIGNED NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_mark_exam_student_sub (exam_id, student_id, subject_id),
+  KEY idx_em_exam_class (exam_id, class_id),
+  KEY idx_em_student (student_id),
+  KEY idx_em_published (is_published),
+  CONSTRAINT fk_em_exam FOREIGN KEY (exam_id) REFERENCES exams(id) ON DELETE CASCADE,
+  CONSTRAINT fk_em_schedule FOREIGN KEY (exam_schedule_id) REFERENCES exam_schedules(id) ON DELETE SET NULL,
+  CONSTRAINT fk_em_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE,
+  CONSTRAINT fk_em_section FOREIGN KEY (section_id) REFERENCES sections(id) ON DELETE SET NULL,
+  CONSTRAINT fk_em_subject FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE,
+  CONSTRAINT fk_em_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+  CONSTRAINT fk_em_publisher FOREIGN KEY (published_by) REFERENCES users(id) ON DELETE SET NULL,
+  CONSTRAINT fk_em_enterer FOREIGN KEY (entered_by) REFERENCES users(id) ON DELETE SET NULL,
+  CONSTRAINT fk_em_updater FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS marks_audit_logs (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  mark_id INT UNSIGNED NOT NULL,
+  exam_id INT UNSIGNED NOT NULL,
+  student_id INT UNSIGNED NOT NULL,
+  subject_id INT UNSIGNED NOT NULL,
+  action ENUM('enter','correction','publish','unpublish') NOT NULL DEFAULT 'correction',
+  old_obtained_marks DECIMAL(6,2) NULL,
+  new_obtained_marks DECIMAL(6,2) NULL,
+  old_total_marks DECIMAL(6,2) NULL,
+  new_total_marks DECIMAL(6,2) NULL,
+  old_grade VARCHAR(5) NULL,
+  new_grade VARCHAR(5) NULL,
+  old_pass_status VARCHAR(15) NULL,
+  new_pass_status VARCHAR(15) NULL,
+  reason VARCHAR(255) NULL,
+  changed_by INT UNSIGNED NULL,
+  changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_mal_mark (mark_id),
+  KEY idx_mal_exam (exam_id),
+  CONSTRAINT fk_mal_mark FOREIGN KEY (mark_id) REFERENCES exam_marks(id) ON DELETE CASCADE,
+  CONSTRAINT fk_mal_user FOREIGN KEY (changed_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS assignments (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(200) NOT NULL,
+  description TEXT NULL,
+  class_id INT UNSIGNED NOT NULL,
+  section_id INT UNSIGNED NULL,
+  subject_id INT UNSIGNED NOT NULL,
+  teacher_id INT UNSIGNED NULL,
+  due_date DATETIME NOT NULL,
+  max_marks DECIMAL(6,2) NOT NULL DEFAULT 100.00,
+  allow_late_submission TINYINT(1) NOT NULL DEFAULT 1,
+  status ENUM('draft','published','closed') NOT NULL DEFAULT 'published',
+  attachment_original_name VARCHAR(255) NULL,
+  attachment_stored_name VARCHAR(255) NULL,
+  attachment_file_path VARCHAR(500) NULL,
+  attachment_mime_type VARCHAR(120) NULL,
+  attachment_file_size INT UNSIGNED NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_assign_cls (class_id),
+  KEY idx_assign_due (due_date),
+  KEY idx_assign_status (status),
+  CONSTRAINT fk_asgn_class FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE,
+  CONSTRAINT fk_asgn_section FOREIGN KEY (section_id) REFERENCES sections(id) ON DELETE SET NULL,
+  CONSTRAINT fk_asgn_subject FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE,
+  CONSTRAINT fk_asgn_teacher FOREIGN KEY (teacher_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS assignment_submissions (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  assignment_id INT UNSIGNED NOT NULL,
+  student_id INT UNSIGNED NOT NULL,
+  submission_notes TEXT NULL,
+  file_original_name VARCHAR(255) NOT NULL,
+  file_stored_name VARCHAR(255) NOT NULL,
+  file_path VARCHAR(500) NOT NULL,
+  mime_type VARCHAR(120) NOT NULL,
+  file_size INT UNSIGNED NOT NULL,
+  submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  is_late TINYINT(1) NOT NULL DEFAULT 0,
+  status ENUM('submitted','late','reviewed','resubmit_requested') NOT NULL DEFAULT 'submitted',
+  marks_obtained DECIMAL(6,2) NULL,
+  feedback TEXT NULL,
+  reviewed_by INT UNSIGNED NULL,
+  reviewed_at TIMESTAMP NULL,
+  attempt_count INT UNSIGNED NOT NULL DEFAULT 1,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_asub_assign_stu (assignment_id, student_id),
+  KEY idx_asub_status (status),
+  CONSTRAINT fk_asub_assign FOREIGN KEY (assignment_id) REFERENCES assignments(id) ON DELETE CASCADE,
+  CONSTRAINT fk_asub_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+  CONSTRAINT fk_asub_reviewer FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS role_permissions (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  role ENUM('admin','teacher','staff','student') NOT NULL,
+  module VARCHAR(50) NOT NULL,
+  can_view TINYINT(1) NOT NULL DEFAULT 0,
+  can_create TINYINT(1) NOT NULL DEFAULT 0,
+  can_edit TINYINT(1) NOT NULL DEFAULT 0,
+  can_delete TINYINT(1) NOT NULL DEFAULT 0,
+  can_publish TINYINT(1) NOT NULL DEFAULT 0,
+  can_export TINYINT(1) NOT NULL DEFAULT 0,
+  updated_by INT UNSIGNED NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_role_module (role, module),
+  CONSTRAINT fk_rp_updater FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS login_attempts (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) NOT NULL,
+  user_id INT UNSIGNED NULL,
+  ip_address VARCHAR(64) NULL,
+  user_agent VARCHAR(255) NULL,
+  success TINYINT(1) NOT NULL DEFAULT 0,
+  failure_reason VARCHAR(120) NULL,
+  attempted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_la_email_time (email, attempted_at),
+  KEY idx_la_ip_time (ip_address, attempted_at),
+  CONSTRAINT fk_la_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS system_settings (
+  setting_key VARCHAR(80) PRIMARY KEY,
+  category VARCHAR(40) NOT NULL,
+  setting_value LONGTEXT NOT NULL,
+  is_sensitive TINYINT(1) NOT NULL DEFAULT 0,
+  updated_by INT UNSIGNED NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_ss_updater FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS user_preferences (
+  user_id INT UNSIGNED PRIMARY KEY,
+  notification_prefs LONGTEXT NOT NULL,
+  profile_prefs LONGTEXT NOT NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_up_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;

@@ -51,14 +51,14 @@ export function PrincipalPhoto({ className = 'w-16 h-16 rounded-full' }) {
 export function BackHomeButton({ variant = 'light', className = '' }) {
   const styles =
     variant === 'glass'
-      ? 'bg-white/15 hover:bg-white/25 border-white/25 text-white backdrop-blur-sm'
-      : 'bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-800'
+      ? 'bg-primary-container/80 hover:bg-primary-container border-secondary/40 hover:border-secondary text-on-primary backdrop-blur-sm'
+      : 'bg-primary/5 hover:bg-primary hover:text-on-primary border-primary/20 hover:border-secondary text-primary'
   return (
     <Link
       to="/"
-      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold shadow-sm transition w-fit ${styles} ${className}`}
+      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs font-semibold shadow-sm transition w-fit ${styles} ${className}`}
     >
-      <i className="fa-solid fa-arrow-left"></i>
+      <i className="fa-solid fa-arrow-left text-secondary"></i>
       <i className="fa-solid fa-house"></i>
       <span>Back to Home</span>
     </Link>

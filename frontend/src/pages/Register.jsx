@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../components/Toast'
 import { CollegeLogo, BackHomeButton } from '../components/CollegeBrand'
+import { PublicHeader, PublicFooter } from '../components/PublicShell'
 import './Register.css'
 
 const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
@@ -187,7 +188,7 @@ export default function Register() {
   }
 
   const triggerConfetti = () => {
-    const colors = ['#10b981', '#0d9488', '#f59e0b', '#3b82f6', '#ec4899']
+    const colors = ['#061B35', '#E8B52D', '#1E314C', '#FFDF9A', '#ffffff']
     for (let i = 0; i < 60; i++) {
       const conf = document.createElement('i')
       conf.className = 'conf'
@@ -237,13 +238,15 @@ export default function Register() {
   }
 
   return (
-    <div className="register-page bg-slate-50 text-slate-800 min-h-screen">
-      <div className="min-h-screen grid lg:grid-cols-5">
+    <div className="register-page bg-surface-container-low text-on-surface min-h-screen flex flex-col">
+      <PublicHeader />
+
+      <div className="flex-1 grid lg:grid-cols-5">
 
         {/* ============ LEFT PANEL ============ */}
         <div className="hidden lg:flex lg:col-span-2 flex-col justify-between reg-grad-anim text-white p-10 relative overflow-hidden">
-          <div className="absolute -top-32 -right-32 w-96 h-96 bg-emerald-400/20 blur-3xl a-blob pointer-events-none"></div>
-          <div className="absolute -bottom-32 -left-24 w-96 h-96 bg-cyan-400/20 blur-3xl a-blob pointer-events-none"></div>
+          <div className="absolute -top-32 -right-32 w-96 h-96 bg-secondary/15 blur-3xl a-blob pointer-events-none"></div>
+          <div className="absolute -bottom-32 -left-24 w-96 h-96 bg-primary-container/50 blur-3xl a-blob pointer-events-none"></div>
 
           {/* Animated rising particles */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -269,12 +272,12 @@ export default function Register() {
           <div className="relative a-left space-y-5">
             <BackHomeButton variant="glass" />
             <div className="flex items-center gap-3">
-              <Link to="/" className="rounded-xl border border-white/25 logo-ring shadow-md block">
+              <Link to="/" className="rounded-xl border border-secondary/50 logo-ring shadow-md block">
                 <CollegeLogo className="w-12 h-12 rounded-xl" />
               </Link>
               <div>
-                <div className="font-bold leading-tight">Govt. Graduate College of Commerce</div>
-                <div className="text-xs text-emerald-200">
+                <div className="font-bold leading-tight font-headline">Govt. Graduate College of Commerce</div>
+                <div className="text-xs text-secondary font-medium">
                   <i className="fa-solid fa-location-dot mr-1"></i>Kamoke, Gujranwala
                 </div>
               </div>
@@ -282,87 +285,87 @@ export default function Register() {
           </div>
 
           <div className="relative a-up" style={{ animationDelay: '.2s' }}>
-            <span className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-xs font-semibold mb-4 border border-white/15">
+            <span className="inline-flex items-center gap-2 px-3 py-1 bg-primary-container/90 rounded-full text-xs font-semibold mb-4 border border-secondary/40 text-secondary">
               <i className="fa-solid fa-building-columns"></i>Higher Education Department Punjab
             </span>
-            <h2 className="text-3xl font-extrabold leading-tight">
-              Join the College Academic Portal.
+            <h2 className="text-3xl font-extrabold leading-tight font-display">
+              Join the College <span className="stitch-text-gold-shimmer">Academic Portal.</span>
             </h2>
-            <p className="mt-3 text-emerald-100 text-sm leading-relaxed">
+            <p className="mt-3 text-on-primary/85 text-sm leading-relaxed">
               Create your student account in 3 quick steps and get access to attendance, timetable, coursework and notices.
             </p>
 
             <ul className="mt-6 space-y-3 text-sm">
               <li className="flex items-center gap-3 a-up" style={{ animationDelay: '.4s' }}>
-                <span className="w-9 h-9 rounded-lg bg-white/10 grid place-items-center">
-                  <i className="fa-solid fa-clipboard-check fa-beat text-emerald-300"></i>
+                <span className="w-9 h-9 rounded-lg bg-white/10 border border-secondary/30 grid place-items-center">
+                  <i className="fa-solid fa-clipboard-check fa-beat text-secondary"></i>
                 </span>
                 Track your lecture attendance live
               </li>
               <li className="flex items-center gap-3 a-up" style={{ animationDelay: '.5s' }}>
-                <span className="w-9 h-9 rounded-lg bg-white/10 grid place-items-center">
-                  <i className="fa-solid fa-calendar-days fa-bounce text-emerald-300"></i>
+                <span className="w-9 h-9 rounded-lg bg-white/10 border border-secondary/30 grid place-items-center">
+                  <i className="fa-solid fa-calendar-days fa-bounce text-secondary"></i>
                 </span>
-                View your timetable & datesheets
+                View your timetable &amp; datesheets
               </li>
               <li className="flex items-center gap-3 a-up" style={{ animationDelay: '.6s' }}>
-                <span className="w-9 h-9 rounded-lg bg-white/10 grid place-items-center">
-                  <i className="fa-solid fa-file-arrow-up fa-fade text-emerald-300"></i>
+                <span className="w-9 h-9 rounded-lg bg-white/10 border border-secondary/30 grid place-items-center">
+                  <i className="fa-solid fa-file-arrow-up fa-fade text-secondary"></i>
                 </span>
                 Access college study resources
               </li>
               <li className="flex items-center gap-3 a-up" style={{ animationDelay: '.7s' }}>
-                <span className="w-9 h-9 rounded-lg bg-white/10 grid place-items-center">
-                  <i className="fa-solid fa-bell fa-shake text-emerald-300"></i>
+                <span className="w-9 h-9 rounded-lg bg-white/10 border border-secondary/30 grid place-items-center">
+                  <i className="fa-solid fa-bell fa-shake text-secondary"></i>
                 </span>
                 Get official college notices
               </li>
             </ul>
 
-            <div className="mt-8 p-4 rounded-xl bg-white/10 border border-white/15 text-xs space-y-1.5 a-zoom backdrop-blur-sm" style={{ animationDelay: '.8s' }}>
-              <div className="font-bold text-sm">
+            <div className="mt-8 p-4 rounded-xl bg-white/10 border border-secondary/35 text-xs space-y-1.5 a-zoom backdrop-blur-sm" style={{ animationDelay: '.8s' }}>
+              <div className="font-bold text-sm text-secondary">
                 <i className="fa-solid fa-graduation-cap mr-1.5"></i>Programs offered
               </div>
-              <div>• BSIT &nbsp;• ADP Commerce <span className="text-emerald-200">(UOG)</span></div>
-              <div>• I.Com <span className="text-emerald-200">(BISE Gujranwala)</span></div>
-              <div>• D.Com &nbsp;• DIT <span className="text-emerald-200">(PBTE Lahore)</span></div>
+              <div>• BSIT &nbsp;• ADP Commerce <span className="text-secondary">(UOG)</span></div>
+              <div>• I.Com <span className="text-secondary">(BISE Gujranwala)</span></div>
+              <div>• D.Com &nbsp;• DIT <span className="text-secondary">(PBTE Lahore)</span></div>
             </div>
           </div>
 
-          <div className="relative text-xs text-emerald-200/80">
-            <i className="fa-solid fa-shield-halved mr-1"></i>Your data is used only for official college administration.
+          <div className="relative text-xs text-on-primary/75">
+            <i className="fa-solid fa-shield-halved text-secondary mr-1"></i>Your data is used only for official college administration.
           </div>
         </div>
 
         {/* ============ RIGHT: FORM ============ */}
-        <div className="lg:col-span-3 flex items-center justify-center p-5 lg:p-10 relative overflow-hidden">
-          <div className="absolute -top-20 -right-20 w-72 h-72 bg-emerald-100 a-blob blur-2xl pointer-events-none"></div>
+        <div className="lg:col-span-3 flex items-center justify-center p-5 lg:p-10 relative overflow-hidden bg-surface-container-low">
+          <div className="absolute -top-20 -right-20 w-72 h-72 bg-secondary/15 a-blob blur-2xl pointer-events-none"></div>
 
           <form
             onSubmit={handleSubmit}
-            className={`w-full max-w-2xl bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-lg relative a-zoom ${shake ? 'a-shake' : ''
+            className={`w-full max-w-2xl stitch-card p-6 sm:p-10 relative a-zoom ${shake ? 'a-shake' : ''
               }`}
             noValidate
           >
             <div className="lg:hidden mb-4">
               <BackHomeButton />
             </div>
-            <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100/80">
+            <div className="flex items-center gap-2.5 pb-2 border-b border-outline-variant/40">
               <Link to="/" className="block shadow-sm hover:opacity-90 transition">
-                <CollegeLogo className="w-10 h-10 rounded-xl border border-emerald-100" />
+                <CollegeLogo className="w-10 h-10 rounded-xl border border-primary/15" />
               </Link>
               <div>
-                <div className="font-bold text-sm text-slate-800">Govt. Graduate College of Commerce Kamoke</div>
-                <div className="text-[11px] text-slate-500">Student Portal Registration</div>
+                <div className="font-bold text-sm text-primary">Govt. Graduate College of Commerce Kamoke</div>
+                <div className="text-[11px] text-on-surface-variant">Student Portal Registration</div>
               </div>
             </div>
 
             {/* Title & Subtitle with generous up-to-down (vertical) spacing */}
             <div className="my-8 pt-2 pb-2">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center">
-                <i className="fa-solid fa-user-plus text-emerald-700 mr-3"></i>Create Student Account
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight flex items-center font-headline">
+                <i className="fa-solid fa-user-plus text-secondary mr-3"></i>Create Student Account
               </h1>
-              <p className="text-sm sm:text-base text-slate-500 mt-3 leading-relaxed">
+              <p className="text-sm sm:text-base text-on-surface-variant mt-3 leading-relaxed">
                 Sign up to access your attendance, lecture schedule and course notices.
               </p>
             </div>
@@ -401,9 +404,9 @@ export default function Register() {
               </div>
 
               {/* Progress bar */}
-              <div className="mt-3 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div className="mt-3 h-1.5 bg-surface-container rounded-full overflow-hidden">
                 <div
-                  className="bar h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full"
+                  className="bar h-full bg-gradient-to-r from-primary to-secondary rounded-full"
                   style={{ width: `${(step / 4) * 100}%` }}
                 ></div>
               </div>
@@ -587,52 +590,52 @@ export default function Register() {
                 <div className="grid grid-cols-2 gap-3" id="progOpts">
                   <div
                     onClick={() => handleProgramSelect('BSIT')}
-                    className={`opt border-2 rounded-xl p-3 ${program === 'BSIT' ? 'sel' : 'border-slate-200'
+                    className={`opt border-2 rounded-xl p-3 ${program === 'BSIT' ? 'sel' : 'border-outline-variant/60'
                       }`}
                   >
-                    <i className="fa-solid fa-laptop-code text-emerald-700 mr-1.5"></i>
+                    <i className="fa-solid fa-laptop-code text-primary mr-1.5"></i>
                     <b className="text-sm">BSIT</b>
-                    <div className="text-[11px] text-slate-500">8 Semesters • UOG</div>
+                    <div className="text-[11px] text-on-surface-variant">8 Semesters • UOG</div>
                   </div>
 
                   <div
                     onClick={() => handleProgramSelect('ADP Commerce')}
-                    className={`opt border-2 rounded-xl p-3 ${program === 'ADP Commerce' ? 'sel' : 'border-slate-200'
+                    className={`opt border-2 rounded-xl p-3 ${program === 'ADP Commerce' ? 'sel' : 'border-outline-variant/60'
                       }`}
                   >
-                    <i className="fa-solid fa-scroll text-emerald-700 mr-1.5"></i>
+                    <i className="fa-solid fa-scroll text-primary mr-1.5"></i>
                     <b className="text-sm">ADP Commerce</b>
-                    <div className="text-[11px] text-slate-500">4 Semesters • UOG</div>
+                    <div className="text-[11px] text-on-surface-variant">4 Semesters • UOG</div>
                   </div>
 
                   <div
                     onClick={() => handleProgramSelect('I.Com')}
-                    className={`opt border-2 rounded-xl p-3 ${program === 'I.Com' ? 'sel' : 'border-slate-200'
+                    className={`opt border-2 rounded-xl p-3 ${program === 'I.Com' ? 'sel' : 'border-outline-variant/60'
                       }`}
                   >
-                    <i className="fa-solid fa-book-open-reader text-emerald-700 mr-1.5"></i>
+                    <i className="fa-solid fa-book-open-reader text-primary mr-1.5"></i>
                     <b className="text-sm">I.Com</b>
-                    <div className="text-[11px] text-slate-500">1st &amp; 2nd Year • BISE Gujranwala</div>
+                    <div className="text-[11px] text-on-surface-variant">1st &amp; 2nd Year • BISE Gujranwala</div>
                   </div>
 
                   <div
                     onClick={() => handleProgramSelect('D.Com')}
-                    className={`opt border-2 rounded-xl p-3 ${program === 'D.Com' ? 'sel' : 'border-slate-200'
+                    className={`opt border-2 rounded-xl p-3 ${program === 'D.Com' ? 'sel' : 'border-outline-variant/60'
                       }`}
                   >
-                    <i className="fa-solid fa-briefcase text-emerald-700 mr-1.5"></i>
+                    <i className="fa-solid fa-briefcase text-primary mr-1.5"></i>
                     <b className="text-sm">D.Com</b>
-                    <div className="text-[11px] text-slate-500">Part 1 &amp; 2 • PBTE Lahore</div>
+                    <div className="text-[11px] text-on-surface-variant">Part 1 &amp; 2 • PBTE Lahore</div>
                   </div>
 
                   <div
                     onClick={() => handleProgramSelect('DIT')}
-                    className={`opt border-2 rounded-xl p-3 col-span-2 ${program === 'DIT' ? 'sel' : 'border-slate-200'
+                    className={`opt border-2 rounded-xl p-3 col-span-2 ${program === 'DIT' ? 'sel' : 'border-outline-variant/60'
                       }`}
                   >
-                    <i className="fa-solid fa-microchip text-emerald-700 mr-1.5"></i>
+                    <i className="fa-solid fa-microchip text-primary mr-1.5"></i>
                     <b className="text-sm">DIT (Diploma in Information Technology)</b>
-                    <div className="text-[11px] text-slate-500">1 Year (2 Semesters) • Punjab Board of Technical Education, Lahore</div>
+                    <div className="text-[11px] text-on-surface-variant">1 Year (2 Semesters) • Punjab Board of Technical Education, Lahore</div>
                   </div>
                 </div>
                 {errors.program && <p className="errmsg">Please select an academic program.</p>}
@@ -713,7 +716,7 @@ export default function Register() {
                     <button
                       type="button"
                       onClick={() => setShowPass(!showPass)}
-                      className="absolute right-3 top-9 text-slate-400 hover:text-emerald-700"
+                      className="absolute right-3 top-9 text-slate-400 hover:text-primary"
                     >
                       <i className={`fa-solid ${showPass ? 'fa-eye-slash' : 'fa-eye'}`}></i>
                     </button>
@@ -743,7 +746,7 @@ export default function Register() {
                     <button
                       type="button"
                       onClick={() => setShowPass2(!showPass2)}
-                      className="absolute right-3 top-9 text-slate-400 hover:text-emerald-700"
+                      className="absolute right-3 top-9 text-slate-400 hover:text-primary"
                     >
                       <i className={`fa-solid ${showPass2 ? 'fa-eye-slash' : 'fa-eye'}`}></i>
                     </button>
@@ -762,68 +765,68 @@ export default function Register() {
             {/* STEP 4: REVIEW */}
             {step === 4 && (
               <div className={`mt-6 ${stepBack ? 'step-back' : 'step-in'}`}>
-                <div className="text-sm font-semibold mb-3 flex items-center text-slate-900">
-                  <i className="fa-solid fa-clipboard-list text-emerald-700 mr-2"></i>Please review your information
+                <div className="text-sm font-semibold mb-3 flex items-center text-primary font-headline">
+                  <i className="fa-solid fa-clipboard-list text-secondary mr-2"></i>Please review your information
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm bg-slate-50 border border-slate-200 rounded-xl p-4">
-                  <div className="py-1 border-b border-slate-200/70">
-                    <i className="fa-solid fa-user text-emerald-700 w-5"></i>
-                    <span className="text-slate-500">Full Name:</span> <b className="text-slate-800">{name}</b>
+                <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm bg-surface-container-low border border-primary/10 rounded-xl p-4">
+                  <div className="py-1 border-b border-outline-variant/40">
+                    <i className="fa-solid fa-user text-secondary w-5"></i>
+                    <span className="text-on-surface-variant">Full Name:</span> <b className="text-primary">{name}</b>
                   </div>
-                  <div className="py-1 border-b border-slate-200/70">
-                    <i className="fa-solid fa-user-tie text-emerald-700 w-5"></i>
-                    <span className="text-slate-500">Father/Guardian:</span> <b className="text-slate-800">{father || '—'}</b>
+                  <div className="py-1 border-b border-outline-variant/40">
+                    <i className="fa-solid fa-user-tie text-secondary w-5"></i>
+                    <span className="text-on-surface-variant">Father/Guardian:</span> <b className="text-primary">{father || '—'}</b>
                   </div>
-                  <div className="py-1 border-b border-slate-200/70">
-                    <i className="fa-solid fa-cake-candles text-emerald-700 w-5"></i>
-                    <span className="text-slate-500">Date of Birth:</span> <b className="text-slate-800">{dob || '—'}</b>
+                  <div className="py-1 border-b border-outline-variant/40">
+                    <i className="fa-solid fa-cake-candles text-secondary w-5"></i>
+                    <span className="text-on-surface-variant">Date of Birth:</span> <b className="text-primary">{dob || '—'}</b>
                   </div>
-                  <div className="py-1 border-b border-slate-200/70">
-                    <i className="fa-solid fa-venus-mars text-emerald-700 w-5"></i>
-                    <span className="text-slate-500">Gender:</span> <b className="text-slate-800 capitalize">{gender}</b>
+                  <div className="py-1 border-b border-outline-variant/40">
+                    <i className="fa-solid fa-venus-mars text-secondary w-5"></i>
+                    <span className="text-on-surface-variant">Gender:</span> <b className="text-primary capitalize">{gender}</b>
                   </div>
-                  <div className="py-1 border-b border-slate-200/70">
-                    <i className="fa-solid fa-id-card text-emerald-700 w-5"></i>
-                    <span className="text-slate-500">CNIC / B-Form:</span> <b className="text-slate-800">{cnic || '—'}</b>
+                  <div className="py-1 border-b border-outline-variant/40">
+                    <i className="fa-solid fa-id-card text-secondary w-5"></i>
+                    <span className="text-on-surface-variant">CNIC / B-Form:</span> <b className="text-primary">{cnic || '—'}</b>
                   </div>
-                  <div className="py-1 border-b border-slate-200/70">
-                    <i className="fa-solid fa-mobile-screen text-emerald-700 w-5"></i>
-                    <span className="text-slate-500">Mobile:</span> <b className="text-slate-800">{mobile || '—'}</b>
+                  <div className="py-1 border-b border-outline-variant/40">
+                    <i className="fa-solid fa-mobile-screen text-secondary w-5"></i>
+                    <span className="text-on-surface-variant">Mobile:</span> <b className="text-primary">{mobile || '—'}</b>
                   </div>
-                  <div className="py-1 border-b border-slate-200/70 sm:col-span-2">
-                    <i className="fa-solid fa-house text-emerald-700 w-5"></i>
-                    <span className="text-slate-500">Address:</span> <b className="text-slate-800">{[address, city, district].filter(Boolean).join(', ') || '—'}</b>
+                  <div className="py-1 border-b border-outline-variant/40 sm:col-span-2">
+                    <i className="fa-solid fa-house text-secondary w-5"></i>
+                    <span className="text-on-surface-variant">Address:</span> <b className="text-primary">{[address, city, district].filter(Boolean).join(', ') || '—'}</b>
                   </div>
-                  <div className="py-1 border-b border-slate-200/70">
-                    <i className="fa-solid fa-user-shield text-emerald-700 w-5"></i>
-                    <span className="text-slate-500">Guardian:</span> <b className="text-slate-800">{(gname || '—') + ` (${relation})`}</b>
+                  <div className="py-1 border-b border-outline-variant/40">
+                    <i className="fa-solid fa-user-shield text-secondary w-5"></i>
+                    <span className="text-on-surface-variant">Guardian:</span> <b className="text-primary">{(gname || '—') + ` (${relation})`}</b>
                   </div>
-                  <div className="py-1 border-b border-slate-200/70">
-                    <i className="fa-solid fa-phone text-emerald-700 w-5"></i>
-                    <span className="text-slate-500">Guardian Phone:</span> <b className="text-slate-800">{gphone || '—'}</b>
+                  <div className="py-1 border-b border-outline-variant/40">
+                    <i className="fa-solid fa-phone text-secondary w-5"></i>
+                    <span className="text-on-surface-variant">Guardian Phone:</span> <b className="text-primary">{gphone || '—'}</b>
                   </div>
-                  <div className="py-1 border-b border-slate-200/70">
-                    <i className="fa-solid fa-graduation-cap text-emerald-700 w-5"></i>
-                    <span className="text-slate-500">Program:</span> <b className="text-slate-800">{program} • {sem}</b>
+                  <div className="py-1 border-b border-outline-variant/40">
+                    <i className="fa-solid fa-graduation-cap text-secondary w-5"></i>
+                    <span className="text-on-surface-variant">Program:</span> <b className="text-primary">{program} • {sem}</b>
                   </div>
-                  <div className="py-1 border-b border-slate-200/70">
-                    <i className="fa-solid fa-sun text-emerald-700 w-5"></i>
-                    <span className="text-slate-500">Shift:</span> <b className="text-slate-800">{shift}</b>
+                  <div className="py-1 border-b border-outline-variant/40">
+                    <i className="fa-solid fa-sun text-secondary w-5"></i>
+                    <span className="text-on-surface-variant">Shift:</span> <b className="text-primary">{shift}</b>
                   </div>
-                  <div className="py-1 border-b border-slate-200/70 sm:col-span-2">
-                    <i className="fa-solid fa-envelope text-emerald-700 w-5"></i>
-                    <span className="text-slate-500">College Email:</span> <b className="text-slate-800">{email}</b>
+                  <div className="py-1 border-b border-outline-variant/40 sm:col-span-2">
+                    <i className="fa-solid fa-envelope text-secondary w-5"></i>
+                    <span className="text-on-surface-variant">College Email:</span> <b className="text-primary">{email}</b>
                   </div>
                 </div>
 
-                <label className="flex items-start gap-2 mt-4 text-sm text-slate-600 cursor-pointer">
+                <label className="flex items-start gap-2 mt-4 text-sm text-on-surface-variant cursor-pointer">
                   <input
                     id="terms"
                     type="checkbox"
                     checked={terms}
                     onChange={(e) => { setTerms(e.target.checked); clearError('terms'); }}
-                    className="accent-emerald-700 w-4 h-4 mt-0.5 rounded"
+                    className="accent-primary w-4 h-4 mt-0.5 rounded"
                   />
                   <span>
                     I confirm that the information provided is correct and I agree to the college portal rules and privacy policy.
@@ -872,29 +875,29 @@ export default function Register() {
               )}
             </div>
 
-            <div className="text-sm text-slate-500 mt-6 text-center">
+            <div className="text-sm text-on-surface-variant mt-6 text-center">
               Already registered?{' '}
-              <Link to="/login" className="text-emerald-700 font-semibold hover:underline">
-                <i className="fa-solid fa-right-to-bracket mr-1"></i>Sign In
+              <Link to="/login" className="text-primary font-bold hover:text-secondary transition">
+                <i className="fa-solid fa-right-to-bracket text-secondary mr-1"></i>Sign In
               </Link>
             </div>
 
-            <div className="mt-4 pt-4 border-t border-slate-100 text-[11px] text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
-              <span><i className="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>Secure registration</span>
-              <span><i className="fa-solid fa-circle-question text-emerald-600 mr-1"></i>Help: college office, Mon–Sat 8:00 AM – 2:00 PM</span>
+            <div className="mt-4 pt-4 border-t border-outline-variant/40 text-[11px] text-on-surface-variant flex flex-wrap gap-x-4 gap-y-1">
+              <span><i className="fa-solid fa-shield-halved text-secondary mr-1"></i>Secure registration</span>
+              <span><i className="fa-solid fa-circle-question text-secondary mr-1"></i>Help: college office, Mon–Sat 8:00 AM – 2:00 PM</span>
             </div>
 
             {/* Success Celebration Overlay */}
             {isSuccess && (
-              <div className="absolute inset-0 bg-white rounded-2xl grid place-items-center text-center p-8 a-zoom z-50">
+              <div className="absolute inset-0 bg-white rounded-xl grid place-items-center text-center p-8 a-zoom z-50">
                 <div>
-                  <div className="w-24 h-24 mx-auto rounded-full bg-emerald-100 grid place-items-center" style={{ animation: 'pop .6s both' }}>
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#047857" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <div className="w-24 h-24 mx-auto rounded-full bg-primary/10 border-2 border-secondary grid place-items-center" style={{ animation: 'pop .6s both' }}>
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#061B35" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                       <path className="chk" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h2 className="text-2xl font-bold mt-5 text-slate-900">Registration Complete!</h2>
-                  <p className="text-sm text-slate-500 mt-2">
+                  <h2 className="text-2xl font-bold mt-5 text-primary font-headline">Registration Complete!</h2>
+                  <p className="text-sm text-on-surface-variant mt-2">
                     Welcome, <b>{name}</b>. Your college student account has been created successfully.
                   </p>
                   <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
@@ -903,7 +906,7 @@ export default function Register() {
                       className="reg-btn-primary"
                       onClick={() => nav('/app')}
                     >
-                      <i className="fa-solid fa-gauge mr-2"></i>Go to Student Portal
+                      <i className="fa-solid fa-gauge text-secondary mr-2"></i>Go to Student Portal
                     </button>
                     <button
                       type="button"
@@ -920,15 +923,17 @@ export default function Register() {
         </div>
       </div>
 
+      <PublicFooter />
+
       {/* Floating Toasts */}
       <div className="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm pointer-events-none">
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`toast flex items-center gap-2 text-white text-sm px-4 py-3 rounded-xl shadow-lg pointer-events-auto ${t.isError ? 'bg-rose-600' : 'bg-emerald-700'
+            className={`toast flex items-center gap-2 text-white text-sm px-4 py-3 rounded-xl shadow-lg pointer-events-auto border ${t.isError ? 'bg-rose-600 border-rose-400' : 'bg-primary border-secondary'
               }`}
           >
-            <i className={`fa-solid ${t.icon}`}></i>
+            <i className={`fa-solid ${t.icon} ${t.isError ? '' : 'text-secondary'}`}></i>
             <span>{t.msg}</span>
           </div>
         ))}

@@ -1,6 +1,12 @@
-/* ---------- Sign In custom styling & animations ---------- */
+/* ---------- Sign In custom styling & animations (Stitch Navy & Gold) ---------- */
 .login-page {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+}
+
+.login-page h1,
+.login-page h2,
+.login-page h3 {
+  font-family: 'Red Hat Text', 'Instrument Sans', sans-serif;
 }
 
 @keyframes fadeUp {
@@ -60,16 +66,16 @@
 .a-shake { animation: shakeX .5s ease-in-out; }
 
 .login-grad-anim {
-  background: linear-gradient(135deg, #065f46, #0f766e, #164e63, #065f46);
-  background-size: 300% 300%;
-  animation: gradientMove 12s ease infinite;
+  background: linear-gradient(115deg, #041326, #061B35, #1E314C, #061B35);
+  background-size: 250% 250%;
+  animation: gradientMove 14s ease infinite;
 }
 
 .particle {
   position: absolute;
   bottom: -20px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, .25);
+  background: rgba(232, 181, 45, .28);
   animation: rise linear infinite;
   pointer-events: none;
 }
@@ -84,21 +90,22 @@
 
 .login-input {
   width: 100%;
-  border: 1px solid #cbd5e1;
-  border-radius: .75rem;
+  border: 1px solid #C4C6CE;
+  border-radius: .5rem;
   padding: .7rem .75rem .7rem 2.5rem;
   background: #fff;
   transition: .25s;
   font-size: 0.875rem;
+  color: #1B1B1E;
 }
 .login-input:focus {
   outline: none;
-  border-color: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, .2);
+  border-color: #061B35;
+  box-shadow: 0 0 0 3px rgba(232, 181, 45, .32);
 }
 
 .login-field:focus-within i.lead {
-  color: #059669;
+  color: #061B35;
   transform: scale(1.15);
 }
 i.lead {
@@ -106,12 +113,13 @@ i.lead {
 }
 
 .login-btn-primary {
-  background: linear-gradient(90deg, #047857, #0d9488);
-  color: #fff !important;
-  border-radius: .75rem;
+  background: #061B35;
+  color: #FFFFFF !important;
+  border: 1px solid #061B35;
+  border-radius: .5rem;
   font-weight: 600;
   padding: .75rem 1rem;
-  transition: .3s;
+  transition: .25s;
   position: relative;
   overflow: hidden;
   display: inline-flex;
@@ -120,8 +128,10 @@ i.lead {
 }
 .login-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 22px -8px rgba(4, 120, 87, .6);
-  color: #fff !important;
+  background: #1E314C;
+  border-color: #E8B52D;
+  box-shadow: 0 12px 24px rgba(6, 27, 53, .28);
+  color: #FFFFFF !important;
 }
 .login-btn-primary:active {
   transform: scale(.98);
@@ -138,7 +148,7 @@ i.lead {
   left: -120%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+  background: linear-gradient(90deg, transparent, rgba(232, 181, 45, .28), transparent);
   transform: skewX(-20deg);
   transition: .6s;
 }
@@ -150,9 +160,9 @@ i.lead {
   transition: .25s;
 }
 .role-btn.active {
-  background: #047857 !important;
-  color: #fff !important;
-  box-shadow: 0 6px 14px -6px rgba(4, 120, 87, .6);
+  background: #061B35 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 14px -6px rgba(6, 27, 53, .55), inset 0 -2px 0 #E8B52D;
 }
 
 .cred {

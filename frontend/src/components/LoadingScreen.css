@@ -9,12 +9,12 @@
 }
 
 .ggcc-loader {
-  --ggcc-navy: #061a33;
-  --ggcc-blue: #0b3157;
-  --ggcc-teal: #087b70;
-  --ggcc-mint: #58e0b5;
-  --ggcc-white: #f8fffd;
-  --ggcc-muted: #b8d7d5;
+  --ggcc-navy: #061B35;
+  --ggcc-blue: #1E314C;
+  --ggcc-teal: #E8B52D;
+  --ggcc-mint: #FFDF9A;
+  --ggcc-white: #FFFFFF;
+  --ggcc-muted: #CBD5E1;
   position: fixed;
   inset: 0;
   z-index: 999999;
@@ -26,11 +26,11 @@
   padding: 28px 18px 76px;
   overflow: hidden;
   color: var(--ggcc-white);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
   background:
-    radial-gradient(ellipse at 16% 14%, rgba(65, 135, 191, .25), transparent 34%),
-    radial-gradient(ellipse at 88% 84%, rgba(38, 205, 160, .20), transparent 32%),
-    linear-gradient(128deg, var(--ggcc-navy) 0%, #0a2d50 48%, #07564f 100%);
+    radial-gradient(ellipse at 16% 14%, rgba(30, 49, 76, .45), transparent 36%),
+    radial-gradient(ellipse at 88% 84%, rgba(232, 181, 45, .16), transparent 34%),
+    linear-gradient(128deg, #041326 0%, var(--ggcc-navy) 52%, var(--ggcc-blue) 100%);
 }
 
 /* Soft animated light fields */

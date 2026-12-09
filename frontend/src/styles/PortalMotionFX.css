@@ -1,0 +1,407 @@
+/* ============================================================================
+   GGCC KAMOKE — PORTAL MOTION, ANIMATIONS, 3D DEPTH & VISUAL EFFECTS SYSTEM
+   Applies full CSS3, Keyframe, Spring, Glassmorphism, 3D Perspective, Shimmer,
+   Conic-Gradient, Ambient Glow & Micro-Interaction Effects across /app/* routes.
+   ============================================================================ */
+
+@property --portal-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --portal-glow-x {
+  syntax: '<percentage>';
+  initial-value: 50%;
+  inherits: false;
+}
+
+/* -------------------- 1. TOP SCROLL PROGRESS BAR -------------------- */
+
+#fx-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 9998;
+  pointer-events: none;
+  background: linear-gradient(90deg, #E8B52D, #FFF1B8, #E8B52D);
+  box-shadow: 0 0 12px rgba(232, 181, 45, 0.85);
+  transition: width 0.1s linear;
+}
+
+/* -------------------- 2. AMBIENT MESH & AURORA BACKDROP -------------------- */
+
+.main-col {
+  position: relative;
+  background:
+    radial-gradient(900px 420px at 95% -5%, rgba(232, 181, 45, 0.08), transparent 65%),
+    radial-gradient(700px 380px at 5% 100%, rgba(6, 27, 53, 0.06), transparent 65%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+:root[data-theme='dark'] .main-col {
+  background:
+    radial-gradient(900px 420px at 95% -5%, rgba(232, 181, 45, 0.09), transparent 65%),
+    radial-gradient(700px 380px at 5% 100%, rgba(30, 49, 76, 0.25), transparent 65%),
+    #090d14;
+}
+
+/* -------------------- 3. SIDEBAR & TOPBAR GLASS + MICRO-MOTION -------------------- */
+
+.sidebar {
+  background: linear-gradient(180deg, #041326 0%, #061B35 55%, #0B2545 100%);
+  box-shadow: 4px 0 28px rgba(6, 27, 53, 0.22);
+}
+
+.sidebar .brand .logo {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+.sidebar .brand:hover .logo {
+  transform: rotate(-6deg) scale(1.08);
+  box-shadow: 0 0 0 3px rgba(232, 181, 45, 0.65), 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.sidebar .nav a {
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar .nav a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(232, 181, 45, 0.14), transparent 70%);
+  opacity: 0;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.75, 0.25, 1), opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.sidebar .nav a:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.sidebar .nav a[aria-current='page'] {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22), inset 0 0 0 1px rgba(232, 181, 45, 0.25);
+}
+
+.sidebar .nav .count {
+  animation: portalBadgePop 2.6s ease-in-out infinite;
+}
+
+.topbar {
+  background: rgba(6, 27, 53, 0.94);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 6px 24px rgba(6, 27, 53, 0.2);
+}
+
+.topbar .icon-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 6px 14px rgba(232, 181, 45, 0.22);
+}
+
+/* -------------------- 4. HERO & PAGE HEADING CONIC + FLOATING ORBS -------------------- */
+
+.hero,
+.sale-invoices-page .page-heading {
+  box-shadow: 0 14px 36px rgba(6, 27, 53, 0.22);
+}
+
+.hero .tag {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .tag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  transform: translateX(-120%);
+  animation: portalTagSweep 4.5s ease-in-out infinite;
+}
+
+.hero .float-ico {
+  transition: transform 0.28s cubic-bezier(0.2, 0.75, 0.25, 1);
+  will-change: transform;
+}
+
+.hero .backdrop-blur-sm {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero .backdrop-blur-sm:hover {
+  transform: translateY(-3px) scale(1.015);
+  border-color: rgba(232, 181, 45, 0.85);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), 0 0 20px rgba(232, 181, 45, 0.22);
+}
+
+/* -------------------- 5. STAT CARDS — 3D LIFT, SHIMMER & COUNTER GLOW -------------------- */
+
+.stat {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 0.35s ease,
+    border-color 0.3s ease;
+}
+
+.stat::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--portal-angle), transparent 0 70%, rgba(232, 181, 45, 0.75) 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  animation: portalSpinAngle 5s linear infinite;
+}
+
+.stat:hover::after {
+  opacity: 1;
+}
+
+.stat .tile {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgba(6, 27, 53, 0.22);
+}
+
+.stat .tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.stat:hover .tile::after {
+  transform: translateX(120%);
+}
+
+.stat:hover .tile i {
+  animation: portalIconBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stat .value {
+  background: linear-gradient(90deg, var(--text), var(--brand), var(--text));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  transition: transform 0.25s ease;
+}
+
+.stat:hover .value {
+  transform: scale(1.04);
+}
+
+/* -------------------- 6. PANELS, FILTER CARDS & TABLE CARDS -------------------- */
+
+.panel,
+.sale-invoices-page .filter-card,
+.sale-invoices-page .table-card {
+  animation: portalFadeSlideUp 0.5s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.panel-title i,
+.sale-invoices-page .filter-card h5::before {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.panel:hover .panel-title i {
+  transform: scale(1.18) rotate(-8deg);
+}
+
+/* -------------------- 7. TIMETABLE, CLASSES & NOTICE CARDS MOTION -------------------- */
+
+.sale-invoices-page .table-card table td,
+.sale-invoices-page .table-card table th {
+  transition: background-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+.sale-invoices-page .table-card table tbody td:hover {
+  background-color: rgba(232, 181, 45, 0.09);
+}
+
+.notice {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.notice:hover {
+  transform: translateX(6px) translateY(-2px);
+  box-shadow: 0 10px 24px rgba(6, 27, 53, 0.1);
+}
+
+.notice .n-ico {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease;
+}
+
+.notice:hover .n-ico {
+  transform: scale(1.1) rotate(-6deg);
+  background: #E8B52D;
+  color: #061B35;
+}
+
+/* -------------------- 8. BUTTONS, PILLS, BADGES & INPUT GLOW -------------------- */
+
+.sale-invoices-page .btn-create,
+.sale-invoices-page .btn-show,
+.sale-invoices-page .btn-print,
+.sale-invoices-page .btn-clear,
+.btn-primary,
+.btn-gold {
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.sale-invoices-page .btn-create:hover,
+.sale-invoices-page .btn-show:hover,
+.sale-invoices-page .btn-print:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(6, 27, 53, 0.2);
+}
+
+.sale-invoices-page input:focus,
+.sale-invoices-page select:focus,
+.sale-invoices-page textarea:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(232, 181, 45, 0.32), 0 6px 14px rgba(6, 27, 53, 0.06);
+}
+
+/* -------------------- 9. MODALS & POPOVERS GLASS BACKDROP -------------------- */
+
+.sale-invoices-page .modal-overlay,
+.print-modal {
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+}
+
+.sale-invoices-page .modal-container,
+.print-modal .mbox {
+  animation: portalModalPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.popover.open {
+  backdrop-filter: blur(12px);
+  animation: portalModalPop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* -------------------- 10. KEYFRAMES LIBRARY -------------------- */
+
+@keyframes portalSpinAngle {
+  to {
+    --portal-angle: 360deg;
+  }
+}
+
+@keyframes portalTagSweep {
+  0%, 60% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes portalIconBounce {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  40% {
+    transform: scale(1.22) rotate(-10deg);
+  }
+  70% {
+    transform: scale(0.95) rotate(6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes portalBadgePop {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(232, 181, 45, 0.45);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 6px rgba(232, 181, 45, 0);
+  }
+}
+
+@keyframes portalFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portalModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* -------------------- 11. REDUCED MOTION & PRINT SAFEGUARDS -------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  #fx-scroll-progress {
+    display: none !important;
+  }
+  .stat,
+  .stat::after,
+  .stat .tile::after,
+  .stat:hover .tile i,
+  .panel,
+  .notice,
+  .hero .tag::after,
+  .sidebar .nav .count,
+  .sale-invoices-page .filter-card,
+  .sale-invoices-page .table-card,
+  .sale-invoices-page .modal-container,
+  .print-modal .mbox,
+  .popover.open {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  #fx-scroll-progress,
+  .stat::after,
+  .hero .tag::after {
+    display: none !important;
+  }
+  .main-col {
+    background: #fff !important;
+  }
+}

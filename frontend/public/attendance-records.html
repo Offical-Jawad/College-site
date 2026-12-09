@@ -399,7 +399,6 @@
           <div class="info" id="pInfo"></div>
           <div class="field"><label for="pTeacher">Teacher</label>
             <select id="pTeacher" class="control">
-              <option>Prof. Muhammad Tariq</option>
               <option>Principal / Admin GGCC Kamoke</option>
               <option value="__other">Other (type name)…</option>
             </select>
@@ -444,12 +443,7 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    /* ---------- sample data ---------- */
-    const records = [
-      { date: '2026-11-24', roll: 'DEMO-001', name: 'Alice Smith (Demo Student)', program: 'I.Com', semester: '1st Year', section: '—', status: 'leave', remarks: '—' },
-      { date: '2026-11-24', roll: 'ICOM-1st-001', name: 'Muhammad Bilal Hassan', program: 'I.Com', semester: '1st Year', section: '—', status: 'late', remarks: '—' },
-      { date: '2026-11-24', roll: 'ICOM-1st-002', name: 'Saad Ali Cheema', program: 'I.Com', semester: '1st Year', section: '—', status: 'late', remarks: '—' }
-    ];
+    const records = [];
     const STATUS = { present: ['fa-circle-check', 'Present'], absent: ['fa-circle-xmark', 'Absent'], late: ['fa-clock', 'Late'], leave: ['fa-circle-exclamation', 'Leave'] };
     const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-US');
 

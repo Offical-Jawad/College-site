@@ -87,24 +87,3 @@ CREATE TABLE IF NOT EXISTS notices (
   CONSTRAINT fk_notice_user FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
--- =====================================================================
--- Starter data: programs and classes shown in the portal
--- =====================================================================
-INSERT IGNORE INTO programs (name) VALUES
-  ('I.Com'), ('D.Com'), ('DIT'), ('BSIT'), ('ADP Commerce');
-
-INSERT IGNORE INTO classes (program_id, term)
-  SELECT id, '1st Year'        FROM programs WHERE name = 'I.Com';
-INSERT IGNORE INTO classes (program_id, term)
-  SELECT id, '2nd Year'        FROM programs WHERE name = 'I.Com';
-INSERT IGNORE INTO classes (program_id, term)
-  SELECT id, 'Part 1 (Annual)' FROM programs WHERE name = 'D.Com';
-INSERT IGNORE INTO classes (program_id, term)
-  SELECT id, 'Part 2 (Annual)' FROM programs WHERE name = 'D.Com';
-INSERT IGNORE INTO classes (program_id, term)
-  SELECT id, 'Semester 1'      FROM programs WHERE name IN ('BSIT', 'ADP Commerce', 'DIT');
-INSERT IGNORE INTO classes (program_id, term)
-  SELECT id, 'Semester 2'      FROM programs WHERE name = 'DIT';
-INSERT IGNORE INTO classes (program_id, term)
-  SELECT id, 'Semester 3'      FROM programs WHERE name = 'BSIT';
-

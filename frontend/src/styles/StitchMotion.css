@@ -1,0 +1,833 @@
+/* ============================================================================
+   GGCC KAMOKE — STITCH NAVY & GOLD GLOBAL EFFECTS, ANIMATIONS & MOTION SYSTEM
+   Cohesive visual effects tailored to the Home Page (#061B35 Navy + #E8B52D Gold).
+   ============================================================================ */
+
+/* -------------------- 1. CORE MOTION KEYFRAMES -------------------- */
+
+@keyframes stitchPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stitchFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stitchFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stitchZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes stitchFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(4deg);
+  }
+}
+
+@keyframes stitchBlob {
+  0%, 100% {
+    border-radius: 60% 40% 35% 65% / 55% 35% 65% 45%;
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    border-radius: 35% 65% 60% 40% / 45% 65% 35% 55%;
+    transform: translate(12px, -10px) scale(1.05);
+  }
+}
+
+@keyframes stitchGoldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes stitchGoldPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 181, 45, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(232, 181, 45, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 181, 45, 0);
+  }
+}
+
+@keyframes stitchBorderSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes stitchSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stitchSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stitchZoomSpring {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.015) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes stitchBlurIn {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes stitchFlipIn {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateX(8deg) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(800px) rotateX(0deg) translateY(0);
+  }
+}
+
+@keyframes stitchRowCascade {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stitchKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stitchSwing {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(12deg); }
+  40% { transform: rotate(-10deg); }
+  60% { transform: rotate(6deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+@keyframes stitchOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes stitchBreathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(232, 181, 45, 0.35);
+  }
+  50% {
+    transform: scale(1.025);
+    box-shadow: 0 0 18px 2px rgba(232, 181, 45, 0.25);
+  }
+}
+
+@keyframes stitchRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes stitchRouteBar {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  65% {
+    transform: scaleX(0.85);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes stitchRise {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-105vh) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* -------------------- 2. GLOBAL PAGE & SCROLL REVEAL -------------------- */
+
+.stitch-page-enter {
+  animation: stitchPageEnter 0.45s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.stitch-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.2, 0.75, 0.25, 1),
+    transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1),
+    filter 0.55s ease;
+  transition-delay: var(--stitch-delay, 0ms);
+}
+
+.stitch-reveal.stitch-motion-spring {
+  transform: scale(0.94) translateY(14px);
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stitch-reveal.stitch-motion-blur {
+  filter: blur(4px);
+  transform: translateY(14px);
+}
+
+.stitch-reveal.stitch-motion-flip {
+  transform: perspective(800px) rotateX(6deg) translateY(14px);
+}
+
+.stitch-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: perspective(800px) rotateX(0deg) scale(1) translateY(0);
+}
+
+/* Route transition progress bar */
+.stitch-route-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+  transform-origin: left;
+  background: linear-gradient(90deg, #061B35, #E8B52D, #FFDF9A, #E8B52D);
+  box-shadow: 0 0 10px rgba(232, 181, 45, 0.7);
+  animation: stitchRouteBar 0.75s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+/* Staggered table row cascade */
+.stitch-row-in {
+  animation: stitchRowCascade 0.35s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation-delay: var(--row-delay, 0ms);
+}
+
+/* Click ripple dot */
+.stitch-ripple-wave {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(232, 181, 45, 0.45) 0%, rgba(255, 255, 255, 0.25) 55%, transparent 72%);
+  pointer-events: none;
+  z-index: 2;
+  animation: stitchRipple 0.6s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+/* Motion utility classes */
+.stitch-kenburns {
+  animation: stitchKenBurns 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.stitch-breathe {
+  animation: stitchBreathe 3.2s ease-in-out infinite;
+}
+
+.stitch-swing-hover:hover i,
+.stitch-swing-hover:hover svg {
+  animation: stitchSwing 0.7s ease-in-out;
+  transform-origin: top center;
+}
+
+.stitch-orbit {
+  animation: stitchOrbit 18s linear infinite;
+}
+
+/* -------------------- 3. CUSTOM SCROLLBAR & SELECTION -------------------- */
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ECEEF2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #061B35, #1E314C);
+  border-radius: 999px;
+  border: 2px solid #ECEEF2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E8B52D;
+}
+
+::selection {
+  background: #E8B52D;
+  color: #061B35;
+}
+
+/* -------------------- 4. HEADER & NAV LINK ANIMATIONS -------------------- */
+
+.stitch-header {
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 6px 24px rgba(6, 27, 53, 0.25);
+}
+
+.stitch-nav-link {
+  position: relative;
+  border-bottom: none !important;
+  padding-bottom: 0.35rem;
+}
+
+.stitch-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #E8B52D, #FFDF9A, #E8B52D);
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.stitch-nav-link:hover::after,
+.stitch-nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* -------------------- 5. GOLD SHIMMER BUTTON SWEEP EFFECTS -------------------- */
+
+.stitch-shimmer,
+.btn-primary,
+.btn-gold,
+.sale-invoices-page .btn-show,
+.sale-invoices-page .btn-create,
+.login-btn-primary,
+.reg-btn-primary,
+.landing-btn-primary,
+.landing-btn-gold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.stitch-shimmer::before,
+.btn-primary::before,
+.btn-gold::before,
+.sale-invoices-page .btn-show::before,
+.sale-invoices-page .btn-create::before,
+.landing-btn-primary::before,
+.landing-btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    rgba(232, 181, 45, 0.35),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.2, 0.75, 0.25, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stitch-shimmer:hover::before,
+.btn-primary:hover::before,
+.btn-gold:hover::before,
+.sale-invoices-page .btn-show:hover::before,
+.sale-invoices-page .btn-create:hover::before,
+.landing-btn-primary:hover::before,
+.landing-btn-gold:hover::before {
+  left: 145%;
+}
+
+/* Tactile button press & lift */
+.stitch-shimmer:active,
+.btn-primary:active,
+.btn-gold:active,
+.sale-invoices-page button:active {
+  transform: translateY(0) scale(0.97) !important;
+}
+
+/* -------------------- 6. 3D CARD LIFT + GOLD TOP-BAR REVEAL -------------------- */
+
+.stitch-card,
+.sale-invoices-page .filter-card,
+.sale-invoices-page .table-card,
+.panel,
+.stat {
+  position: relative;
+  overflow: hidden;
+}
+
+.stitch-card::before,
+.sale-invoices-page .filter-card::before,
+.sale-invoices-page .table-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #061B35, #E8B52D, #061B35);
+  background-size: 200% 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.2, 0.75, 0.25, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.stitch-card:hover::before,
+.sale-invoices-page .filter-card:hover::before,
+.sale-invoices-page .table-card:hover::before {
+  transform: scaleX(1);
+}
+
+.stitch-card:hover {
+  transform: translateY(-4px);
+}
+
+/* -------------------- 7. PAGE HEADING & HERO BANNER EFFECTS -------------------- */
+
+.sale-invoices-page .page-heading {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(115deg, #041326, #061B35, #1E314C, #061B35) !important;
+  background-size: 250% 250% !important;
+  animation: stitchBorderSweep 14s ease infinite;
+}
+
+.sale-invoices-page .page-heading::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  right: -8%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 181, 45, 0.2), transparent 68%);
+  pointer-events: none;
+  z-index: -1;
+  animation: stitchBlob 9s ease-in-out infinite;
+}
+
+.sale-invoices-page .page-heading::after {
+  content: '';
+  position: absolute;
+  bottom: -75%;
+  left: 12%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* -------------------- 8. TABLE ROW GOLD ACCENT & MODAL ZOOM -------------------- */
+
+.sale-invoices-page table tbody tr,
+.table tbody tr {
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sale-invoices-page table tbody tr:hover,
+.table tbody tr:hover {
+  background-color: #FFF9E6 !important;
+  box-shadow: inset 3px 0 0 #E8B52D;
+}
+
+.sale-invoices-page .modal-container,
+.print-modal .mbox {
+  animation: stitchZoomIn 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.sale-invoices-page .modal-overlay,
+.print-modal {
+  animation: stitchFadeUp 0.2s ease both;
+}
+
+/* -------------------- 9. AMBIENT PARTICLES, FLOATS & TEXT EFFECTS -------------------- */
+
+.stitch-float {
+  animation: stitchFloat 6s ease-in-out infinite;
+}
+
+.stitch-blob {
+  animation: stitchBlob 11s ease-in-out infinite;
+}
+
+.stitch-gold-pulse {
+  animation: stitchGoldPulse 2.4s infinite;
+}
+
+.stitch-text-gold-shimmer {
+  background: linear-gradient(90deg, #E8B52D, #FFF3C4, #E8B52D);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: stitchGoldShimmer 4.5s linear infinite;
+}
+
+.stitch-ambient-particle {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 9999px;
+  background: rgba(232, 181, 45, 0.26);
+  animation: stitchRise linear infinite;
+  pointer-events: none;
+}
+
+/* -------------------- 10. FORM INPUT, LABEL & PILL INTERACTIONS -------------------- */
+
+input,
+select,
+textarea {
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, transform 0.18s ease;
+}
+
+.sale-invoices-page input:hover:not(:focus),
+.sale-invoices-page select:hover:not(:focus),
+.sale-invoices-page textarea:hover:not(:focus),
+.login-input:hover:not(:focus),
+.reg-input:hover:not(:focus),
+.control:hover:not(:focus) {
+  border-color: rgba(6, 27, 53, 0.45);
+}
+
+.sale-invoices-page .form-group:focus-within label,
+.field:focus-within label {
+  color: #061B35;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #061B35;
+}
+
+.stitch-pill-hover {
+  transition: transform 0.2s cubic-bezier(0.2, 0.75, 0.25, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stitch-pill-hover:hover {
+  transform: translateY(-2px);
+  border-color: #E8B52D;
+  box-shadow: 0 6px 14px rgba(6, 27, 53, 0.08);
+}
+
+/* -------------------- 11. GLASSMORPHISM, CARD GLOW & GOLD DIVIDERS -------------------- */
+
+.stitch-glass-card {
+  background: rgba(6, 27, 53, 0.72);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(232, 181, 45, 0.35);
+  box-shadow: 0 12px 30px rgba(6, 27, 53, 0.24);
+}
+
+.stitch-divider-gold {
+  height: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #E8B52D 25%, #061B35 50%, #E8B52D 75%, transparent);
+}
+
+.sale-invoices-page .filter-card,
+.sale-invoices-page .table-card,
+.panel {
+  transition: transform 0.25s cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sale-invoices-page .filter-card:hover,
+.sale-invoices-page .table-card:hover {
+  box-shadow: 0 14px 30px rgba(6, 27, 53, 0.09);
+  border-color: rgba(232, 181, 45, 0.6);
+}
+
+/* -------------------- 12. BREADCRUMBS, ACTION ICONS & BADGE POLISH -------------------- */
+
+.sale-invoices-page .breadcrumb {
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(6, 27, 53, 0.1);
+  width: fit-content;
+  margin-left: auto;
+  box-shadow: 0 2px 8px rgba(6, 27, 53, 0.04);
+}
+
+.sale-invoices-page .action-buttons a,
+.sale-invoices-page .action-buttons button {
+  width: 32px;
+  height: 32px;
+  border-radius: 0.5rem;
+  display: inline-grid;
+  place-items: center;
+  transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+}
+
+.sale-invoices-page .action-buttons a:hover,
+.sale-invoices-page .action-buttons button:hover {
+  background: rgba(6, 27, 53, 0.08);
+  transform: scale(1.12);
+}
+
+.badge,
+.landing-page #programs .rounded-full {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(6, 27, 53, 0.08);
+}
+
+/* -------------------- 13. EMPTY STATES, SPINNERS & SKELETON SHINE -------------------- */
+
+.empty i {
+  animation: stitchFloat 4.5s ease-in-out infinite;
+}
+
+.stitch-skeleton {
+  background: linear-gradient(90deg, #ECEEF2 25%, #F8F9FA 50%, #ECEEF2 75%);
+  background-size: 200% 100%;
+  animation: stitchGoldShimmer 1.6s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+/* -------------------- 14. PORTAL DARK MODE SUPPORT -------------------- */
+
+:root[data-theme='dark'] body {
+  background: #090d14;
+  color: #eef2f7;
+}
+
+:root[data-theme='dark'] .sale-invoices-page {
+  color: #eef2f7;
+}
+
+:root[data-theme='dark'] .sale-invoices-page .breadcrumb {
+  background: #101827;
+  border-color: rgba(232, 181, 45, 0.25);
+  color: #9aa6b8;
+}
+
+:root[data-theme='dark'] .sale-invoices-page .filter-card,
+:root[data-theme='dark'] .sale-invoices-page .table-card,
+:root[data-theme='dark'] .sale-invoices-page .modal-container,
+:root[data-theme='dark'] .print-modal .mbox {
+  background: #101827;
+  border-color: rgba(232, 181, 45, 0.25);
+  color: #eef2f7;
+}
+
+:root[data-theme='dark'] .sale-invoices-page .filter-card h5,
+:root[data-theme='dark'] .sale-invoices-page label,
+:root[data-theme='dark'] .print-modal .chk,
+:root[data-theme='dark'] .print-modal .plabel,
+:root[data-theme='dark'] .print-modal .info b {
+  color: #E8B52D;
+}
+
+:root[data-theme='dark'] .sale-invoices-page input,
+:root[data-theme='dark'] .sale-invoices-page select,
+:root[data-theme='dark'] .sale-invoices-page textarea,
+:root[data-theme='dark'] .print-modal .info {
+  background: #172338;
+  border-color: rgba(232, 181, 45, 0.25);
+  color: #eef2f7;
+}
+
+:root[data-theme='dark'] .sale-invoices-page table {
+  background: #101827;
+}
+
+:root[data-theme='dark'] .sale-invoices-page table tbody td {
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='dark'] .sale-invoices-page table tbody tr:hover,
+:root[data-theme='dark'] .table tbody tr:hover {
+  background-color: rgba(232, 181, 45, 0.1) !important;
+}
+
+:root[data-theme='dark'] .sale-invoices-page .modal-footer,
+:root[data-theme='dark'] .print-modal .mfoot {
+  background: #0b111c;
+  border-color: rgba(232, 181, 45, 0.2);
+}
+
+/* -------------------- 15. SCROLL, TOUCH & KEYBOARD ACCESSIBILITY -------------------- */
+
+.table-card,
+.table-wrap {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #E8B52D;
+  outline-offset: 2px;
+}
+
+/* -------------------- 16. REDUCED MOTION & PRINT SAFEGUARDS -------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .stitch-page-enter,
+  .stitch-reveal,
+  .stitch-float,
+  .stitch-blob,
+  .stitch-gold-pulse,
+  .stitch-text-gold-shimmer,
+  .stitch-ambient-particle,
+  .stitch-skeleton,
+  .stitch-kenburns,
+  .stitch-breathe,
+  .stitch-orbit,
+  .stitch-row-in,
+  .stitch-route-bar,
+  .stitch-ripple-wave,
+  .empty i,
+  .sale-invoices-page .page-heading,
+  .sale-invoices-page .modal-container,
+  .print-modal .mbox {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .stitch-page-enter,
+  .stitch-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .stitch-card::before,
+  .sale-invoices-page .filter-card::before,
+  .sale-invoices-page .table-card::before,
+  .sale-invoices-page .page-heading::before,
+  .sale-invoices-page .page-heading::after {
+    display: none !important;
+  }
+}
