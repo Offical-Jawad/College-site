@@ -2,6 +2,10 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { CollegeLogo, PrincipalPhoto, PRINCIPAL_INFO, COLLEGE_CONTACT } from '../components/CollegeBrand'
 import { useLandingEnhance } from '../lib/useLandingEnhance'
+import ProgramExplorer from '../components/ProgramExplorer'
+import FacultyDirectory from '../components/FacultyDirectory'
+import TimetableViewer from '../components/TimetableViewer'
+import { CLASSES, FACULTY } from '../lib/collegeData'
 import './Landing.css'
 import './LandingEnhancement.css'
 import './LandingMobile.css'
@@ -318,7 +322,7 @@ export default function Landing() {
   const [scrollProgress, setScrollProgress] = useState(0)
   const [showToTop, setShowToTop] = useState(false)
   const [toastMsg, setToastMsg] = useState('')
-  const counts = { programs: 5, semesters: 8, shifts: 2, roles: 4 }
+  const counts = { programs: PROGRAMS_DATA.length, classes: CLASSES.length, faculty: FACULTY.length, subjects: new Set(CLASSES.flatMap((c) => c.subjects.map((x) => x.name))).size }
 
   useLandingEnhance()
 
@@ -625,18 +629,18 @@ export default function Landing() {
             </div>
             <div className="reveal">
               <i className="fa-solid fa-layer-group text-2xl sm:text-3xl mb-2 text-secondary"></i>
-              <div className="text-3xl sm:text-4xl font-bold font-display">{counts.semesters}</div>
-              <div className="text-xs sm:text-sm text-on-primary/85 mt-1">Semesters (BS)</div>
+              <div className="text-3xl sm:text-4xl font-bold font-display">{counts.classes}</div>
+              <div className="text-xs sm:text-sm text-on-primary/85 mt-1">Active Classes</div>
             </div>
             <div className="reveal">
-              <i className="fa-solid fa-sun text-2xl sm:text-3xl mb-2 text-secondary"></i>
-              <div className="text-3xl sm:text-4xl font-bold font-display">{counts.shifts}</div>
-              <div className="text-xs sm:text-sm text-on-primary/85 mt-1">Shifts: Morning / Evening</div>
+              <i className="fa-solid fa-chalkboard-user text-2xl sm:text-3xl mb-2 text-secondary"></i>
+              <div className="text-3xl sm:text-4xl font-bold font-display">{counts.faculty}</div>
+              <div className="text-xs sm:text-sm text-on-primary/85 mt-1">Faculty Members</div>
             </div>
             <div className="reveal">
-              <i className="fa-solid fa-user-shield text-2xl sm:text-3xl mb-2 text-secondary"></i>
-              <div className="text-3xl sm:text-4xl font-bold font-display">{counts.roles}</div>
-              <div className="text-xs sm:text-sm text-on-primary/85 mt-1">Portal Roles</div>
+              <i className="fa-solid fa-book-open text-2xl sm:text-3xl mb-2 text-secondary"></i>
+              <div className="text-3xl sm:text-4xl font-bold font-display">{counts.subjects}</div>
+              <div className="text-xs sm:text-sm text-on-primary/85 mt-1">Subjects Taught</div>
             </div>
           </div>
         </section>
@@ -846,52 +850,18 @@ export default function Landing() {
               ))}
             </div>
 
-            {/* Selected Program Details Card */}
-            <div className="mt-14 max-w-4xl mx-auto">
+            {/* Full program explorer: overview, subjects, weekly lectures, faculty, eligibility */}
+            <div className="mt-14 max-w-6xl mx-auto">
               <div key={selectedProgram.id} className="tab-pane a-zoom">
-                <div className="card p-7 sm:p-9 min-h-[300px] flex flex-col justify-between shadow-sm border border-primary/15">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b border-outline-variant/40">
-                      <div>
-                        <h3 className="text-xl font-bold text-primary font-headline">
-                          {selectedProgram.title}
-                        </h3>
-                        <div className="flex flex-wrap gap-x-6 gap-y-2.5 text-sm mt-3 text-on-surface-variant font-medium">
-                          <span>
-                            <i className="fa-solid fa-hourglass-half text-secondary mr-1.5"></i>
-                            {selectedProgram.duration}
-                          </span>
-                          <span>
-                            <i className="fa-solid fa-layer-group text-secondary mr-1.5"></i>
-                            {selectedProgram.structure}
-                          </span>
-                          <span>
-                            <i className="fa-solid fa-building-columns text-secondary mr-1.5"></i>
-                            {selectedProgram.affiliation}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <p className="text-on-surface-variant leading-7">
-                      {selectedProgram.description}
-                    </p>
-                  </div>
-                  <div className="mt-7 pt-2 flex flex-wrap gap-2.5 text-xs font-semibold">
-                    {selectedProgram.tags.map((tag) => (
-                      <span
-                        key={tag.label}
-                        className="bg-primary/5 border border-primary/15 text-primary px-3.5 py-2 rounded-full"
-                      >
-                        <i className={`fa-solid ${tag.icon} text-secondary mr-1.5`}></i>
-                        {tag.label}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                <ProgramExplorer program={selectedProgram} />
               </div>
             </div>
           </div>
         </section>
+
+        <TimetableViewer />
+
+        <FacultyDirectory />
 
         {/* Core Academic Modules */}
         <section id="modules" className="bg-surface py-16 md:py-20">
